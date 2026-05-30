@@ -5,13 +5,14 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Menu, X, Trophy, GraduationCap, Award, Search } from "lucide-react"
+import { Menu, X, Trophy, GraduationCap, Award, Search, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Olympiads", href: "/olympiads" },
+  { name: "Syllabus", href: "/syllabus" },
   { name: "Creative", href: "/creative" },
   { name: "Awards", href: "/awards" },
   { name: "Results", href: "/results" },

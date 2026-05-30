@@ -4,7 +4,7 @@ import { Trophy, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } f
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground pt-16 pb-8">
+    <footer className="bg-primary text-primary-foreground pt-16 pb-8 no-print">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
@@ -29,14 +29,14 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-headline text-lg font-bold mb-6 text-secondary">Quick Links</h4>
+            <h4 className="font-headline text-lg font-bold mb-6 text-secondary">Framework</h4>
             <ul className="space-y-3 text-sm text-primary-foreground/80">
-              <li><Link href="/about" className="hover:text-secondary transition-colors">About Us</Link></li>
               <li><Link href="/olympiads" className="hover:text-secondary transition-colors">Academic Olympiads</Link></li>
+              <li><Link href="/syllabus" className="hover:text-secondary transition-colors">Curriculum Framework</Link></li>
+              <li><Link href="/resources" className="hover:text-secondary transition-colors">Resource Hub</Link></li>
               <li><Link href="/creative" className="hover:text-secondary transition-colors">Creative Competitions</Link></li>
               <li><Link href="/awards" className="hover:text-secondary transition-colors">Awards & Recognition</Link></li>
-              <li><Link href="/registration" className="hover:text-secondary transition-colors">Registration</Link></li>
-              <li><Link href="/faq" className="hover:text-secondary transition-colors">FAQs</Link></li>
+              <li><Link href="/results" className="hover:text-secondary transition-colors">Results & Merit</Link></li>
             </ul>
           </div>
 

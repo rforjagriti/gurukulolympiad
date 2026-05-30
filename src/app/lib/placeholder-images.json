@@ -36,6 +36,18 @@
       "description": "A high-quality merit certificate",
       "imageUrl": "https://picsum.photos/seed/cert1/800/600",
       "imageHint": "merit certificate"
+    },
+    {
+      "id": "science-lab",
+      "description": "Students working in a modern science laboratory",
+      "imageUrl": "https://picsum.photos/seed/science1/1200/800",
+      "imageHint": "science laboratory students"
+    },
+    {
+      "id": "library-study",
+      "description": "Students studying in a quiet, well-stocked library",
+      "imageUrl": "https://picsum.photos/seed/library1/1200/800",
+      "imageHint": "library students study"
     }
   ]
 }

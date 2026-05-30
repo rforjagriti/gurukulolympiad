@@ -54,6 +54,7 @@ const pillars = [
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
   const awardImage = PlaceHolderImages.find(img => img.id === 'prize-distribution');
+  const scienceImage = PlaceHolderImages.find(img => img.id === 'science-lab');
 
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
@@ -66,7 +67,6 @@ export default function Home() {
           <div className="flex items-center gap-3 text-secondary"><Star className="h-4 w-4" /> ₹25 LAKH SCHOLARSHIP FUND ACTIVE</div>
           <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-blue-400" /> 500+ PARTNER SCHOOLS NATIONWIDE</div>
           <div className="flex items-center gap-3 text-secondary"><Bell className="h-4 w-4" /> 2025-26 ENROLLMENT WINDOW OPEN</div>
-          <div className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> MATHEMATICS RESULTS VERIFIED</div>
         </div>
       </div>
 
@@ -346,8 +346,8 @@ export default function Home() {
            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Trusted by over 500+ Prestigious Institutions Nationwide</p>
         </div>
         <div className="flex items-center animate-marquee gap-24 opacity-30">
-          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i, index) => (
-            <div key={`${i}-${index}`} className="flex items-center gap-4 text-white">
+          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i, idx) => (
+            <div key={`${i}-${idx}`} className="flex items-center gap-4 text-white">
               <School className="h-8 w-8" />
               <span className="font-headline text-2xl font-bold whitespace-nowrap">National School {i}</span>
             </div>

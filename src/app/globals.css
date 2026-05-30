@@ -39,3 +39,38 @@
     @apply font-headline;
   }
 }
+
+@media print {
+  .no-print, 
+  nav, 
+  header, 
+  footer, 
+  button, 
+  .sticky,
+  .badge-outline {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    border: 1px solid #eee !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .accordion-content {
+    display: block !important;
+    height: auto !important;
+  }
+}

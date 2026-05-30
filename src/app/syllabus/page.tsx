@@ -31,6 +31,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Progress } from "@/components/ui/progress"
+import { useToast } from "@/hooks/use-toast"
 
 const subjects = [
   { id: "math", name: "Mathematics", icon: Calculator, color: "text-blue-600", bg: "bg-blue-50" },
@@ -44,7 +45,6 @@ const subjects = [
 
 const classes = Array.from({ length: 12 }, (_, i) => ({ id: (i + 1).toString(), name: `Class ${i + 1}` }))
 
-// Detailed Syllabus Content Mapper based on National Standards
 const getDetailedSyllabus = (classId: string, subjectId: string) => {
   const c = parseInt(classId);
   
@@ -106,6 +106,7 @@ const getWeightageRule = (classId: string) => {
 }
 
 export default function SyllabusPage() {
+  const { toast } = useToast()
   const [selectedClass, setSelectedClass] = React.useState("6")
   const [selectedSubject, setSelectedSubject] = React.useState("math")
 
@@ -113,10 +114,22 @@ export default function SyllabusPage() {
   const currentSubject = subjects.find(s => s.id === selectedSubject)
   const syllabus = getDetailedSyllabus(selectedClass, selectedSubject)
 
+  const handleDownloadPDF = () => {
+    toast({
+      title: "Generating Document...",
+      description: `Preparing Class ${selectedClass} ${currentSubject?.name} syllabus for export.`,
+    })
+    
+    // Simulating delay for generation feel
+    setTimeout(() => {
+      window.print();
+    }, 800)
+  }
+
   return (
     <div className="bg-[#F7F8FA] min-h-screen">
       {/* Hero Header */}
-      <section className="bg-primary py-24 text-white relative overflow-hidden">
+      <section className="bg-primary py-24 text-white relative overflow-hidden no-print">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none translate-x-1/4 -translate-y-1/4">
           <BookOpen className="h-96 w-96" />
         </div>
@@ -139,7 +152,7 @@ export default function SyllabusPage() {
       </section>
 
       {/* Control Panel */}
-      <section className="sticky top-20 z-40 bg-white/80 backdrop-blur-md border-b shadow-sm py-6">
+      <section className="sticky top-20 z-40 bg-white/80 backdrop-blur-md border-b shadow-sm py-6 no-print">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
             <div className="flex flex-wrap gap-6 items-center w-full lg:w-auto">
@@ -172,7 +185,10 @@ export default function SyllabusPage() {
                 </Select>
               </div>
             </div>
-            <Button className="bg-primary text-white font-bold rounded-full px-10 h-12 shadow-lg shadow-primary/20 w-full lg:w-auto hover:bg-primary/90 transition-all">
+            <Button 
+              onClick={handleDownloadPDF}
+              className="bg-primary text-white font-bold rounded-full px-10 h-12 shadow-lg shadow-primary/20 w-full lg:w-auto hover:bg-primary/90 transition-all"
+            >
               <Download className="mr-2 h-5 w-5" /> Download Syllabus PDF
             </Button>
           </div>
@@ -185,7 +201,7 @@ export default function SyllabusPage() {
           
           {/* Left: Metadata & Weightage */}
           <div className="lg:col-span-4 space-y-8">
-            <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
+            <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white card">
               <CardHeader className="bg-primary text-white p-8">
                 <CardTitle className="text-xl font-headline flex items-center gap-3">
                   <BarChart3 className="h-6 w-6 text-secondary" /> Weightage Analysis
@@ -223,7 +239,7 @@ export default function SyllabusPage() {
                   )}
                 </div>
 
-                <div className="p-6 bg-muted/30 rounded-3xl border border-dashed border-primary/10 flex items-start gap-4">
+                <div className="p-6 bg-muted/30 rounded-3xl border border-dashed border-primary/10 flex items-start gap-4 no-print">
                   <Zap className="h-6 w-6 text-secondary shrink-0 animate-pulse" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     <strong>National Expert Tip:</strong> Focus on the {rule.current}% core topics for primary scoring, but don't ignore {rule.prev}% revision—it often differentiates the top rankers.
@@ -232,7 +248,7 @@ export default function SyllabusPage() {
               </CardContent>
             </Card>
 
-            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-border/40 space-y-6">
+            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-border/40 space-y-6 card">
               <h4 className="font-bold text-primary flex items-center gap-3 text-lg">
                 <Target className="h-5 w-5 text-secondary" /> Difficulty Meter
               </h4>
@@ -274,7 +290,7 @@ export default function SyllabusPage() {
 
             {/* Quick Summary Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="border-none shadow-sm rounded-3xl overflow-hidden bg-white">
+              <Card className="border-none shadow-sm rounded-3xl overflow-hidden bg-white card">
                 <CardHeader className="p-6 border-b bg-muted/10">
                   <CardTitle className="text-sm font-black flex items-center gap-3 text-primary uppercase tracking-widest">
                     <FileText className="h-5 w-5 text-secondary" /> Subject Framework
@@ -287,7 +303,7 @@ export default function SyllabusPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-sm rounded-3xl overflow-hidden bg-white">
+              <Card className="border-none shadow-sm rounded-3xl overflow-hidden bg-white card">
                 <CardHeader className="p-6 border-b bg-muted/10">
                   <CardTitle className="text-sm font-black flex items-center gap-3 text-primary uppercase tracking-widest">
                     <Star className="h-5 w-5 text-secondary" /> Academic Goals
@@ -304,13 +320,13 @@ export default function SyllabusPage() {
             </div>
 
             {/* Comprehensive Topic Tree */}
-            <Card className="border-none shadow-xl overflow-hidden rounded-[3rem] bg-white">
+            <Card className="border-none shadow-xl overflow-hidden rounded-[3rem] bg-white card">
               <CardHeader className="bg-primary/5 p-10 border-b">
                 <CardTitle className="font-headline text-3xl text-primary">National Curriculum Roadmap</CardTitle>
                 <CardDescription className="text-lg">Structured modules for total class mastery.</CardDescription>
               </CardHeader>
               <CardContent className="p-10">
-                <Accordion type="single" collapsible className="w-full space-y-4">
+                <Accordion type="single" collapsible defaultValue="core" className="w-full space-y-4">
                   
                   {/* Section 1: Core Topics */}
                   <AccordionItem value="core" className="border-none">
@@ -325,7 +341,7 @@ export default function SyllabusPage() {
                         </div>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="pt-8 px-8">
+                    <AccordionContent className="pt-8 px-8 accordion-content">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <div className="space-y-6">
                           <h5 className="font-black text-xs text-secondary uppercase tracking-[0.2em]">Syllabus Modules</h5>
@@ -345,7 +361,7 @@ export default function SyllabusPage() {
                               <Badge key={tag} variant="secondary" className="text-[10px] bg-primary/5 text-primary border-none px-3 py-1 font-bold">{tag}</Badge>
                             ))}
                           </div>
-                          <div className="p-5 bg-secondary/5 rounded-2xl border border-secondary/20">
+                          <div className="p-5 bg-secondary/5 rounded-2xl border border-secondary/20 no-print">
                             <p className="text-[11px] font-bold text-secondary mb-2 flex items-center gap-2">
                               <Lightbulb className="h-3 w-3" /> Note:
                             </p>
@@ -372,7 +388,7 @@ export default function SyllabusPage() {
                           </div>
                         </div>
                       </AccordionTrigger>
-                      <AccordionContent className="pt-8 px-8">
+                      <AccordionContent className="pt-8 px-8 accordion-content">
                         <div className="space-y-6">
                           <p className="text-sm text-muted-foreground leading-relaxed">
                             To ensure top national ranking, students must revisit essential concepts from Grade {parseInt(selectedClass) - 1}.
@@ -403,7 +419,7 @@ export default function SyllabusPage() {
                         </div>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="pt-8 px-8">
+                    <AccordionContent className="pt-8 px-8 accordion-content">
                       <div className="space-y-8">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="p-6 bg-accent/5 rounded-[2rem] border border-dashed border-accent/30 space-y-4">
@@ -428,7 +444,7 @@ export default function SyllabusPage() {
                           </div>
                         </div>
 
-                        <div className="p-8 bg-muted/20 rounded-3xl">
+                        <div className="p-8 bg-muted/20 rounded-3xl no-print">
                           <h5 className="font-black text-xs text-primary uppercase tracking-widest mb-6">Expert Practice Channels</h5>
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {syllabus.practiceAreas.map((area: string) => (
@@ -446,7 +462,7 @@ export default function SyllabusPage() {
             </Card>
 
             {/* School Coordinator CTA */}
-            <div className="bg-gradient-to-r from-primary to-accent p-12 rounded-[4rem] text-white flex flex-col md:flex-row items-center gap-12 shadow-2xl relative overflow-hidden">
+            <div className="bg-gradient-to-r from-primary to-accent p-12 rounded-[4rem] text-white flex flex-col md:flex-row items-center gap-12 shadow-2xl relative overflow-hidden no-print">
                <div className="absolute inset-0 opacity-10 pointer-events-none">
                   <BookOpen className="absolute -top-10 -right-10 h-64 w-64 rotate-12" />
                </div>

@@ -42,11 +42,11 @@
 
 @media print {
   @page {
-    margin: 1cm;
+    margin: 1.5cm;
     size: A4;
   }
 
-  /* Hide all UI elements */
+  /* Hide UI elements */
   .no-print, 
   nav, 
   header, 
@@ -59,7 +59,7 @@
     display: none !important;
   }
   
-  /* Reset body and layout */
+  /* Reset layout for print */
   body {
     background: white !important;
     color: black !important;
@@ -75,11 +75,9 @@
     padding: 0 !important;
   }
 
-  /* Force elements to be visible */
-  .printable-section {
-    display: block !important;
-    break-inside: avoid;
-    margin-bottom: 1.5cm !important;
+  #syllabus-content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
   }
 
   /* Expand all grid columns to full width for readability in PDF */
@@ -87,33 +85,54 @@
     display: block !important;
   }
 
-  /* Typography for PDF */
-  h1 { font-size: 28pt !important; color: #1C315E !important; margin-bottom: 20pt !important; }
-  h2 { font-size: 22pt !important; color: #1C315E !important; margin-bottom: 15pt !important; }
-  h3 { font-size: 18pt !important; color: #1C315E !important; margin-bottom: 10pt !important; }
-  h4 { font-size: 14pt !important; color: #C5A021 !important; margin-top: 15pt !important; }
-  p, li, span { font-size: 11pt !important; color: #334155 !important; }
+  .lg\:col-span-8, .lg\:col-span-4 {
+    width: 100% !important;
+  }
 
-  /* Card styling for print */
+  /* Typography for PDF */
+  h1 { font-size: 26pt !important; color: #1C315E !important; margin-bottom: 15pt !important; text-align: left !important; }
+  h2 { font-size: 20pt !important; color: #1C315E !important; margin-bottom: 12pt !important; }
+  h3 { font-size: 16pt !important; color: #1C315E !important; margin-bottom: 8pt !important; }
+  h4 { font-size: 12pt !important; color: #C5A021 !important; margin-top: 10pt !important; }
+  p, li, span { font-size: 10pt !important; color: #334155 !important; line-height: 1.4 !important; }
+
+  /* Card and structure styling for print */
   .card {
     border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
-    border-radius: 12pt !important;
-    margin-bottom: 30pt !important;
-    padding: 20pt !important;
+    border-radius: 10pt !important;
+    margin-bottom: 20pt !important;
+    padding: 15pt !important;
+    break-inside: avoid;
   }
 
-  .bg-primary, .bg-secondary, .bg-accent {
+  .bg-primary, .bg-secondary, .bg-accent, .bg-blue-50, .bg-green-50, .bg-orange-50 {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Specific Syllabus spacing */
+  .rounded-\[2\.5rem\] {
+    border-radius: 15pt !important;
+  }
+
+  /* Specific spacing */
   .pl-14 {
-    padding-left: 20pt !important;
+    padding-left: 25pt !important;
   }
   
-  .space-y-10 > * + * {
-    margin-top: 25pt !important;
+  .space-y-12 > * + * {
+    margin-top: 20pt !important;
+  }
+
+  .print\:break-inside-avoid {
+    break-inside: avoid !important;
+  }
+
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+
+  .print\:border {
+    border: 1px solid #e2e8f0 !important;
   }
 }

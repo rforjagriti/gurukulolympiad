@@ -2,6 +2,7 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "@/lib/utils"
 import { 
   BookOpen, 
   Download, 
@@ -404,7 +405,7 @@ export default function SyllabusPage() {
                         </div>
 
                         <div className="p-8 bg-muted/20 rounded-3xl">
-                          <h5 className="font-black text-xs text-primary uppercase tracking-widest mb-6">National Practice Areas</h5>
+                          <h5 className="font-black text-xs text-primary uppercase trackingwidest mb-6">National Practice Areas</h5>
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {syllabus.practiceAreas.map(area => (
                               <div key={area} className="bg-white p-5 rounded-2xl text-center shadow-sm border hover:border-accent transition-colors">

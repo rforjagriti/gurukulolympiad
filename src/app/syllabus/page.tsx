@@ -41,66 +41,85 @@ const subjects = [
 
 const classes = Array.from({ length: 12 }, (_, i) => ({ id: (i + 1).toString(), name: `Class ${i + 1}` }))
 
-// Detailed Syllabus Data Store
+// EXHAUSTIVE SYLLABUS DATABASE
 const SYLLABUS_DATABASE: Record<string, Record<string, any>> = {
   math: {
-    "1": { modules: [{ title: "Numbers & Counting", subtopics: ["Comparison of Numbers", "Number Names 1-100", "Before/After/Between", "Basic Addition (Single Digit)", "Shapes & Space"] }] },
+    "1": { modules: [{ title: "Arithmetic Foundations", subtopics: ["Number Names 1-100", "Before, After, Between", "Single Digit Addition & Subtraction", "Skip Counting by 2s and 5s", "Basic Shapes Identification"] }] },
     "6": { 
       modules: [
-        { title: "Number System", subtopics: ["Knowing our Numbers", "Whole Numbers", "Factors & Multiples", "HCF & LCM (Prime Factorization Method)", "Integers Introduction"] },
-        { title: "Algebra & Arithmetic", subtopics: ["Introduction to Variables", "Ratio and Proportion", "Unitary Method", "Simplification (BODMAS)"] },
-        { title: "Geometry & Mensuration", subtopics: ["Basic Geometrical Ideas", "Understanding Elementary Shapes", "Perimeter and Area of Square/Rectangle", "Symmetry Visualization"] },
-        { title: "Data Handling", subtopics: ["Pictographs", "Bar Graphs Interpretation", "Mean and Median Basics"] }
+        { title: "Number System Mastery", subtopics: ["Knowing our Numbers (Indian & International)", "Whole Numbers & Properties", "Factors & Multiples (HCF/LCM)", "Integers (Addition/Subtraction on Line)", "Fractions & Decimals (Comparison)"] },
+        { title: "Algebraic Foundations", subtopics: ["Introduction to Variables", "Formation of Equations", "Ratio and Proportion Concepts", "Unitary Method Application"] },
+        { title: "Geometry & Mensuration", subtopics: ["Basic Geometrical Ideas", "Symmetry & Practical Geometry", "Perimeter and Area of Square/Rectangle", "Visualization of Solid Shapes"] },
+        { title: "Analytical Math", subtopics: ["Data Handling & Pictographs", "Bar Graphs Construction", "Mathematical Logic Puzzles"] }
       ],
-      hots: ["Mathematical Puzzle Logic", "Pattern Recognition in Series", "Crypto-Arithmetic"],
-      scholarshipFocus: ["Mental Calculation Speed", "Approximation Techniques", "Competitive Time Management"]
+      hots: ["Crypto-Arithmetic", "Logic Number Series", "Advanced Visual Patterns"],
+      scholarshipFocus: ["NTSE Foundation", "Mental Calculation Hacks", "Time-Bound Problem Solving"]
     },
     "10": {
       modules: [
-        { title: "Real Numbers & Algebra", subtopics: ["Euclid’s Division Lemma", "Polynomials (Relationship between Zeroes)", "Pair of Linear Equations (Substitution/Elimination)", "Quadratic Equations", "Arithmetic Progressions (Nth term & Sum)"] },
-        { title: "Geometry & Trigonometry", subtopics: ["Triangles (Similarity & Theorems)", "Introduction to Trigonometry", "Trigonometric Identities", "Heights and Distances", "Circles (Tangents & Properties)"] },
-        { title: "Coordinate Geometry", subtopics: ["Distance Formula", "Section Formula", "Area of Triangle"] },
-        { title: "Statistics & Probability", subtopics: ["Mean, Median, Mode of Grouped Data", "Cumulative Frequency Graph", "Theoretical Probability Calculations"] }
+        { title: "Advanced Algebra", subtopics: ["Euclid’s Division Lemma & Fundamental Theorem", "Polynomials (Relationship between Zeroes)", "Pair of Linear Equations (Cross Multiplication)", "Quadratic Equations (Nature of Roots)", "Arithmetic Progressions (Sum of N terms)"] },
+        { title: "Geometry & Trigonometry", subtopics: ["Triangles (Similarity & Pythagoras Application)", "Trigonometric Identities (Sin/Cos/Tan)", "Heights and Distances (Shadow Problems)", "Circles (Tangent Properties)", "Constructions (Tangent to a Circle)"] },
+        { title: "Statistics & Coordination", subtopics: ["Grouped Data Mean, Median, Mode", "Probability (Dice, Cards, Coins)", "Distance & Section Formula", "Area of Triangle using Coordinates"] }
       ],
-      hots: ["Applied Mensuration", "Logic-Based Coordinate Problems", "Probability in Complex Events"],
-      scholarshipFocus: ["NTSE Level Quantitative Aptitude", "Rapid Trigonometric Ratio Solving", "Previous Year Board Integration"]
+      hots: ["Applied Mensuration in Real Life", "Coordinate Geometry Logic", "Probability Complex Events"],
+      scholarshipFocus: ["Olympiad Level Quantitative Aptitude", "Competitive Shortcut Methods", "Previous Year Board Hard Questions"]
     }
   },
   science: {
     "6": {
       modules: [
-        { title: "Food & Nutrition", subtopics: ["Food: Where does it come from?", "Components of Food", "Balanced Diet", "Vitamins & Minerals Deficiency"] },
-        { title: "Materials", subtopics: ["Fiber to Fabric", "Sorting Materials into Groups", "Separation of Substances", "Changes around Us"] },
-        { title: "The Living World", subtopics: ["Getting to know Plants", "Body Movements", "The Living Organisms and their Surroundings"] },
-        { title: "Physical Phenomena", subtopics: ["Motion and Measurement", "Light, Shadows & Reflections", "Electricity & Circuits", "Fun with Magnets"] }
+        { title: "Biological Foundations", subtopics: ["Food: Components & Sources", "Getting to know Plants", "Body Movements", "The Living Organisms & Habitat"] },
+        { title: "Matter & Materials", subtopics: ["Sorting Materials into Groups", "Separation of Substances", "Fibre to Fabric", "Changes Around Us"] },
+        { title: "Physics Fundamentals", subtopics: ["Motion & Measurement of Distance", "Light, Shadows & Reflections", "Electricity & Circuits", "Fun with Magnets"] }
       ],
-      hots: ["Scientific Reasoning (Assertion-Reason)", "Experimental Design Scenarios", "Practical Lab Logic"],
-      scholarshipFocus: ["NCERT Exemplar Integration", "Competitive Science Olympiad (NSO) Standards"]
+      hots: ["Scientific Reasoning", "Assertion-Reason Scenarios", "Experimental Design Logic"],
+      scholarshipFocus: ["NSO Preparation", "NCERT Exemplar Solutions", "Observation Based Science"]
+    },
+    "9": {
+      modules: [
+        { title: "Matter & Particles", subtopics: ["Matter in our Surroundings", "Is Matter Around Us Pure?", "Atoms & Molecules", "Structure of the Atom"] },
+        { title: "Biological Systems", subtopics: ["Cell: Fundamental Unit of Life", "Tissues (Plant & Animal)", "Diversity in Living Organisms", "Why do we Fall Ill?"] },
+        { title: "Motion & Energy", subtopics: ["Motion (Distance/Time Graphs)", "Force & Laws of Motion", "Gravitation (Universal Law)", "Work & Energy", "Sound (Propagation & Echo)"] }
+      ],
+      hots: ["Mole Concept Problems", "Kinematics Numerical Logic", "Genetic Foundation Reasoning"],
+      scholarshipFocus: ["National Talent Search (NTSE) Stage 1", "Competitive Physics Numerical Mastery"]
+    }
+  },
+  reasoning: {
+    "all": {
+      modules: [
+        { title: "Verbal Reasoning", subtopics: ["Analogy & Classification", "Coding-Decoding", "Blood Relations", "Direction Sense Test", "Logical Venn Diagrams"] },
+        { title: "Non-Verbal Reasoning", subtopics: ["Series Completion (Figures)", "Mirror & Water Images", "Paper Folding & Cutting", "Embedded Figures", "Cubes and Dice Problems"] }
+      ]
     }
   }
 }
 
 const getDetailedSyllabus = (classId: string, subjectId: string) => {
-  const data = SYLLABUS_DATABASE[subjectId]?.[classId];
+  // Check specifically for the subject+class combination
+  let data = SYLLABUS_DATABASE[subjectId]?.[classId];
   
+  // Check for reasoning 'all' fallback if applicable
+  if (!data && subjectId === 'reasoning') data = SYLLABUS_DATABASE['reasoning']?.['all'];
+
   if (data) return {
-    overview: `Detailed National Excellence Framework for Class ${classId} ${subjects.find(s=>s.id===subjectId)?.name}. Designed for Gurukul Olympiad Standard.`,
+    overview: `National Standard Curriculum for Class ${classId} ${subjects.find(s=>s.id===subjectId)?.name}. Optimized for Gurukul Olympiad Excellence.`,
     difficulty: parseInt(classId) <= 5 ? "Moderate" : parseInt(classId) <= 10 ? "Advanced" : "Expert",
-    learningObjectives: ["Conceptual Mastery", "Higher Order Problem Solving", "Analytical Thinking Development"],
+    learningObjectives: ["Conceptual Mastery", "Higher Order Problem Solving", "Analytical Thinking Development", "Competitive Readiness"],
     ...data
   };
 
-  // Default fallback for combinations not fully explicitly mapped
+  // Fallback for subjects not explicitly mapped in detail yet
   return {
-    overview: `This framework for Class ${classId} students bridges textbook knowledge with high-level conceptual application.`,
+    overview: `A comprehensive bridge between school curriculum and competitive benchmarks for Class ${classId} students.`,
     difficulty: parseInt(classId) <= 4 ? "Basic" : parseInt(classId) <= 7 ? "Moderate" : parseInt(classId) <= 10 ? "Advanced" : "Expert",
     learningObjectives: ["Core Principle Mastery", "Logical Reasoning", "Competitive Readiness"],
     modules: [
-      { title: "Core Fundamentals", subtopics: ["Subject Introduction", "Primary Concepts", "Level 1 Problem Solving", "Application of Principles"] },
-      { title: "Advanced Modules", subtopics: ["Complex Analysis", "Thematic Problem Solving", "Analytical Reasoning", "Scenario Based Questions"] }
+      { title: "Core Fundamentals", subtopics: ["Subject Introduction", "Primary Concepts", "Level 1 Problem Solving", "Application of Principles", "Thematic Overview"] },
+      { title: "Advanced Application", subtopics: ["Complex Analysis", "Scenario Based Questions", "Analytical Reasoning", "Competitive Pattern Solving", "Advanced Review"] }
     ],
-    scholarshipFocus: ["Time Management", "Precision Accuracy", "Rank-Building Concepts"],
-    hots: ["Complex Reasoning", "Analytical Synthesis", "Error-Spotting Logic"],
+    scholarshipFocus: ["Speed & Accuracy", "Time Management", "Error-Spotting Techniques"],
+    hots: ["Conceptual Synthesis", "Lateral Thinking", "Logical Extension"],
   };
 };
 
@@ -117,21 +136,24 @@ export default function SyllabusPage() {
   const { toast } = useToast()
   const [selectedClass, setSelectedClass] = React.useState("6")
   const [selectedSubject, setSelectedSubject] = React.useState("math")
+  const [isPrinting, setIsPrinting] = React.useState(false)
 
   const rule = getWeightageRule(selectedClass)
   const currentSubject = subjects.find(s => s.id === selectedSubject)
   const syllabus = getDetailedSyllabus(selectedClass, selectedSubject)
 
   const handleDownloadPDF = () => {
+    setIsPrinting(true)
     toast({
-      title: "Generating PDF Document",
-      description: `Formatting Class ${selectedClass} ${currentSubject?.name} Syllabus for A4 layout.`,
+      title: "Generating Syllabus Document",
+      description: `Preparing Class ${selectedClass} ${currentSubject?.name} for PDF export.`,
     })
     
     // Tiny delay to ensure UI reflects the latest state before printing
     setTimeout(() => {
       window.print();
-    }, 800)
+      setIsPrinting(false)
+    }, 500)
   }
 
   return (
@@ -153,14 +175,14 @@ export default function SyllabusPage() {
             </div>
             <h1 className="font-headline text-5xl md:text-6xl font-bold mb-6">Olympiad <span className="text-secondary italic">Syllabus</span></h1>
             <p className="text-lg text-white/70 leading-relaxed max-w-2xl font-light">
-              Class-wise and subject-wise detailed educational framework designed for national scholarship preparation.
+              Detailed educational framework for Classes 1 to 12. Bridge the gap between school curriculum and competitive excellence.
             </p>
           </div>
         </div>
       </section>
 
       {/* Control Panel */}
-      <section className="sticky top-20 z-40 bg-white/90 backdrop-blur-md border-b shadow-md py-4 no-print">
+      <section className="sticky top-20 z-40 bg-white/95 backdrop-blur-md border-b shadow-md py-4 no-print">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
             <div className="flex flex-wrap gap-4 items-center w-full lg:w-auto">
@@ -196,6 +218,7 @@ export default function SyllabusPage() {
             <Button 
               onClick={handleDownloadPDF}
               className="bg-primary text-white font-bold rounded-full px-8 h-10 shadow-lg shadow-primary/20 w-full lg:w-auto hover:bg-primary/90 transition-all"
+              disabled={isPrinting}
             >
               <Download className="mr-2 h-4 w-4" /> Download Syllabus PDF
             </Button>
@@ -271,30 +294,33 @@ export default function SyllabusPage() {
 
           {/* Detailed Roadmap */}
           <div className="lg:col-span-8 space-y-8">
-            <div className={cn("p-8 rounded-[2.5rem] shadow-sm border flex flex-col md:flex-row items-center gap-6", currentSubject?.bg)}>
-              <div className="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center shrink-0">
+            {/* Subject Overview Card */}
+            <div className={cn("p-8 rounded-[2.5rem] shadow-sm border flex flex-col md:flex-row items-center gap-6", currentSubject?.bg, "print:bg-transparent print:border print:mb-10")}>
+              <div className="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center shrink-0 print:border">
                 {currentSubject?.icon && <currentSubject.icon className={cn("h-10 w-10", currentSubject.color)} />}
               </div>
               <div className="text-center md:text-left">
                 <h2 className="text-3xl font-bold text-primary font-headline mb-1">Class {selectedClass}: {currentSubject?.name}</h2>
-                <Badge className="bg-primary/10 text-primary border-none text-[10px] font-bold">Comprehensive Excellence Roadmap</Badge>
+                <Badge className="bg-primary/10 text-primary border-none text-[10px] font-bold">Official Examination Framework</Badge>
+                <p className="text-xs text-muted-foreground mt-2 italic no-print">{syllabus.overview}</p>
               </div>
             </div>
 
-            <Card className="border-none shadow-xl overflow-hidden rounded-[2.5rem] bg-white print:shadow-none print:border">
+            {/* Detailed Content Modules */}
+            <Card className="border-none shadow-xl overflow-hidden rounded-[2.5rem] bg-white print:shadow-none print:border print:rounded-2xl">
               <CardHeader className="bg-primary/5 p-8 border-b">
                 <CardTitle className="font-headline text-2xl text-primary flex items-center gap-2">
-                  <BookMarked className="h-6 w-6 text-secondary" /> Detailed Framework
+                  <BookMarked className="h-6 w-6 text-secondary" /> Detailed Topic Database
                 </CardTitle>
-                <CardDescription>Topic and Sub-topic wise classification for National Merit Preparation.</CardDescription>
+                <CardDescription>Topic and Sub-topic wise classification for scholarship excellence.</CardDescription>
               </CardHeader>
               <CardContent className="p-8">
                 
                 <div className="space-y-12">
                    {syllabus.modules.map((module: any, mIdx: number) => (
-                     <div key={mIdx} className="space-y-5 print:break-inside-avoid print:mb-8">
+                     <div key={mIdx} className="space-y-5 print:break-inside-avoid print:mb-10">
                         <div className="flex items-center gap-4 border-b pb-3 border-primary/10">
-                           <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center font-bold text-primary text-sm shrink-0">
+                           <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center font-bold text-primary text-sm shrink-0 print:border">
                              {mIdx + 1}
                            </div>
                            <h3 className="text-xl font-bold text-primary">{module.title}</h3>
@@ -311,10 +337,10 @@ export default function SyllabusPage() {
                    ))}
                 </div>
 
-                {/* Print Special Sections */}
+                {/* Print Special Sections - Side by Side in Desktop, Stacked in Print */}
                 <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 pt-10 border-t border-dashed">
-                  <div className="space-y-4 p-6 bg-accent/5 rounded-3xl border border-accent/10 print:break-inside-avoid">
-                    <h4 className="font-bold text-accent flex items-center gap-2 uppercase tracking-widest text-xs">
+                  <div className="space-y-4 p-6 bg-accent/5 rounded-3xl border border-accent/10 print:break-inside-avoid print:bg-transparent print:border">
+                    <h4 className="font-bold text-accent flex items-center gap-2 uppercase tracking-widest text-[10px]">
                       <Lightbulb className="h-4 w-4" /> Scholarship Strategy
                     </h4>
                     <ul className="space-y-2">
@@ -325,9 +351,9 @@ export default function SyllabusPage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="space-y-4 p-6 bg-primary/5 rounded-3xl border border-primary/10 print:break-inside-avoid">
-                    <h4 className="font-bold text-primary flex items-center gap-2 uppercase tracking-widest text-xs">
-                      <Trophy className="h-4 w-4 text-secondary" /> HOTS / Advanced Focus
+                  <div className="space-y-4 p-6 bg-primary/5 rounded-3xl border border-primary/10 print:break-inside-avoid print:bg-transparent print:border">
+                    <h4 className="font-bold text-primary flex items-center gap-2 uppercase tracking-widest text-[10px]">
+                      <Trophy className="h-4 w-4 text-secondary" /> HOTS / Advanced Prep
                     </h4>
                     <ul className="space-y-2">
                       {(syllabus.hots || []).map((h: string, i: number) => (
@@ -339,8 +365,11 @@ export default function SyllabusPage() {
                   </div>
                 </div>
 
-                <div className="mt-12 text-center text-[10px] text-muted-foreground italic no-print">
-                  Note: The syllabus follows National Curriculum Standards with 15% added difficulty for Olympiad levels.
+                <div className="mt-12 text-center text-[9px] text-muted-foreground italic no-print">
+                  Note: The framework is designed to bridge the gap between classroom teaching and national excellence standards.
+                </div>
+                <div className="hidden print:block text-center text-[10px] text-muted-foreground mt-12 border-t pt-4">
+                  © Gurukul Olympiad Hub - National Excellence Framework 2025-26
                 </div>
               </CardContent>
             </Card>

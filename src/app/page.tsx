@@ -1,49 +1,35 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ImpactCounters } from '@/components/ui/impact-counters';
+import { Badge } from '@/components/ui/badge';
 import { 
   ArrowRight, 
   Trophy, 
-  BookOpen, 
   Star, 
   ShieldCheck, 
-  GraduationCap,
   Calculator,
   Atom,
-  Globe,
   ScrollText,
-  Flag,
-  UserPlus,
   School,
-  Medal,
   Target,
   Zap,
-  Award,
   Bell,
   CheckCircle2,
   Brain,
-  QrCode,
   Globe2,
   Lock,
   Sparkles,
   BarChart3,
-  Search,
-  ZapIcon,
   MousePointer2,
   History,
   TrendingUp,
-  Cpu
+  Cpu,
+  MessageSquare,
+  Newspaper,
+  ZapIcon
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const toppers = [
-  { name: "Aditya Sharma", rank: "Rank 1", school: "Global Academy", subject: "Mathematics", image: "https://picsum.photos/seed/topper1/200/200" },
-  { name: "Ishita Gupta", rank: "Rank 1", school: "Modern School", subject: "Science", image: "https://picsum.photos/seed/topper2/200/200" },
-  { name: "Rahul Verma", rank: "Rank 1", school: "St. Xavier's", subject: "English", image: "https://picsum.photos/seed/topper3/200/200" },
-  { name: "Sneha Roy", rank: "Rank 2", school: "Delhi Public", subject: "Reasoning", image: "https://picsum.photos/seed/topper4/200/200" },
-]
 
 const pillars = [
   { title: "Conceptual Mastery", desc: "Scientific evaluation of fundamental depth across diverse boards.", icon: Brain },
@@ -51,13 +37,46 @@ const pillars = [
   { title: "HOTS Integration", desc: "Higher Order Thinking Skills benchmarks for national toppers.", icon: Zap }
 ]
 
+const testimonials = [
+  { name: "Dr. Rajesh Khanna", role: "Principal, Lotus Valley", content: "Gurukul Olympiad has set a new benchmark in how students are assessed. Their analytical reports are game-changers for schools.", avatar: "https://picsum.photos/seed/t1/100/100" },
+  { name: "Megha Singhal", role: "Parent", content: "The AI feedback helped my daughter understand that her math logic was strong, but she needed speed. We registered for 2025 already!", avatar: "https://picsum.photos/seed/t2/100/100" },
+  { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "Competing with 50,000+ peers gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
+]
+
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
-  const awardImage = PlaceHolderImages.find(img => img.id === 'prize-distribution');
   const scienceImage = PlaceHolderImages.find(img => img.id === 'science-lab');
+
+  // JSON-LD Structured Data for SEO
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Gurukul Olympiad Hub",
+    "url": "https://gurukulolympiad.edu.in",
+    "logo": "https://picsum.photos/seed/logo/200/200",
+    "description": "India's premier National Olympiad platform for Mathematics, Science, and English.",
+    "foundingDate": "2023",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Delhi",
+      "addressRegion": "Delhi",
+      "postalCode": "110001",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://facebook.com/gurukulolympiad",
+      "https://twitter.com/gurukulolympiad",
+      "https://linkedin.com/company/gurukulolympiad"
+    ]
+  };
 
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       
       {/* ELITE TICKER - URGENCY & SCALE */}
       <div className="bg-primary text-white border-b border-white/5 py-3 overflow-hidden whitespace-nowrap sticky top-20 z-40 backdrop-blur-xl bg-primary/95">
@@ -66,7 +85,6 @@ export default function Home() {
           <div className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> MATHEMATICS RESULTS VERIFIED</div>
           <div className="flex items-center gap-3 text-secondary"><Star className="h-4 w-4" /> ₹25 LAKH SCHOLARSHIP FUND ACTIVE</div>
           <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-blue-400" /> 500+ PARTNER SCHOOLS NATIONWIDE</div>
-          <div className="flex items-center gap-3 text-secondary"><Bell className="h-4 w-4" /> 2025-26 ENROLLMENT WINDOW OPEN</div>
         </div>
       </div>
 
@@ -76,7 +94,7 @@ export default function Home() {
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
-              alt={heroImage.description}
+              alt="National Olympiad Examination Hall"
               fill
               className="object-cover scale-105"
               priority
@@ -102,12 +120,12 @@ export default function Home() {
               </h1>
 
               <p className="text-xl md:text-2xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Join 50,000+ elite scholars. Benchmark your potential with India's most rigorous academic evaluation framework.
+                Join 50,000+ elite scholars. Benchmark your potential with India's most rigorous academic evaluation framework. Register for National Olympiad 2025 today.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
                 <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild>
-                  <Link href="/registration">Enroll Student <ArrowRight className="ml-3 h-6 w-6" /></Link>
+                  <Link href="/registration">Enroll Student Now <ArrowRight className="ml-3 h-6 w-6" /></Link>
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-xl backdrop-blur-sm" asChild>
                   <Link href="/syllabus">Explore Framework</Link>
@@ -156,7 +174,7 @@ export default function Home() {
       {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
       <ImpactCounters />
 
-      {/* DRONA IQ - INSTANT CHALLENGE (KILLER FEATURE) */}
+      {/* DRONA IQ - INSTANT CHALLENGE */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -221,18 +239,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NATIONAL BENCHMARKING - THE CONVINCER */}
+      {/* NATIONAL BENCHMARKING - SEO & VALUE PROPOSITION */}
       <section className="py-32 bg-[#F7F8FA] border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20">
                 <BarChart3 className="h-4 w-4 text-secondary" />
-                <span className="text-[10px] font-black text-primary uppercase tracking-widest">Why Gurukul Benchmarking?</span>
+                <span className="text-[10px] font-black text-primary uppercase tracking-widest">The Competitive Advantage</span>
               </div>
               <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">School Grades <br /><span className="text-secondary italic">vs. National Merit.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures **Potential**.
+                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures potential and competitive standing. Join the most prestigious Mathematics Olympiad in India.
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -284,74 +302,68 @@ export default function Home() {
                    </Button>
                 </div>
               </div>
-              <div className="absolute -bottom-10 -right-10 bg-primary p-8 rounded-3xl shadow-2xl hidden md:block">
-                 <Target className="h-10 w-10 text-secondary" />
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ASSESSMENT DNA - SCIENTIFIC SECTION */}
-      <section className="py-32 bg-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 pointer-events-none">
-          <Brain className="absolute -top-20 -left-20 w-[40rem] h-[40rem] text-primary" />
-        </div>
+      {/* TESTIMONIALS & SOCIAL PROOF */}
+      <section className="py-32 bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-24 items-center">
-            <div className="flex-1 space-y-12">
-              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-primary text-white text-[10px] font-black uppercase tracking-widest">
-                <Sparkles className="h-3 w-3 text-secondary" /> Drona IQ Methodology
-              </div>
-              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary leading-tight">Scientific <br /><span className="text-secondary italic">Assessment</span> DNA.</h2>
-              <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                Our examinations are engineered to pinpoint intellectual potential using a globally calibrated scientific framework.
-              </p>
-              
-              <div className="space-y-6">
-                {pillars.map((pillar, i) => (
-                  <div key={i} className="flex items-start gap-8 p-8 bg-[#F7F8FA] rounded-[3rem] border border-border shadow-sm hover:shadow-2xl transition-all group">
-                    <div className="w-16 h-16 bg-primary/5 rounded-[1.5rem] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
-                      <pillar.icon className="h-8 w-8" />
-                    </div>
-                    <div>
-                      <h4 className="text-2xl font-bold text-primary mb-2">{pillar.title}</h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 text-primary mb-4">
+              <MessageSquare className="h-4 w-4" />
+              <span className="text-[10px] font-bold uppercase tracking-widest">Trusted by the Education Community</span>
             </div>
-
-            <div className="flex-1 w-full">
-              <div className="aspect-square relative rounded-[6rem] overflow-hidden border-[15px] border-muted shadow-2xl">
-                {awardImage && (
-                  <Image src={awardImage.imageUrl} alt="National Recognition" fill className="object-cover" />
-                )}
-                <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-56 h-56 bg-white/10 backdrop-blur-3xl rounded-full border border-white/20 flex items-center justify-center animate-pulse">
-                     <ShieldCheck className="h-28 w-28 text-white" />
+            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Voices of <span className="text-secondary italic">Excellence.</span></h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((t, i) => (
+              <div key={i} className="p-10 bg-[#F7F8FA] rounded-[3rem] border border-border hover:shadow-xl transition-all">
+                <p className="text-lg italic text-primary/80 mb-8 leading-relaxed">"{t.content}"</p>
+                <div className="flex items-center gap-4">
+                  <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-secondary">
+                    <Image src={t.avatar} alt={t.name} fill className="object-cover" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-primary text-sm">{t.name}</h5>
+                    <p className="text-[10px] text-muted-foreground font-medium">{t.role}</p>
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* TRUST MARQUEE - ELITE INSTITUTIONS */}
-      <section className="py-20 bg-primary overflow-hidden border-y border-white/5">
-        <div className="container mx-auto px-4 mb-12 text-center">
-           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Trusted by over 500+ Prestigious Institutions Nationwide</p>
-        </div>
-        <div className="flex items-center animate-marquee gap-24 opacity-30">
-          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i, idx) => (
-            <div key={`${i}-${idx}`} className="flex items-center gap-4 text-white">
-              <School className="h-8 w-8" />
-              <span className="font-headline text-2xl font-bold whitespace-nowrap">National School {i}</span>
+      {/* LATEST INSIGHTS - SEO BLOG SECTION */}
+      <section className="py-32 bg-[#F7F8FA]">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-end mb-16">
+            <div className="max-w-xl">
+              <h2 className="font-headline text-4xl font-bold text-primary mb-4">Latest <span className="text-secondary italic">Insights.</span></h2>
+              <p className="text-muted-foreground">Expert preparation tips for National Olympiad exams and scholarship guides.</p>
             </div>
-          ))}
+            <Button variant="link" className="text-primary font-bold" asChild>
+              <Link href="/resources">View Hub <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { title: "Cracking the 2025 Math Olympiad: 5 Strategies", tag: "Strategy", date: "Jan 12, 2025" },
+              { title: "Why Logical Reasoning is the Skill of the Future", tag: "Expert View", date: "Jan 10, 2025" },
+              { title: "Scholarship Guide: How to Apply and Qualify", tag: "Guidance", date: "Jan 05, 2025" }
+            ].map((post, i) => (
+              <div key={i} className="group bg-white p-8 rounded-[2.5rem] border border-border hover:border-secondary transition-all cursor-pointer">
+                <Badge className="bg-secondary/10 text-secondary mb-4 border-none">{post.tag}</Badge>
+                <h4 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors mb-4">{post.title}</h4>
+                <div className="flex items-center justify-between text-[10px] font-black uppercase text-muted-foreground tracking-widest">
+                  <span className="flex items-center gap-2"><Newspaper className="h-3 w-3" /> Blog Post</span>
+                  <span>{post.date}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -363,7 +375,7 @@ export default function Home() {
             <div className="max-w-3xl">
               <h2 className="font-headline text-5xl md:text-[7rem] font-bold mb-8">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
               <p className="text-2xl text-white/40 font-light leading-relaxed">
-                Meticulously designed syllabus frameworks for Classes 1 to 12. Benchmark your potential against national standards.
+                Meticulously designed syllabus frameworks for Classes 1 to 12. Mathematics, Science, and Reasoning benchmarks for national honor.
               </p>
             </div>
             <Button size="lg" className="bg-secondary text-secondary-foreground font-black h-20 rounded-full px-16 text-xl shadow-2xl hover:scale-105 transition-transform" asChild>
@@ -395,39 +407,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HALL OF MERIT - TOPPERS */}
-      <section className="py-32 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row justify-between items-end gap-8 mb-20 text-center lg:text-left">
-            <div className="max-w-2xl">
-              <h2 className="font-headline text-5xl md:text-[8rem] font-bold text-primary mb-6 tracking-tighter">Hall of <span className="text-secondary italic">Merit.</span></h2>
-              <p className="text-xl text-muted-foreground leading-relaxed font-light">Celebrating the national rank holders of the 2024 academic cycle.</p>
+      {/* TRUST MARQUEE - UNIQUE KEYS FIXED */}
+      <section className="py-20 bg-primary overflow-hidden border-y border-white/5">
+        <div className="container mx-auto px-4 mb-12 text-center">
+           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Trusted by over 500+ Prestigious Institutions Nationwide</p>
+        </div>
+        <div className="flex items-center animate-marquee gap-24 opacity-30">
+          {[1,2,3,4,5,6,7,8,9,10,11,12].map((i, idx) => (
+            <div key={`school-${idx}`} className="flex items-center gap-4 text-white">
+              <School className="h-8 w-8" />
+              <span className="font-headline text-2xl font-bold whitespace-nowrap">National School {i}</span>
             </div>
-            <Button variant="link" className="text-primary font-bold text-lg p-0" asChild>
-               <Link href="/results">Full Merit List <ArrowRight className="ml-2 h-5 w-5" /></Link>
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-            {toppers.map((topper, i) => (
-              <div key={i} className="group">
-                <div className="aspect-square relative rounded-[4rem] overflow-hidden mb-8 border-4 border-muted group-hover:border-secondary transition-all duration-700 shadow-xl shadow-primary/5">
-                  <Image src={topper.image} alt={topper.name} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" />
-                  <div className="absolute top-6 right-6 bg-secondary text-secondary-foreground font-black px-5 py-2 rounded-full text-[10px] shadow-lg">
-                    {topper.rank}
-                  </div>
-                </div>
-                <div className="text-center">
-                  <h4 className="text-2xl font-bold text-primary group-hover:text-secondary transition-colors mb-2">{topper.name}</h4>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-[0.3em] font-black">{topper.subject} • {topper.school}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* FINAL CALL - THE ELITE INVITATION */}
+      {/* FINAL CALL TO ACTION */}
       <section className="py-40 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-5xl mx-auto space-y-16">
@@ -440,7 +435,7 @@ export default function Home() {
               Define Your <br /><span className="text-secondary italic underline decoration-secondary/10">Legacy.</span>
             </h2>
             <p className="text-2xl md:text-3xl text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              The Drona IQ Merit Certificate is a national credential for life. Join the movement today.
+              The Gurukul National Certificate is a lifetime credential for academic merit. Join the 2025-26 cycle today.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-8 pt-6">
               <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-24 px-20 rounded-full text-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all" asChild>

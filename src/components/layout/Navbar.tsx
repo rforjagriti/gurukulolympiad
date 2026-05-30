@@ -5,7 +5,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Menu, X, Trophy } from "lucide-react"
+import { Menu, X, Trophy, ShieldCheck, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
@@ -14,10 +14,10 @@ const navLinks = [
   { name: "Olympiads", href: "/olympiads" },
   { name: "Syllabus", href: "/syllabus" },
   { name: "Resources", href: "/resources" },
-  { name: "Creative", href: "/creative" },
+  { name: "Schools", href: "/schools" },
+  { name: "Mentorship", href: "/mentorship" },
   { name: "Results", href: "/results" },
   { name: "FAQ", href: "/faq" },
-  { name: "Contact", href: "/contact" },
 ]
 
 export function Navbar() {
@@ -40,13 +40,13 @@ export function Navbar() {
             </Link>
           </div>
 
-          <nav className="hidden xl:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 className={cn(
-                  "text-xs font-bold uppercase tracking-widest transition-colors hover:text-primary",
+                  "text-[10px] font-black uppercase tracking-[0.2em] transition-colors hover:text-primary whitespace-nowrap",
                   pathname === link.href ? "text-primary border-b-2 border-primary pb-1" : "text-muted-foreground"
                 )}
               >
@@ -56,11 +56,11 @@ export function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
-            <Button variant="outline" size="sm" asChild className="rounded-full px-6 font-bold">
-              <Link href="/registration">Register</Link>
+            <Button variant="outline" size="sm" asChild className="rounded-full px-6 font-bold border-primary/20 hover:bg-primary/5">
+              <Link href="/registration">Enroll</Link>
             </Button>
             <Button size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground rounded-full px-6 font-bold shadow-lg shadow-secondary/20" asChild>
-              <Link href="/results">Check Result</Link>
+              <Link href="/results">Merit Lookup</Link>
             </Button>
           </div>
 
@@ -76,13 +76,13 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="xl:hidden bg-background border-b px-4 py-6 space-y-4">
+        <div className="xl:hidden bg-background border-b px-4 py-6 space-y-4 max-h-[90vh] overflow-y-auto">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               className={cn(
-                "block text-base font-medium p-2 rounded-md hover:bg-muted",
+                "block text-sm font-bold uppercase tracking-widest p-3 rounded-md hover:bg-muted",
                 pathname === link.href ? "text-primary bg-muted" : "text-muted-foreground"
               )}
               onClick={() => setIsOpen(false)}
@@ -92,10 +92,10 @@ export function Navbar() {
           ))}
           <div className="grid grid-cols-2 gap-4 pt-4 border-t">
             <Button variant="outline" size="lg" className="w-full rounded-xl" asChild>
-              <Link href="/registration" onClick={() => setIsOpen(false)}>Register</Link>
+              <Link href="/registration" onClick={() => setIsOpen(false)}>Enroll</Link>
             </Button>
             <Button size="lg" className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-xl" asChild>
-              <Link href="/results" onClick={() => setIsOpen(false)}>Check Result</Link>
+              <Link href="/results" onClick={() => setIsOpen(false)}>Results</Link>
             </Button>
           </div>
         </div>

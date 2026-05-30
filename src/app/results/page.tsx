@@ -13,13 +13,12 @@ import {
   Star,
   ShieldCheck,
   ArrowRight,
-  BarChart,
-  PieChart,
-  Activity,
   Fingerprint,
   BrainCircuit,
   Lock,
-  Download
+  Download,
+  Activity,
+  Crown
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -30,19 +29,20 @@ import {
   ChartTooltipContent,
   type ChartConfig 
 } from "@/components/ui/chart"
-import { Bar, BarChart as ReBarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts"
+import { ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts"
+import Link from "next/link"
 
 const comparisonData = [
-  { subject: "Logic", student: 85, national: 65 },
-  { subject: "Speed", student: 70, national: 55 },
-  { subject: "Accuracy", student: 95, national: 75 },
-  { subject: "Concepts", student: 80, national: 60 },
-  { subject: "Application", student: 75, national: 50 },
+  { subject: "Logic Synthesis", student: 85, national: 65 },
+  { subject: "Cognitive Speed", student: 70, national: 55 },
+  { subject: "Accuracy DNA", student: 95, national: 75 },
+  { subject: "Mastery Index", student: 80, national: 60 },
+  { subject: "Application Potential", student: 75, national: 50 },
 ]
 
 const chartConfig = {
   student: {
-    label: "Your Performance",
+    label: "Your DNA Pattern",
     color: "hsl(var(--secondary))",
   },
   national: {
@@ -56,7 +56,7 @@ export default function ResultsPage() {
 
   return (
     <div className="bg-[#F7F8FA] min-h-screen">
-      {/* Header */}
+      {/* Header - AUTHORITY STYLE */}
       <section className="bg-primary py-24 text-white relative overflow-hidden">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none translate-x-1/4 -translate-y-1/4">
           <Award className="h-96 w-96" />
@@ -64,60 +64,61 @@ export default function ResultsPage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/20 border border-secondary/30 mb-8 backdrop-blur-sm">
              <Star className="h-4 w-4 text-secondary fill-secondary" />
-             <span className="text-[10px] font-black uppercase tracking-widest text-secondary">National Merit Portal</span>
+             <span className="text-[10px] font-black uppercase tracking-widest text-secondary">Authenticated National Merit Portal</span>
           </div>
-          <h1 className="font-headline text-5xl md:text-7xl font-bold mb-6">National Merit <span className="text-secondary italic underline decoration-secondary/10">DNA.</span></h1>
+          <h1 className="font-headline text-5xl md:text-8xl font-bold mb-6 tracking-tighter">Merit <span className="text-secondary italic underline decoration-secondary/10">DNA.</span></h1>
           <p className="text-xl text-white/50 max-w-3xl mx-auto font-light leading-relaxed">
-            Verify your national standing, unlock your merit portfolio, and get scientific insights into your academic potential with our psychometric Merit DNA analysis.
+            Verify your national standing with our manual psychometric analysis. Unlock your unique scholastic DNA mapped against the Ajinkya Standard.
           </p>
         </div>
       </section>
 
-      {/* Main Content */}
+      {/* Portal Access */}
       <div className="container mx-auto px-4 py-20 -mt-12 relative z-20">
         
         {!showDashboard ? (
           <div className="space-y-12">
-            <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
+            <Card className="border-none shadow-2xl rounded-[3.5rem] overflow-hidden bg-white">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div className="p-12 lg:p-20 space-y-8">
-                    <h2 className="text-4xl font-headline font-bold text-primary">Check Your <br /><span className="text-secondary italic">National Standing.</span></h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Enter your Merit ID or Roll Number to access your personalized dashboard with percentile breakdown and psychometric DNA mapping.
+                  <div className="p-12 lg:p-24 space-y-10">
+                    <h2 className="text-4xl font-headline font-bold text-primary tracking-tight">Access Your <br /><span className="text-secondary italic">Scholastic Pulse.</span></h2>
+                    <p className="text-muted-foreground leading-relaxed text-lg font-light">
+                      Enter your unique Roll Number or Merit ID to authenticate your national standing and view your competency mapping.
                     </p>
-                    <div className="space-y-4">
+                    <div className="space-y-6">
                       <div className="relative">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2 block ml-2">National Roll Number</Label>
                         <input 
                           type="text" 
-                          placeholder="Merit ID (e.g., GOH-2025-XXXX)" 
-                          className="w-full bg-muted/50 border border-border rounded-2xl h-16 px-6 font-bold focus:ring-2 focus:ring-primary outline-none transition-all"
+                          placeholder="e.g. GOH-2025-XXXX" 
+                          className="w-full bg-muted/50 border border-border rounded-2xl h-16 px-8 font-black text-xl text-primary focus:ring-4 focus:ring-secondary/20 outline-none transition-all"
                         />
-                        <Search className="absolute right-6 top-5 text-muted-foreground h-6 w-6" />
+                        <Search className="absolute right-6 bottom-5 text-muted-foreground h-6 w-6" />
                       </div>
                       <Button 
                         onClick={() => setShowDashboard(true)}
-                        className="w-full bg-primary text-white h-16 rounded-2xl font-black text-lg hover:scale-[1.02] transition-transform shadow-xl shadow-primary/10"
+                        className="w-full bg-primary text-white h-16 rounded-2xl font-black text-lg hover:scale-[1.02] transition-transform shadow-2xl shadow-primary/20"
                       >
-                        Access DNA Report <ArrowRight className="ml-2 h-5 w-5" />
+                        Authenticate DNA Report <ArrowRight className="ml-2 h-6 w-6" />
                       </Button>
                     </div>
-                    <div className="flex items-center justify-center gap-6 text-[10px] text-muted-foreground uppercase tracking-widest font-black">
+                    <div className="flex items-center justify-center gap-8 text-[9px] text-muted-foreground uppercase tracking-widest font-black pt-6">
                       <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-emerald-500" /> AES-256 SECURED</div>
-                      <div className="flex items-center gap-2"><Fingerprint className="h-4 w-4 text-secondary" /> MERIT DNA VERIFIED</div>
+                      <div className="flex items-center gap-2"><Fingerprint className="h-4 w-4 text-secondary" /> BIOMETRIC VETTING ACTIVE</div>
                     </div>
                   </div>
-                  <div className="bg-primary/5 p-12 lg:p-20 flex items-center justify-center border-l">
-                    <div className="grid grid-cols-2 gap-6 w-full max-w-sm">
+                  <div className="bg-primary/5 p-12 lg:p-24 flex items-center justify-center border-l">
+                    <div className="grid grid-cols-2 gap-8 w-full">
                       {[
-                        { label: "Medals", val: "2.5K+", icon: Medal, color: "text-secondary" },
-                        { label: "Scholarships", val: "₹25L", icon: Trophy, color: "text-yellow-600" },
-                        { label: "Percentile", val: "Elite", icon: TrendingUp, color: "text-blue-600" },
-                        { label: "DNA Report", val: "Live", icon: BrainCircuit, color: "text-emerald-600" }
+                        { label: "Manual Medals", val: "2.5K+", icon: Medal, color: "text-secondary" },
+                        { label: "Elite Fund", val: "₹25L", icon: Trophy, color: "text-yellow-600" },
+                        { label: "National Rank", val: "Live", icon: TrendingUp, color: "text-blue-600" },
+                        { label: "DNA Mapping", val: "Vetted", icon: BrainCircuit, color: "text-emerald-600" }
                       ].map((item, i) => (
-                        <div key={i} className="bg-white p-6 rounded-3xl shadow-sm border border-border text-center space-y-3">
-                          <item.icon className={`h-8 w-8 mx-auto ${item.color}`} />
-                          <div className="text-2xl font-black text-primary">{item.val}</div>
+                        <div key={i} className="bg-white p-8 rounded-[2.5rem] shadow-xl border border-border text-center space-y-4 group hover:-translate-y-2 transition-all">
+                          <item.icon className={`h-10 w-10 mx-auto ${item.color}`} />
+                          <div className="text-3xl font-black text-primary">{item.val}</div>
                           <div className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">{item.label}</div>
                         </div>
                       ))}
@@ -129,152 +130,145 @@ export default function ResultsPage() {
           </div>
         ) : (
           <div className="space-y-12 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-             <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-8">
-               <div>
-                  <Badge className="bg-primary text-white mb-2">Authenticated National View</Badge>
-                  <h2 className="text-4xl font-headline font-bold text-primary">Scholastic DNA <span className="text-secondary italic">Dashboard.</span></h2>
+             <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+               <div className="space-y-2">
+                  <Badge className="bg-primary text-white font-black px-4 py-1">Authenticated Scholastic View</Badge>
+                  <h2 className="text-5xl font-headline font-bold text-primary">National <span className="text-secondary italic">DNA Dashboard.</span></h2>
                </div>
                <div className="flex gap-4">
-                 <Button variant="outline" onClick={() => window.print()} className="rounded-full font-bold">
-                   <Download className="mr-2 h-4 w-4" /> Download DNA PDF
+                 <Button variant="outline" onClick={() => window.print()} className="rounded-full font-bold h-12 px-8 border-primary/20">
+                   <Download className="mr-2 h-4 w-4" /> Download DNA Manual
                  </Button>
-                 <Button variant="ghost" onClick={() => setShowDashboard(false)} className="rounded-full">
-                   Switch Merit ID
+                 <Button variant="ghost" onClick={() => setShowDashboard(false)} className="rounded-full text-muted-foreground font-bold">
+                   Logout Securely
                  </Button>
                </div>
              </div>
              
-             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 {/* DNA Visualization */}
-                <Card className="lg:col-span-2 border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden">
-                  <CardHeader className="bg-primary text-white p-8">
-                    <CardTitle className="text-xl flex items-center gap-2">
-                      <BrainCircuit className="h-5 w-5 text-secondary" /> Psychometric Competency DNA
+                <Card className="lg:col-span-8 border-none shadow-2xl rounded-[3.5rem] bg-white overflow-hidden">
+                  <CardHeader className="bg-primary text-white p-12 relative">
+                    <div className="absolute top-0 right-0 p-8 opacity-10">
+                      <Activity className="h-32 w-32" />
+                    </div>
+                    <CardTitle className="text-2xl flex items-center gap-3">
+                      <BrainCircuit className="h-7 w-7 text-secondary" /> Psychometric DNA Profile
                     </CardTitle>
-                    <CardDescription className="text-white/60">Multi-dimensional analysis of logic, speed, and accuracy.</CardDescription>
+                    <CardDescription className="text-white/60 text-base">Multi-dimensional analysis mapped against the National Scholar Average.</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
-                    <div className="h-[400px] w-full">
+                  <CardContent className="p-12">
+                    <div className="h-[450px] w-full">
                       <ChartContainer config={chartConfig} className="h-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <RadarChart cx="50%" cy="50%" outerRadius="80%" data={comparisonData}>
-                            <PolarGrid stroke="#e2e8f0" />
-                            <PolarAngleAxis dataKey="subject" tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }} />
+                            <PolarGrid stroke="#e2e8f0" strokeWidth={2} />
+                            <PolarAngleAxis dataKey="subject" tick={{ fill: "#1C315E", fontSize: 13, fontWeight: 800 }} />
                             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                             <Radar
-                              name="You"
+                              name="Your Profile"
                               dataKey="student"
                               stroke="hsl(var(--secondary))"
                               fill="hsl(var(--secondary))"
-                              fillOpacity={0.6}
+                              fillOpacity={0.5}
+                              strokeWidth={3}
                             />
                             <Radar
-                              name="National"
+                              name="National Average"
                               dataKey="national"
                               stroke="hsl(var(--primary))"
                               fill="hsl(var(--primary))"
-                              fillOpacity={0.2}
+                              fillOpacity={0.15}
+                              strokeWidth={2}
+                              strokeDasharray="5 5"
                             />
                             <ChartTooltip content={<ChartTooltipContent />} />
                           </RadarChart>
                         </ResponsiveContainer>
                       </ChartContainer>
                     </div>
-                    <div className="flex justify-center gap-8 mt-6">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-secondary" />
-                        <span className="text-xs font-bold text-primary">Your DNA Pattern</span>
+                    <div className="flex justify-center gap-12 mt-10 border-t pt-10">
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 rounded-full bg-secondary shadow-lg shadow-secondary/30" />
+                        <span className="text-sm font-black text-primary">Elite DNA Match</span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-primary" />
-                        <span className="text-xs font-bold text-muted-foreground">National Average Pattern</span>
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 rounded-full bg-primary/20 border-2 border-primary/40" />
+                        <span className="text-sm font-bold text-muted-foreground">National Benchmark</span>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
                 {/* Score Breakdown Sidebar */}
-                <div className="space-y-6">
-                   <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-white text-center">
-                      <h4 className="font-bold text-primary mb-6 flex items-center justify-center gap-2">
+                <div className="lg:col-span-4 space-y-8">
+                   <Card className="border-none shadow-2xl rounded-[3rem] p-12 bg-white text-center group hover:bg-primary transition-all duration-500">
+                      <h4 className="font-black text-primary group-hover:text-white mb-8 flex items-center justify-center gap-2 uppercase tracking-widest text-xs transition-colors">
                         <TrendingUp className="h-5 w-5 text-secondary" /> National Standing
                       </h4>
-                      <div className="text-7xl font-black text-primary tabular-nums mb-2">98.4</div>
-                      <p className="text-[10px] font-black uppercase text-secondary tracking-widest">Better than 49,200 students</p>
-                      <div className="mt-8 pt-8 border-t border-dashed space-y-4">
+                      <div className="text-8xl font-black text-primary group-hover:text-secondary tabular-nums mb-4 transition-colors">98.4</div>
+                      <p className="text-sm font-black uppercase text-secondary tracking-widest">Better than 49,200 Scholars</p>
+                      <div className="mt-10 pt-10 border-t border-dashed space-y-6">
                          <div className="flex justify-between items-center">
-                           <span className="text-xs font-bold text-muted-foreground uppercase">National Rank</span>
-                           <span className="text-lg font-black text-primary">#142</span>
+                           <span className="text-xs font-bold text-muted-foreground uppercase group-hover:text-white/60 transition-colors">National Rank</span>
+                           <span className="text-2xl font-black text-primary group-hover:text-white transition-colors">#142</span>
                          </div>
                          <div className="flex justify-between items-center">
-                           <span className="text-xs font-bold text-muted-foreground uppercase">Merit Tier</span>
-                           <Badge className="bg-secondary text-secondary-foreground">Elite Scholar</Badge>
+                           <span className="text-xs font-bold text-muted-foreground uppercase group-hover:text-white/60 transition-colors">Merit Tier</span>
+                           <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1">Elite Scholar</Badge>
                          </div>
                          <div className="flex justify-between items-center">
-                           <span className="text-xs font-bold text-muted-foreground uppercase">State Rank (Delhi)</span>
-                           <span className="text-lg font-black text-secondary">#18</span>
+                           <span className="text-xs font-bold text-muted-foreground uppercase group-hover:text-white/60 transition-colors">Scholarship Eligibility</span>
+                           <span className="text-2xl font-black text-emerald-500 group-hover:text-emerald-400 transition-colors">Qualified</span>
                          </div>
                       </div>
                    </Card>
                    
-                   <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-secondary text-secondary-foreground relative overflow-hidden">
+                   <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-secondary text-secondary-foreground relative overflow-hidden group hover:scale-[1.05] transition-transform">
                       <div className="absolute top-0 right-0 p-4 opacity-10">
-                        <Star className="h-20 w-20 fill-current" />
+                        <Crown className="h-24 w-24 fill-current" />
                       </div>
-                      <h4 className="font-bold mb-4">Award Status</h4>
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                          <Medal className="h-6 w-6" />
+                      <h4 className="font-black mb-6 uppercase tracking-widest text-xs">National Award Vetting</h4>
+                      <div className="flex items-center gap-6">
+                        <div className="w-16 h-16 bg-white/20 rounded-[1.5rem] flex items-center justify-center shadow-xl">
+                          <Medal className="h-8 w-8" />
                         </div>
                         <div>
-                          <p className="font-black text-xl leading-none">Silver Medal</p>
-                          <p className="text-[10px] uppercase font-bold opacity-60">National Cycle 2024</p>
+                          <p className="font-black text-3xl leading-none">Silver Medal</p>
+                          <p className="text-xs uppercase font-bold opacity-70 mt-1">Class 6 | Mathematics</p>
                         </div>
                       </div>
-                      <Button className="w-full mt-6 bg-white text-primary hover:bg-white/90 font-black rounded-xl h-12">
+                      <Button className="w-full mt-8 bg-white text-primary hover:bg-white/90 font-black rounded-2xl h-14 shadow-xl">
                         Claim Physical Merit Medal
                       </Button>
                    </Card>
                 </div>
              </div>
 
-             {/* AI Feedback */}
+             {/* AI Feedback - AJINKYA ENGINE */}
              <FeedbackTool />
              
              {/* DNA Prediciton Card */}
-             <Card className="border-none shadow-2xl rounded-[3rem] p-12 bg-white text-center">
-               <div className="max-w-2xl mx-auto space-y-6">
-                 <ShieldCheck className="h-12 w-12 text-secondary mx-auto" />
-                 <h3 className="text-2xl font-bold text-primary font-headline">Future Merit Path Prediction</h3>
-                 <p className="text-muted-foreground leading-relaxed italic">
-                   "Based on your high logical synthesis (85%) and concepts (80%), your Merit DNA aligns perfectly with careers in Theoretical Physics and Data Science. You are recommended for the Professor-Scholar Mentorship program."
+             <Card className="border-none shadow-2xl rounded-[4rem] p-16 bg-white text-center relative overflow-hidden border-2 border-secondary/10">
+               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-secondary to-transparent" />
+               <div className="max-w-3xl mx-auto space-y-10">
+                 <ShieldCheck className="h-16 w-16 text-secondary mx-auto animate-pulse" />
+                 <h3 className="text-4xl font-bold text-primary font-headline tracking-tight">Future <span className="text-secondary italic">Merit Prediction.</span></h3>
+                 <p className="text-xl text-muted-foreground leading-relaxed italic font-light">
+                   "Your DNA pattern shows an exceptional synthesis for Logic (85%) and Accuracy (95%). This alignment is characteristic of India's top 0.1% of research scholars. You are strongly recommended for the <strong>Professor-Scholar Mentorship</strong> program."
                  </p>
-                 <Button className="bg-primary text-white h-12 px-10 rounded-full font-bold" asChild>
-                   <Link href="/mentorship">Explore Mentorship Bridge <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                 </Button>
+                 <div className="flex flex-col sm:flex-row justify-center gap-6">
+                   <Button size="lg" className="bg-primary text-white h-16 px-12 rounded-full font-black text-lg shadow-xl" asChild>
+                     <Link href="/mentorship">Unlock Mentorship Bridge <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                   </Button>
+                   <Button size="lg" variant="outline" className="h-16 px-12 rounded-full font-bold border-primary/20 text-primary">
+                     Download Career Blueprint
+                   </Button>
+                 </div>
                </div>
              </Card>
           </div>
         )}
-
-        <section className="mt-24 text-center">
-           <h3 className="font-headline text-3xl font-bold text-primary mb-12">Institutional Merit Breakdown</h3>
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { title: "National Benchmarking", desc: "Compare your DNA pattern against 50,000+ peers nationwide.", icon: Trophy },
-                { title: "Psychometric DNA", desc: "Deep dive into your cognitive strengths in specific academic domains.", icon: Target },
-                { title: "Blockchain Certification", desc: "Download high-security verified digital merit credentials.", icon: ShieldCheck }
-              ].map((item, i) => (
-                <div key={i} className="bg-white p-10 rounded-[2.5rem] border border-border shadow-sm hover:shadow-xl transition-all">
-                  <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center text-primary mx-auto mb-6">
-                    <item.icon className="h-7 w-7" />
-                  </div>
-                  <h4 className="text-xl font-bold text-primary mb-3">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-           </div>
-        </section>
       </div>
     </div>
   )

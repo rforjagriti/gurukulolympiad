@@ -24,7 +24,7 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 222 54% 24%;
-    --radius: 0.75rem;
+    --radius: 1.25rem;
   }
 }
 
@@ -43,7 +43,7 @@
 @layer utilities {
   .animate-marquee {
     display: inline-flex;
-    animation: marquee 30s linear infinite;
+    animation: marquee 35s linear infinite;
   }
   
   @keyframes marquee {
@@ -52,118 +52,38 @@
   }
 }
 
+/* Custom Authority Animations */
+.auth-glow {
+  box-shadow: 0 0 20px rgba(197, 160, 33, 0.2);
+}
+
+.auth-border {
+  border-left: 6px solid #C5A021;
+}
+
 @media print {
   @page {
     margin: 1.5cm;
     size: A4;
   }
 
-  /* Hide all UI elements for PDF */
   .no-print, 
   nav, 
   header, 
   footer, 
   button, 
-  .sticky,
-  aside,
-  .toaster,
-  [role="status"],
-  [data-radix-popper-content-wrapper],
-  .lucide {
+  .sticky {
     display: none !important;
   }
   
-  /* Reset layout for perfect PDF print */
   body {
     background: white !important;
     color: black !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-  }
-  
-  main {
-    padding: 0 !important;
-    margin: 0 !important;
   }
 
-  .container {
-    max-width: 100% !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  #syllabus-content {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-
-  /* Force grid columns to be readable in A4 PDF */
-  .grid {
-    display: block !important;
-  }
-
-  .lg\:col-span-8, .lg\:col-span-12 {
-    width: 100% !important;
-    margin: 0 !important;
-  }
-
-  .lg\:col-span-4 {
-    display: none !important; /* Hide sidebar stats in PDF as they take too much space */
-  }
-
-  /* Professional Typography for PDF */
-  h1 { font-size: 28pt !important; color: #1C315E !important; margin-bottom: 20pt !important; text-align: left !important; }
-  h2 { font-size: 22pt !important; color: #1C315E !important; margin-bottom: 15pt !important; border-bottom: 2px solid #C5A021 !important; padding-bottom: 5pt !important; }
-  h3 { font-size: 18pt !important; color: #1C315E !important; margin-bottom: 10pt !important; }
-  h4 { font-size: 12pt !important; color: #C5A021 !important; margin-top: 15pt !important; font-weight: bold !important; border-left: 3px solid #C5A021 !important; padding-left: 10pt !important; }
-  p, li, span { font-size: 10pt !important; color: #334155 !important; line-height: 1.5 !important; }
-
-  /* Card and Structure Reset for Print */
   .card {
+    break-inside: avoid;
     border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
-    border-radius: 12pt !important;
-    margin-bottom: 25pt !important;
-    padding: 20pt !important;
-    break-inside: avoid;
-  }
-
-  /* Topic Grid in PDF should be double column */
-  .pl-16 {
-    padding-left: 0 !important;
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 15pt !important;
-    margin-top: 10pt !important;
-  }
-
-  .bg-primary\/5, .bg-accent\/5, .bg-secondary\/5, .bg-muted\/30 {
-    background-color: transparent !important;
-    border: 1px solid #f1f5f9 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  /* PDF Content Specifics */
-  .print\:break-inside-avoid {
-    break-inside: avoid !important;
-  }
-
-  .print\:border {
-    border: 1px solid #e2e8f0 !important;
-  }
-
-  .print\:bg-transparent {
-    background-color: transparent !important;
-  }
-
-  .print\:rounded-2xl {
-    border-radius: 15pt !important;
-  }
-
-  .print\:mb-10 {
-    margin-bottom: 20pt !important;
   }
 }

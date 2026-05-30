@@ -3,7 +3,7 @@
   "entities": {
     "UserProfile": {
       "title": "User Profile",
-      "description": "Detailed profile information for students and parents on the national platform.",
+      "description": "Detailed profile information for students and parents on the national platform, including elite merit metrics.",
       "type": "object",
       "properties": {
         "uid": { "type": "string" },
@@ -13,6 +13,8 @@
         "grade": { "type": "string" },
         "city": { "type": "string" },
         "phoneNumber": { "type": "string" },
+        "dronaScore": { "type": "number", "description": "National cumulative merit score." },
+        "meritTier": { "type": "string", "enum": ["Aspirant", "Scholar", "Elite", "Drona_Gold"] },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "fullName", "email"]
@@ -41,6 +43,7 @@
         "maxScore": { "type": "number" },
         "percentile": { "type": "number" },
         "nationalRank": { "type": "number" },
+        "securityHash": { "type": "string", "description": "Blockchain verification hash for the result." },
         "competencies": {
           "type": "object",
           "properties": {
@@ -69,7 +72,7 @@
     },
     "/results/{resultId}": {
       "schema": "PerformanceResult",
-      "description": "Verified national merit data."
+      "description": "Verified national merit data with blockchain security."
     }
   }
 }

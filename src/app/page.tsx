@@ -29,7 +29,12 @@ import {
   Lock,
   Sparkles,
   BarChart3,
-  Search
+  Search,
+  ZapIcon,
+  MousePointer2,
+  History,
+  TrendingUp,
+  Cpu
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -85,22 +90,22 @@ export default function Home() {
 
         <div className="container mx-auto px-4 relative z-10 pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-7 space-y-10">
-              <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+            <div className="lg:col-span-7 space-y-10 text-center lg:text-left">
+              <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mx-auto lg:mx-0">
                 <div className="h-2 w-2 rounded-full bg-secondary animate-pulse" />
                 <span className="text-[10px] font-black text-white uppercase tracking-[0.5em]">The National Standard of Academic Honor</span>
               </div>
               
-              <h1 className="font-headline text-6xl md:text-[8rem] font-black leading-[0.85] tracking-tighter">
-                Honoring <br />
-                <span className="text-secondary italic underline decoration-secondary/10">Scholastic Pride.</span>
+              <h1 className="font-headline text-5xl md:text-[7rem] font-black leading-[0.9] tracking-tighter">
+                Defining <br />
+                <span className="text-secondary italic underline decoration-secondary/10">National Merit.</span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-white/50 font-light leading-relaxed max-w-2xl">
-                Serving the nation since 2023. Building a legacy of <span className="text-white font-medium">intellectual excellence</span> through rigorous national benchmarking.
+              <p className="text-xl md:text-2xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Join 50,000+ elite scholars. Benchmark your potential with India's most rigorous academic evaluation framework.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-6 pt-4">
+              <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
                 <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild>
                   <Link href="/registration">Enroll Student <ArrowRight className="ml-3 h-6 w-6" /></Link>
                 </Button>
@@ -111,34 +116,34 @@ export default function Home() {
             </div>
             
             <div className="lg:col-span-5 hidden lg:block">
-              <div className="p-12 bg-white/5 backdrop-blur-3xl rounded-[4rem] border border-white/10 shadow-2xl relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:rotate-12 transition-transform">
-                  <QrCode className="h-32 w-32" />
+              <div className="p-10 bg-white/5 backdrop-blur-3xl rounded-[3.5rem] border border-white/10 shadow-2xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:rotate-12 transition-transform">
+                  <Cpu className="h-32 w-32 text-secondary" />
                 </div>
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-8">
-                    <div className="p-4 bg-secondary rounded-[1.5rem] shadow-xl">
+                    <div className="p-4 bg-secondary rounded-[1.2rem] shadow-xl">
                       <ShieldCheck className="h-7 w-7 text-secondary-foreground" />
                     </div>
                     <div>
-                      <h4 className="text-2xl font-bold">Merit Lookup</h4>
-                      <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-black">Instant Achievement Check</p>
+                      <h4 className="text-2xl font-bold">Merit Registry</h4>
+                      <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-black">Secure Verification Portal</p>
                     </div>
                   </div>
                   <div className="space-y-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] uppercase tracking-widest text-white/60 font-black ml-2">Verification ID / Roll No</label>
+                      <label className="text-[10px] uppercase tracking-widest text-white/60 font-black ml-2">National Roll Number</label>
                       <input 
                         type="text" 
                         placeholder="e.g. GOH-2025-XXXX" 
-                        className="w-full bg-white/5 border border-white/10 rounded-2xl h-16 px-6 text-lg focus:outline-none focus:ring-2 focus:ring-secondary transition-all"
+                        className="w-full bg-white/5 border border-white/10 rounded-2xl h-14 px-6 text-lg focus:outline-none focus:ring-2 focus:ring-secondary transition-all"
                       />
                     </div>
-                    <Button className="w-full h-16 bg-primary border border-white/10 hover:bg-white/5 font-black text-lg rounded-2xl transition-all" asChild>
-                       <Link href="/results" className="flex items-center justify-center">Validate Credentials</Link>
+                    <Button className="w-full h-14 bg-primary border border-white/10 hover:bg-white/5 font-black text-lg rounded-2xl transition-all" asChild>
+                       <Link href="/results" className="flex items-center justify-center">Authenticate Merit</Link>
                     </Button>
                     <div className="flex items-center justify-center gap-2 text-[10px] text-white/30 uppercase tracking-[0.2em] font-black">
-                      <Lock className="h-3 w-3" /> Secure National Registry
+                      <Lock className="h-3 w-3" /> Encrypted National Database
                     </div>
                   </div>
                 </div>
@@ -151,8 +156,73 @@ export default function Home() {
       {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
       <ImpactCounters />
 
-      {/* BENCHMARKING ADVANTAGE - THE CONVINCING SEGMENT */}
-      <section className="py-32 bg-white border-b">
+      {/* DRONA IQ - INSTANT CHALLENGE (KILLER FEATURE) */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="relative">
+              <div className="bg-primary p-12 rounded-[4rem] text-white shadow-2xl relative z-10">
+                <div className="flex items-center gap-3 mb-8">
+                  <ZapIcon className="h-6 w-6 text-secondary fill-secondary" />
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-secondary">Drona IQ - Instant Challenge</span>
+                </div>
+                <h3 className="text-3xl font-bold font-headline mb-6">Question of the Day</h3>
+                <div className="p-8 bg-white/5 rounded-3xl border border-white/10 space-y-6">
+                   <p className="text-lg font-light leading-relaxed">
+                     "A clock strikes once at 1 o'clock, twice at 2 o'clock, and so on. How many times will it strike in 24 hours?"
+                   </p>
+                   <div className="grid grid-cols-2 gap-4">
+                      {['156', '300', '144', '78'].map((ans) => (
+                        <button key={ans} className="h-14 border border-white/10 rounded-2xl flex items-center justify-center font-bold hover:bg-secondary hover:text-secondary-foreground transition-all">
+                          {ans}
+                        </button>
+                      ))}
+                   </div>
+                </div>
+                <div className="mt-8 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-white/40">
+                  <span>Category: Logical Reasoning</span>
+                  <span className="flex items-center gap-2"><MousePointer2 className="h-3 w-3" /> 12,450 Participated Today</span>
+                </div>
+              </div>
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/20 rounded-full blur-[80px]" />
+            </div>
+
+            <div className="space-y-10">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/5 text-primary border border-primary/10">
+                <Sparkles className="h-4 w-4 text-secondary" />
+                <span className="text-[10px] font-black uppercase tracking-widest">Scientific Engagement</span>
+              </div>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">Engagement <br /><span className="text-secondary italic">Redefined.</span></h2>
+              <p className="text-xl text-muted-foreground leading-relaxed font-light">
+                Gurukul isn't just an exam; it's a 365-day intellectual journey. Our Drona IQ challenges keep the mind sharp long after the competition ends.
+              </p>
+              <div className="space-y-6">
+                 <div className="flex gap-6 items-start">
+                   <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center shrink-0">
+                     <History className="h-6 w-6 text-secondary" />
+                   </div>
+                   <div>
+                     <h4 className="font-bold text-primary mb-1">Adaptive Learning</h4>
+                     <p className="text-sm text-muted-foreground">Every challenge is calibrated to the student's previous year performance.</p>
+                   </div>
+                 </div>
+                 <div className="flex gap-6 items-start">
+                   <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center shrink-0">
+                     <TrendingUp className="h-6 w-6 text-primary" />
+                   </div>
+                   <div>
+                     <h4 className="font-bold text-primary mb-1">Live Leaderboards</h4>
+                     <p className="text-sm text-muted-foreground">Daily rewards and national badges for consistent top performers.</p>
+                   </div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NATIONAL BENCHMARKING - THE CONVINCER */}
+      <section className="py-32 bg-[#F7F8FA] border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-10">
@@ -166,85 +236,58 @@ export default function Home() {
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="p-8 bg-[#F7F8FA] rounded-[3rem] border border-border">
+                <div className="p-10 bg-white rounded-[3rem] border border-border shadow-sm">
                   <h4 className="font-bold text-primary mb-2">School Exams</h4>
                   <p className="text-xs text-muted-foreground">Focus on rote learning and fixed syllabus. Lacks competitive pressure.</p>
+                  <div className="mt-6 flex gap-2">
+                    <div className="h-1.5 flex-1 bg-muted rounded-full overflow-hidden">
+                       <div className="bg-primary/20 h-full w-[100%]" />
+                    </div>
+                  </div>
                 </div>
-                <div className="p-8 bg-primary text-white rounded-[3rem] shadow-xl relative overflow-hidden">
-                  <div className="absolute top-0 right-0 p-4 opacity-10">
+                <div className="p-10 bg-primary text-white rounded-[3rem] shadow-2xl relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
                     <Trophy className="h-12 w-12" />
                   </div>
                   <h4 className="font-bold text-secondary mb-2">Gurukul Standard</h4>
                   <p className="text-xs text-white/60">Scientific Hot-Spot (HOTS) evaluation. National ranking against 50,000+ peers.</p>
+                  <div className="mt-6 flex gap-2">
+                    <div className="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+                       <div className="bg-secondary h-full w-[98%]" />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="relative">
-              <div className="bg-muted p-1 rounded-[4.5rem] shadow-inner">
-                <div className="bg-white p-12 rounded-[4rem] shadow-2xl border border-border">
-                  <div className="space-y-8">
-                     <div className="flex justify-between items-end">
-                       <h5 className="font-headline text-2xl font-bold text-primary">Merit Analysis</h5>
-                       <span className="text-[10px] font-black uppercase text-secondary">Verified Framework</span>
+              <div className="bg-white p-12 rounded-[4rem] shadow-2xl border border-border">
+                <h3 className="font-headline text-2xl font-bold text-primary mb-8 text-center">National Percentile Predictor</h3>
+                <div className="space-y-8">
+                   <div className="space-y-2">
+                     <label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Expected Score (Mock)</label>
+                     <input type="range" className="w-full accent-primary" />
+                     <div className="flex justify-between text-[10px] font-bold">
+                       <span>0</span>
+                       <span>100</span>
                      </div>
-                     <div className="space-y-6">
-                        {[
-                          { label: "Conceptual Depth", val: 98, color: "bg-primary" },
-                          { label: "Logic Application", val: 85, color: "bg-secondary" },
-                          { label: "Speed & Accuracy", val: 92, color: "bg-accent" }
-                        ].map((metric, idx) => (
-                          <div key={idx} className="space-y-2">
-                             <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
-                               <span>{metric.label}</span>
-                               <span>{metric.val}%</span>
-                             </div>
-                             <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
-                               <div className={`${metric.color} h-full rounded-full`} style={{ width: `${metric.val}%` }} />
-                             </div>
-                          </div>
-                        ))}
-                     </div>
-                     <div className="pt-6 border-t flex items-center gap-4 text-xs text-muted-foreground italic">
-                        <Sparkles className="h-4 w-4 text-secondary" /> 
-                        Scientifically calibrated for Classes 1-12 across India.
-                     </div>
-                  </div>
+                   </div>
+                   <div className="p-8 bg-primary/5 rounded-3xl border border-dashed border-primary/20 text-center">
+                      <div className="text-6xl font-black text-primary mb-2">94.2</div>
+                      <p className="text-[10px] font-black uppercase text-secondary tracking-widest">Predicted National Percentile</p>
+                   </div>
+                   <p className="text-[10px] text-center text-muted-foreground italic">
+                     *Based on 2024 cycle historical data for Grade 6 Mathematics.
+                   </p>
+                   <Button className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+                     Download Full Analysis Roadmap
+                   </Button>
                 </div>
+              </div>
+              <div className="absolute -bottom-10 -right-10 bg-primary p-8 rounded-3xl shadow-2xl hidden md:block">
+                 <Target className="h-10 w-10 text-secondary" />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* THE MERIT JOURNEY - STEPPER */}
-      <section className="py-32 bg-[#F7F8FA] relative">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-24">
-            <h2 className="font-headline text-5xl md:text-8xl font-bold text-primary mb-8 tracking-tighter">The Path to <span className="text-secondary italic underline decoration-secondary/10">Recognition.</span></h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-light">A structured, elite framework for identifying and nurturing India's young talent.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 relative">
-            <div className="hidden md:block absolute top-14 left-0 right-0 h-[2px] bg-muted-foreground/10 -z-10" />
-            {[
-              { title: "National Enrollment", desc: "Secure your eligibility in the current cycle.", icon: UserPlus, meta: "STEP 1" },
-              { title: "Strategic Prep", desc: "Access the Drona IQ resources & blueprint.", icon: BookOpen, meta: "STEP 2" },
-              { title: "Competitive Phase", desc: "Participate in national proctored exams.", icon: Flag, meta: "STEP 3" },
-              { title: "Elite Achievement", desc: "Claim your medals, grants & merit rank.", icon: Trophy, meta: "STEP 4" }
-            ].map((step, i) => (
-              <div key={i} className="flex flex-col items-center text-center group">
-                <div className="w-28 h-28 bg-white border border-border rounded-[3rem] flex items-center justify-center text-primary mb-8 shadow-xl group-hover:bg-primary group-hover:text-white transition-all duration-500 relative hover:rotate-6">
-                  <step.icon className="h-10 w-10" />
-                  <div className="absolute -top-3 -right-3 w-10 h-10 bg-secondary rounded-full border-4 border-white flex items-center justify-center text-[10px] font-black shadow-lg">
-                    {i + 1}
-                  </div>
-                </div>
-                <div className="text-[10px] font-black text-secondary uppercase tracking-[0.4em] mb-3">{step.meta}</div>
-                <h4 className="text-2xl font-bold text-primary mb-3">{step.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed px-4">{step.desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -297,11 +340,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TRUST MARQUEE - ELITE INSTITUTIONS */}
+      <section className="py-20 bg-primary overflow-hidden border-y border-white/5">
+        <div className="container mx-auto px-4 mb-12 text-center">
+           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Trusted by over 500+ Prestigious Institutions Nationwide</p>
+        </div>
+        <div className="flex items-center animate-marquee gap-24 opacity-30">
+          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i) => (
+            <div key={i} className="flex items-center gap-4 text-white">
+              <School className="h-8 w-8" />
+              <span className="font-headline text-2xl font-bold whitespace-nowrap">National School {i}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SUBJECT EXCELLENCE GALAXY */}
       <section className="py-32 bg-[#1C315E] text-white relative overflow-hidden">
         <div className="absolute bottom-0 right-0 w-[50rem] h-[50rem] bg-secondary/5 rounded-full blur-[200px] pointer-events-none" />
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-24">
+          <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-24 text-center lg:text-left">
             <div className="max-w-3xl">
               <h2 className="font-headline text-5xl md:text-[7rem] font-bold mb-8">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
               <p className="text-2xl text-white/40 font-light leading-relaxed">
@@ -340,9 +398,9 @@ export default function Home() {
       {/* HALL OF MERIT - TOPPERS */}
       <section className="py-32 bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row justify-between items-end gap-8 mb-20">
+          <div className="flex flex-col lg:flex-row justify-between items-end gap-8 mb-20 text-center lg:text-left">
             <div className="max-w-2xl">
-              <h2 className="font-headline text-5xl md:text-8xl font-bold text-primary mb-6 tracking-tighter">Hall of <span className="text-secondary italic">Merit.</span></h2>
+              <h2 className="font-headline text-5xl md:text-[8rem] font-bold text-primary mb-6 tracking-tighter">Hall of <span className="text-secondary italic">Merit.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">Celebrating the national rank holders of the 2024 academic cycle.</p>
             </div>
             <Button variant="link" className="text-primary font-bold text-lg p-0" asChild>
@@ -378,11 +436,11 @@ export default function Home() {
                  <Trophy className="h-16 w-16 text-primary" />
                </div>
             </div>
-            <h2 className="font-headline text-6xl md:text-[9rem] font-black text-primary leading-[0.8] tracking-tighter">
+            <h2 className="font-headline text-6xl md:text-[9.5rem] font-black text-primary leading-[0.8] tracking-tighter">
               Define Your <br /><span className="text-secondary italic underline decoration-secondary/10">Legacy.</span>
             </h2>
             <p className="text-2xl md:text-3xl text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
-              Join the national movement of academic excellence. Enroll for the 2025-26 cycle today.
+              The Drona IQ Merit Certificate is a national credential for life. Join the movement today.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-8 pt-6">
               <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-24 px-20 rounded-full text-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all" asChild>

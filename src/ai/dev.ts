@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generate-olympiad-feedback.ts';
+import '@/ai/flows/generate-certificate-citation.ts';

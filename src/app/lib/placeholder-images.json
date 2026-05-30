@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "exam-hall",
+      "description": "Students taking an Olympiad exam in a structured hall",
+      "imageUrl": "https://picsum.photos/seed/exam1/1200/800",
+      "imageHint": "classroom student exam"
+    },
+    {
+      "id": "painting-competition",
+      "description": "Children participating in a painting competition",
+      "imageUrl": "https://picsum.photos/seed/art1/1200/800",
+      "imageHint": "children painting competition"
+    },
+    {
+      "id": "prize-distribution",
+      "description": "A student receiving a trophy on stage",
+      "imageUrl": "https://picsum.photos/seed/award1/1200/800",
+      "imageHint": "student award trophy"
+    },
+    {
+      "id": "medal-ceremony",
+      "description": "Close up of gold, silver, and bronze medals",
+      "imageUrl": "https://picsum.photos/seed/medal1/800/600",
+      "imageHint": "medals achievement"
+    },
+    {
+      "id": "school-event",
+      "description": "A group of students and teachers posing with a school banner",
+      "imageUrl": "https://picsum.photos/seed/school1/1200/800",
+      "imageHint": "school group event"
+    },
+    {
+      "id": "certificate-closeup",
+      "description": "A high-quality merit certificate",
+      "imageUrl": "https://picsum.photos/seed/cert1/800/600",
+      "imageHint": "merit certificate"
+    }
+  ]
+}

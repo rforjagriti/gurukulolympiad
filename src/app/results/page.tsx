@@ -18,7 +18,10 @@ import {
   Lock,
   Download,
   Activity,
-  Crown
+  Crown,
+  Sparkles,
+  Zap,
+  GraduationCap
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -224,23 +227,20 @@ export default function ResultsPage() {
                       </div>
                    </Card>
                    
-                   <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-secondary text-secondary-foreground relative overflow-hidden group hover:scale-[1.05] transition-transform">
+                   {/* NATIONAL CAREER PROPHECY - THE AJINKYA EDGE */}
+                   <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-[#1C5D80] text-white relative overflow-hidden group">
                       <div className="absolute top-0 right-0 p-4 opacity-10">
-                        <Crown className="h-24 w-24 fill-current" />
+                        <Zap className="h-24 w-24 fill-current text-secondary" />
                       </div>
-                      <h4 className="font-black mb-6 uppercase tracking-widest text-xs">National Award Vetting</h4>
-                      <div className="flex items-center gap-6">
-                        <div className="w-16 h-16 bg-white/20 rounded-[1.5rem] flex items-center justify-center shadow-xl">
-                          <Medal className="h-8 w-8" />
-                        </div>
-                        <div>
-                          <p className="font-black text-3xl leading-none">Silver Medal</p>
-                          <p className="text-xs uppercase font-bold opacity-70 mt-1">Class 6 | Mathematics</p>
-                        </div>
+                      <Badge className="bg-secondary text-secondary-foreground font-black mb-4">PREMIUM PROPHECY</Badge>
+                      <h4 className="text-xl font-bold mb-4">National Career Path</h4>
+                      <p className="text-xs text-white/60 italic leading-relaxed mb-6">
+                        "Your DNA pattern shows exceptional synthesis for Logic (85%) and Accuracy (95%). This alignment is characteristic of India's top 0.1% research scholars."
+                      </p>
+                      <div className="p-4 bg-white/10 rounded-2xl flex items-center gap-3">
+                         <Target className="h-6 w-6 text-secondary" />
+                         <span className="text-sm font-black">Future Strategic Leader</span>
                       </div>
-                      <Button className="w-full mt-8 bg-white text-primary hover:bg-white/90 font-black rounded-2xl h-14 shadow-xl">
-                        Claim Physical Merit Medal
-                      </Button>
                    </Card>
                 </div>
              </div>
@@ -248,21 +248,21 @@ export default function ResultsPage() {
              {/* AI Feedback - AJINKYA ENGINE */}
              <FeedbackTool />
              
-             {/* DNA Prediciton Card */}
+             {/* FINAL AUTHORITY CARD */}
              <Card className="border-none shadow-2xl rounded-[4rem] p-16 bg-white text-center relative overflow-hidden border-2 border-secondary/10">
                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-secondary to-transparent" />
                <div className="max-w-3xl mx-auto space-y-10">
                  <ShieldCheck className="h-16 w-16 text-secondary mx-auto animate-pulse" />
-                 <h3 className="text-4xl font-bold text-primary font-headline tracking-tight">Future <span className="text-secondary italic">Merit Prediction.</span></h3>
+                 <h3 className="text-4xl font-bold text-primary font-headline tracking-tight">Access Your <span className="text-secondary italic">Physical Honors.</span></h3>
                  <p className="text-xl text-muted-foreground leading-relaxed italic font-light">
-                   "Your DNA pattern shows an exceptional synthesis for Logic (85%) and Accuracy (95%). This alignment is characteristic of India's top 0.1% of research scholars. You are strongly recommended for the <strong>Professor-Scholar Mentorship</strong> program."
+                   As a National Rank holder, you are eligible for the physical **Gold Medal of Excellence** and a printed citation signed by the National Expert Panel.
                  </p>
                  <div className="flex flex-col sm:flex-row justify-center gap-6">
                    <Button size="lg" className="bg-primary text-white h-16 px-12 rounded-full font-black text-lg shadow-xl" asChild>
-                     <Link href="/mentorship">Unlock Mentorship Bridge <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                     <Link href="/awards">Claim My Medal <ArrowRight className="ml-2 h-5 w-5" /></Link>
                    </Button>
-                   <Button size="lg" variant="outline" className="h-16 px-12 rounded-full font-bold border-primary/20 text-primary">
-                     Download Career Blueprint
+                   <Button size="lg" variant="outline" className="h-16 px-12 rounded-full font-bold border-primary/20 text-primary" asChild>
+                     <Link href="/mentorship">View Mentorship Roadmap</Link>
                    </Button>
                  </div>
                </div>
@@ -273,3 +273,4 @@ export default function ResultsPage() {
     </div>
   )
 }
+

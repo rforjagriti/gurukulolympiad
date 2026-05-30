@@ -1,7 +1,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock } from "lucide-react"
+import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock, Database } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
@@ -50,6 +50,31 @@ export default function AwardsPage() {
           <p className="text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
             At Gurukul Olympiad, every milestone is celebrated. We recognize the hard work, grit, and brilliance of our young scholars.
           </p>
+        </div>
+      </section>
+
+      {/* BLOCKCHAIN LEDGER VERIFICATION - NEW AUTHORITY FEATURE */}
+      <section className="py-12 -mt-10 relative z-20">
+        <div className="container mx-auto px-4">
+           <Card className="bg-white border-none shadow-2xl rounded-[3rem] p-8 flex flex-col md:flex-row items-center justify-between gap-8 border-t-4 border-secondary">
+              <div className="flex items-center gap-6">
+                <div className="h-16 w-16 bg-primary/5 rounded-2xl flex items-center justify-center text-primary">
+                  <Database className="h-8 w-8 text-secondary" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-primary">National Merit Ledger</h3>
+                  <p className="text-sm text-muted-foreground">Immutable achievement records secured by AES-256 encryption.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                 <input 
+                   type="text" 
+                   placeholder="Enter Certificate ID" 
+                   className="bg-muted/50 border border-border rounded-xl px-6 h-12 focus:ring-2 focus:ring-secondary outline-none font-mono text-sm"
+                 />
+                 <Button className="bg-primary text-white h-12 rounded-xl font-bold px-8">Verify Merit</Button>
+              </div>
+           </Card>
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ImpactCounters } from '@/components/ui/impact-counters';
 import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
 import { 
   ArrowRight, 
   Trophy, 
@@ -18,15 +19,14 @@ import {
   Lock, 
   Sparkles, 
   BarChart3, 
-  MousePointer2, 
   History, 
   TrendingUp, 
   Cpu, 
   Crown, 
-  ZapIcon,
   Map,
   Activity,
-  Heart
+  Heart,
+  Fingerprint
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -71,20 +71,20 @@ export default function Home() {
               </div>
               
               <h1 className="font-headline text-5xl md:text-[7.5rem] font-black leading-[0.85] tracking-tighter">
-                Manual <br />
-                <span className="text-secondary italic underline decoration-secondary/10">Excellence.</span>
+                National <br />
+                <span className="text-secondary italic underline decoration-secondary/10">Authority.</span>
               </h1>
 
               <p className="text-xl md:text-2xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Benchmarking human potential with India's first digital-human hybrid evaluation framework. Built for the elite, verified by the Ajinkya Standard.
+                India's premier digital-human hybrid merit standard. Built for the elite, manually vetted, and verified by the Ajinkya Standard.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
                 <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild>
-                  <Link href="/registration">Enroll Now <ArrowRight className="ml-3 h-6 w-6" /></Link>
+                  <Link href="/registration">Enroll for 2025 <ArrowRight className="ml-3 h-6 w-6" /></Link>
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-xl backdrop-blur-sm" asChild>
-                  <Link href="/syllabus">Expert Manuals</Link>
+                  <Link href="/syllabus">Expert Frameworks</Link>
                 </Button>
               </div>
             </div>
@@ -92,32 +92,20 @@ export default function Home() {
             <div className="lg:col-span-5 hidden lg:block">
               <div className="p-12 bg-white/5 backdrop-blur-3xl rounded-[3.5rem] border border-white/10 shadow-2xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:rotate-12 transition-transform">
-                  <Cpu className="h-32 w-32 text-secondary" />
+                  <Fingerprint className="h-32 w-32 text-secondary" />
                 </div>
-                <div className="relative z-10">
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="p-4 bg-secondary rounded-[1.2rem] shadow-xl">
-                      <ShieldCheck className="h-7 w-7 text-secondary-foreground" />
+                <div className="relative z-10 text-center">
+                  <Trophy className="h-20 w-20 text-secondary mx-auto mb-6 animate-bounce" />
+                  <h4 className="text-3xl font-bold mb-2">Merit Registry</h4>
+                  <p className="text-xs text-white/40 uppercase tracking-widest font-black mb-8">Authenticated by Ajinkya Panel</p>
+                  <div className="space-y-4">
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+                      <span className="text-xs font-bold text-white/60">Active Scholars</span>
+                      <span className="text-lg font-black text-secondary">50,000+</span>
                     </div>
-                    <div>
-                      <h4 className="text-2xl font-bold text-white">Ajinkya Registry</h4>
-                      <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-black">Manual Merit Vetting</p>
-                    </div>
-                  </div>
-                  <div className="space-y-6">
-                    <div className="space-y-2">
-                      <label className="text-[10px] uppercase tracking-widest text-white/60 font-black ml-2">National Roll Number</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. AJ-2025-XXXX" 
-                        className="w-full bg-white/5 border border-white/10 rounded-2xl h-14 px-6 text-lg text-white focus:outline-none focus:ring-2 focus:ring-secondary transition-all"
-                      />
-                    </div>
-                    <Button className="w-full h-14 bg-primary border border-white/10 hover:bg-white/5 font-black text-lg text-white rounded-2xl transition-all" asChild>
-                       <Link href="/results" className="flex items-center justify-center">Authenticate Merit</Link>
-                    </Button>
-                    <div className="flex items-center justify-center gap-2 text-[10px] text-white/30 uppercase tracking-[0.2em] font-black">
-                      <Lock className="h-3 w-3" /> Encrypted National Ledger
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-center justify-between">
+                      <span className="text-xs font-bold text-white/60">National Ranking</span>
+                      <span className="text-lg font-black text-secondary">Verified</span>
                     </div>
                   </div>
                 </div>
@@ -127,37 +115,99 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IMPACT COUNTERS - PROOF OF SCALE */}
-      <ImpactCounters />
-
-      {/* REVENUE PILLAR: PREMIUM DNA SERVICES */}
-      <section className="py-32 bg-[#F7F8FA]">
+      {/* NATIONAL INTELLIGENCE HEATMAP - THE PULSE */}
+      <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-20 space-y-4">
-            <Badge className="bg-secondary text-secondary-foreground font-black px-6 py-1.5 rounded-full uppercase tracking-[0.3em] text-[10px]">Premium Scholastic Insight</Badge>
-            <h2 className="text-5xl md:text-7xl font-headline font-bold text-primary tracking-tighter">National <span className="text-secondary italic">Merit DNA.</span></h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-light">The ultimate career prediction tool for the next generation of Indian leaders.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { icon: Brain, title: "Psychometric Mapping", desc: "Expert manual analysis of cognitive patterns and logical synthesis capabilities." },
-              { icon: Target, title: "Career Prophecy", desc: "Predicting a student's alignment with high-value future domains like IISc Research or Strategic Leadership." },
-              { icon: Trophy, title: "Elite Trophies", desc: "Unlock high-security physical medals and blockchain certificates upon achievement." },
-            ].map((feature, i) => (
-              <div key={i} className="bg-white p-12 rounded-[3rem] shadow-sm border border-border group hover:shadow-2xl transition-all hover:-translate-y-2">
-                <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-secondary mb-8 group-hover:scale-110 transition-transform">
-                  <feature.icon className="h-8 w-8" />
+          <div className="flex flex-col lg:flex-row gap-20 items-center">
+             <div className="flex-1 space-y-8">
+                <Badge className="bg-primary text-white px-4 py-1">Real-time Data</Badge>
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-primary tracking-tighter">
+                  National <span className="text-secondary italic">Brilliance Pulse.</span>
+                </h2>
+                <p className="text-xl text-muted-foreground leading-relaxed font-light">
+                  Watch as the map of India lights up with the intellectual growth of the next generation. Our heatmap tracks merit achievements across 500+ cities in real-time.
+                </p>
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="p-6 bg-[#F7F8FA] rounded-3xl border border-border">
+                    <div className="text-4xl font-black text-primary">85%</div>
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">Growth in North India</p>
+                  </div>
+                  <div className="p-6 bg-[#F7F8FA] rounded-3xl border border-border">
+                    <div className="text-4xl font-black text-primary">12K</div>
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">Daily Challenges Solved</p>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-primary mb-4">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">{feature.desc}</p>
-              </div>
-            ))}
+                <Button className="h-14 px-10 rounded-full bg-primary text-white font-bold" asChild>
+                  <Link href="/schools">View School Rankings <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+             </div>
+             <div className="flex-1 w-full">
+                <div className="relative aspect-square bg-primary rounded-[4rem] shadow-2xl p-12 overflow-hidden flex items-center justify-center border-[12px] border-muted">
+                  <div className="absolute inset-0 opacity-10">
+                    <Map className="h-full w-full p-20" />
+                  </div>
+                  <div className="relative z-10 text-center space-y-8">
+                     <div className="relative inline-block">
+                        <Activity className="h-32 w-32 text-secondary animate-pulse" />
+                        <div className="absolute -top-4 -right-4 h-8 w-8 bg-emerald-500 rounded-full animate-ping" />
+                     </div>
+                     <h3 className="text-3xl font-black text-white">Live Intelligence Stream</h3>
+                     <p className="text-white/40 text-sm font-bold uppercase tracking-widest">Ajinkya Standard Monitoring Active</p>
+                  </div>
+                  {/* Decorative Pings */}
+                  <div className="absolute top-1/4 left-1/3 h-2 w-2 bg-secondary rounded-full animate-ping" />
+                  <div className="absolute bottom-1/3 right-1/4 h-3 w-3 bg-secondary rounded-full animate-ping delay-700" />
+                  <div className="absolute top-1/2 right-1/2 h-2 w-2 bg-emerald-400 rounded-full animate-ping delay-300" />
+                </div>
+             </div>
           </div>
         </div>
       </section>
 
-      {/* FINAL CONVERSION SECTION */}
+      {/* IMPACT COUNTERS */}
+      <ImpactCounters />
+
+      {/* ELITE SCHOLAR TIER - MONETIZATION FOCUS */}
+      <section className="py-32 bg-[#F7F8FA]">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-7xl font-headline font-bold text-primary tracking-tighter">Choose Your <span className="text-secondary italic">Honor.</span></h2>
+            <p className="text-xl text-muted-foreground mt-4 font-light">Secure your child's legacy on the National Merit Ledger.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+             <Card className="p-12 rounded-[3.5rem] bg-white border-none shadow-xl flex flex-col items-center text-center">
+                <Brain className="h-16 w-16 text-primary/20 mb-8" />
+                <h3 className="text-2xl font-bold text-primary mb-2">Aspirant Cycle</h3>
+                <div className="text-4xl font-black text-primary mb-6">₹299 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
+                <p className="text-sm text-muted-foreground mb-10 leading-relaxed">Standard participation with digital certification and national ranking access.</p>
+                <Button variant="outline" className="w-full h-14 rounded-2xl font-black border-primary/20" asChild>
+                  <Link href="/registration">Enroll Standard</Link>
+                </Button>
+             </Card>
+
+             <Card className="p-12 rounded-[3.5rem] bg-primary border-4 border-secondary shadow-2xl flex flex-col items-center text-center relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-10">
+                  <Crown className="h-24 w-24 text-secondary" />
+                </div>
+                <Badge className="bg-secondary text-secondary-foreground font-black mb-4">MOST ELITE CHOICE</Badge>
+                <h3 className="text-2xl font-bold text-white mb-2">Ajinkya Scholar DNA</h3>
+                <div className="text-4xl font-black text-secondary mb-6">₹1,499 <span className="text-xs text-white/40 font-normal">/ Cycle</span></div>
+                <ul className="text-left space-y-4 mb-10 text-white/70 text-sm font-medium">
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Psychometric Career Prophecy</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Blockchain-Verified Credential</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Physical Medal of Excellence</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Professor Mentorship Bridge</li>
+                </ul>
+                <Button className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-105 transition-all" asChild>
+                  <Link href="/registration">Access Ajinkya Standard</Link>
+                </Button>
+             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CALL TO ACTION */}
       <section className="py-48 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-6xl mx-auto space-y-20">

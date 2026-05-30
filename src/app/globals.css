@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -41,36 +40,74 @@
 }
 
 @media print {
+  /* Hide UI elements */
   .no-print, 
   nav, 
   header, 
   footer, 
   button, 
   .sticky,
-  .badge-outline {
+  aside,
+  .toaster,
+  [role="status"] {
     display: none !important;
   }
   
+  /* Reset body and layout */
   body {
     background: white !important;
     color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   
   .container {
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 20px !important;
   }
 
-  .card {
-    border: 1px solid #eee !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-  }
-
-  .accordion-content {
+  /* Force Accordions to expand during print */
+  [data-state="closed"] > div {
     display: block !important;
     height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .accordion-content, 
+  [role="region"] {
+    display: block !important;
+    height: auto !important;
+  }
+
+  /* Styling for printed cards */
+  .card {
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 20px !important;
+  }
+
+  /* Text improvements */
+  h1, h2, h3 {
+    color: #1C315E !important;
+  }
+  
+  p, span, li {
+    color: #334155 !important;
+  }
+
+  .badge {
+    border: 1px solid #ccc !important;
+    background: #f1f5f9 !important;
+    color: black !important;
+  }
+
+  /* Progress bar fix for print */
+  .progress-indicator {
+    background-color: #1C315E !important;
+    -webkit-print-color-adjust: exact;
   }
 }

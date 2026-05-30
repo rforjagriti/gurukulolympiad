@@ -1,7 +1,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight } from "lucide-react"
+import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
@@ -63,7 +63,7 @@ export default function AwardsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {awardsList.map((award, i) => (
-              <Card key={i} className="border-none shadow-sm hover:shadow-xl transition-all group overflow-hidden bg-white">
+              <Card key={i} className="border-none shadow-sm hover:shadow-xl transition-all group overflow-hidden bg-white rounded-[2.5rem]">
                 <CardContent className="p-10 text-center">
                   <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
                     <award.icon className={`h-10 w-10 ${award.color}`} />
@@ -78,7 +78,7 @@ export default function AwardsPage() {
         </div>
       </section>
 
-      {/* Certificates & Scholarships */}
+      {/* Certificates Security Features */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -95,52 +95,52 @@ export default function AwardsPage() {
                 )}
               </div>
               <div className="absolute -top-10 -left-10 bg-primary p-8 rounded-3xl shadow-2xl hidden md:block">
-                <Award className="h-12 w-12 text-secondary" />
+                <ShieldCheck className="h-12 w-12 text-secondary" />
                 <p className="text-white font-bold mt-4">Verified by<br/>National Jury</p>
               </div>
             </div>
 
-            <div className="space-y-10">
+            <div className="space-y-12">
               <div>
-                <h2 className="font-headline text-4xl font-bold text-primary mb-6">Certificates of Honor</h2>
+                <h2 className="font-headline text-4xl font-bold text-primary mb-6">Security & <span className="text-secondary italic">Authenticity</span></h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Every participant receives a digital participation certificate. Top-tier performers are awarded physical Merit Certificates with high-security holographic seals, recognizing their standing at district, state, and national levels.
+                  Gurukul Merit Certificates are more than just paper; they are a verifiable academic credential. Every physical certificate issued since 2023 features multi-layered security to prevent forgery.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="flex gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-primary mb-1">Merit Certificate</h4>
-                    <p className="text-sm text-muted-foreground">For students scoring above 80% percentile.</p>
-                  </div>
+                <div className="p-6 bg-muted/30 rounded-3xl space-y-3">
+                   <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-secondary">
+                     <QrCode className="h-5 w-5" />
+                   </div>
+                   <h4 className="font-bold text-primary">QR Verification</h4>
+                   <p className="text-xs text-muted-foreground">Scan to instantly verify student credentials in the national database.</p>
                 </div>
-                <div className="flex gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-primary mb-1">Participation</h4>
-                    <p className="text-sm text-muted-foreground">Recognizing the courage to compete.</p>
-                  </div>
+                <div className="p-6 bg-muted/30 rounded-3xl space-y-3">
+                   <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-secondary">
+                     <ShieldCheck className="h-5 w-5" />
+                   </div>
+                   <h4 className="font-bold text-primary">Holographic Seal</h4>
+                   <p className="text-xs text-muted-foreground">Tamper-proof holographic seal authorized by the National Jury.</p>
                 </div>
-                <div className="flex gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-primary mb-1">School Topper</h4>
-                    <p className="text-sm text-muted-foreground">Special honor for the #1 student in each school.</p>
-                  </div>
+                <div className="p-6 bg-muted/30 rounded-3xl space-y-3">
+                   <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-secondary">
+                     <Fingerprint className="h-5 w-5" />
+                   </div>
+                   <h4 className="font-bold text-primary">Unique Merit ID</h4>
+                   <p className="text-xs text-muted-foreground">A non-sequential alphanumeric ID mapped to the student's unique DNA.</p>
                 </div>
-                <div className="flex gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-primary mb-1">Appreciation</h4>
-                    <p className="text-sm text-muted-foreground">For coordinating teachers and principals.</p>
-                  </div>
+                <div className="p-6 bg-muted/30 rounded-3xl space-y-3">
+                   <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-secondary">
+                     <Lock className="h-5 w-5" />
+                   </div>
+                   <h4 className="font-bold text-primary">Blockchain Ledger</h4>
+                   <p className="text-xs text-muted-foreground">Immutable record of achievements stored on our private academy ledger.</p>
                 </div>
               </div>
 
-              <Button className="bg-primary text-white h-12 px-8 rounded-full" asChild>
-                <Link href="/results">Download Sample Certificate <Download className="ml-2 h-4 w-4" /></Link>
+              <Button className="bg-primary text-white h-14 px-10 rounded-full font-bold text-lg shadow-xl" asChild>
+                <Link href="/results">Download Sample Certificate <Download className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>
@@ -178,47 +178,6 @@ export default function AwardsPage() {
             <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold h-14 px-10 rounded-full" asChild>
               <Link href="/registration">Register for Scholarships 2025 <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Photo Gallery Reference */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-             <h2 className="font-headline text-4xl font-bold text-primary mb-4">Moments of Pride</h2>
-             <p className="text-muted-foreground">Glancing back at our 2024 Award Ceremony.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="aspect-video relative rounded-3xl overflow-hidden shadow-lg group">
-              {medalImage && (
-                <Image
-                  src={medalImage.imageUrl}
-                  alt={medalImage.description}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  data-ai-hint={medalImage.imageHint}
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-                <p className="text-white font-bold">National Top 10 Ceremony</p>
-              </div>
-            </div>
-            <div className="aspect-video relative rounded-3xl overflow-hidden shadow-lg group">
-              {PlaceHolderImages.find(img => img.id === 'school-event') && (
-                <Image
-                  src={PlaceHolderImages.find(img => img.id === 'school-event')!.imageUrl}
-                  alt="School event"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  data-ai-hint="school students ceremony"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-                <p className="text-white font-bold">Zonal Excellence Meet</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

@@ -12,12 +12,40 @@ import {
   Medal, 
   Star,
   ShieldCheck,
-  LayoutDashboard,
-  ArrowRight
+  ArrowRight,
+  BarChart,
+  PieChart,
+  Activity
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { 
+  ChartContainer, 
+  ChartTooltip, 
+  ChartTooltipContent,
+  type ChartConfig 
+} from "@/components/ui/chart"
+import { Bar, BarChart as ReBarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts"
+
+const comparisonData = [
+  { subject: "Logic", student: 85, national: 65 },
+  { subject: "Speed", student: 70, national: 55 },
+  { subject: "Accuracy", student: 95, national: 75 },
+  { subject: "Concepts", student: 80, national: 60 },
+  { subject: "Application", student: 75, national: 50 },
+]
+
+const chartConfig = {
+  student: {
+    label: "Your Performance",
+    color: "hsl(var(--secondary))",
+  },
+  national: {
+    label: "National Average",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig
 
 export default function ResultsPage() {
   const [showDashboard, setShowDashboard] = React.useState(false)
@@ -44,7 +72,6 @@ export default function ResultsPage() {
       {/* Main Content */}
       <div className="container mx-auto px-4 py-20 -mt-12 relative z-20">
         
-        {/* Mock Analytics Dashboard Preview */}
         {!showDashboard ? (
           <div className="space-y-12">
             <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
@@ -107,10 +134,95 @@ export default function ResultsPage() {
                </Button>
              </div>
              
-             {/* Integrated Tools */}
-             <div className="grid grid-cols-1 gap-12">
-               <FeedbackTool />
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Competency Chart */}
+                <Card className="lg:col-span-2 border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden">
+                  <CardHeader className="bg-primary text-white p-8">
+                    <CardTitle className="text-xl flex items-center gap-2">
+                      <Activity className="h-5 w-5 text-secondary" /> National Competency Benchmark
+                    </CardTitle>
+                    <CardDescription className="text-white/60">How you stand against 50,000+ peers nationwide.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-8">
+                    <div className="h-[400px] w-full">
+                      <ChartContainer config={chartConfig} className="h-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <RadarChart cx="50%" cy="50%" outerRadius="80%" data={comparisonData}>
+                            <PolarGrid stroke="#e2e8f0" />
+                            <PolarAngleAxis dataKey="subject" tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }} />
+                            <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
+                            <Radar
+                              name="You"
+                              dataKey="student"
+                              stroke="hsl(var(--secondary))"
+                              fill="hsl(var(--secondary))"
+                              fillOpacity={0.6}
+                            />
+                            <Radar
+                              name="National"
+                              dataKey="national"
+                              stroke="hsl(var(--primary))"
+                              fill="hsl(var(--primary))"
+                              fillOpacity={0.2}
+                            />
+                            <ChartTooltip content={<ChartTooltipContent />} />
+                          </RadarChart>
+                        </ResponsiveContainer>
+                      </ChartContainer>
+                    </div>
+                    <div className="flex justify-center gap-8 mt-6">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-secondary" />
+                        <span className="text-xs font-bold text-primary">Your Mastery</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-primary" />
+                        <span className="text-xs font-bold text-muted-foreground">National Average</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Score Breakdown Sidebar */}
+                <div className="space-y-6">
+                   <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-white">
+                      <h4 className="font-bold text-primary mb-6 flex items-center gap-2">
+                        <TrendingUp className="h-5 w-5 text-secondary" /> Percentile Score
+                      </h4>
+                      <div className="text-7xl font-black text-primary tabular-nums mb-2">98.4</div>
+                      <p className="text-[10px] font-black uppercase text-secondary tracking-widest">Better than 49,200 students</p>
+                      <div className="mt-8 pt-8 border-t border-dashed">
+                         <div className="flex justify-between items-center mb-2">
+                           <span className="text-xs font-bold text-muted-foreground">National Rank</span>
+                           <span className="text-lg font-black text-primary">#142</span>
+                         </div>
+                         <div className="flex justify-between items-center">
+                           <span className="text-xs font-bold text-muted-foreground">State Rank (Delhi)</span>
+                           <span className="text-lg font-black text-secondary">#18</span>
+                         </div>
+                      </div>
+                   </Card>
+                   
+                   <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-secondary text-secondary-foreground">
+                      <h4 className="font-bold mb-4">Award Status</h4>
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                          <Medal className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <p className="font-black text-xl leading-none">Silver Medal</p>
+                          <p className="text-[10px] uppercase font-bold opacity-60">National Excellence Cycle 2024</p>
+                        </div>
+                      </div>
+                      <Button className="w-full mt-6 bg-white text-primary hover:bg-white/90 font-bold rounded-xl h-12">
+                        Claim Physical Medal
+                      </Button>
+                   </Card>
+                </div>
              </div>
+
+             {/* AI Feedback */}
+             <FeedbackTool />
           </div>
         )}
 

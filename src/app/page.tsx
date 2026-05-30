@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,8 @@ import {
   Cpu,
   MessageSquare,
   Crown,
-  ZapIcon
+  ZapIcon,
+  Quote
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -43,10 +45,16 @@ const testimonials = [
   { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "Competing with 50,000+ peers gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
 ]
 
+const nationalToppers = [
+  { name: "Aryan Sharma", rank: "Rank 1", subject: "Maths", school: "Delhi Public School" },
+  { name: "Sanya Gupta", rank: "Rank 1", subject: "Science", school: "The Heritage School" },
+  { name: "Ishaan Malhotra", rank: "Rank 1", subject: "English", school: "St. Xavier's" },
+  { name: "Ananya Roy", rank: "Rank 1", subject: "Reasoning", school: "Modern School" },
+]
+
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
   
-  // JSON-LD Structured Data for SEO
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -72,13 +80,12 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
-      {/* Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       
-      {/* ELITE TICKER - URGENCY & SCALE */}
+      {/* ELITE TICKER */}
       <div className="bg-primary text-white border-b border-white/5 py-3 overflow-hidden whitespace-nowrap sticky top-20 z-40 backdrop-blur-xl bg-primary/95">
         <div className="flex items-center animate-marquee gap-16 font-bold text-[10px] uppercase tracking-[0.3em]">
           <div className="flex items-center gap-3 text-secondary"><Crown className="h-4 w-4" /> NATIONAL EXCELLENCE CYCLE 2025-26</div>
@@ -174,6 +181,32 @@ export default function Home() {
 
       {/* IMPACT COUNTERS */}
       <ImpactCounters />
+
+      {/* NATIONAL TOPPERS HALL OF FAME */}
+      <section className="py-24 bg-[#1C315E] text-white overflow-hidden relative">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="font-headline text-4xl font-bold mb-4">Hall of <span className="text-secondary italic">Merit</span></h2>
+            <p className="text-white/40 uppercase tracking-[0.3em] text-[10px] font-black">National Top Rank Holders 2024</p>
+          </div>
+          
+          <div className="flex items-center animate-marquee gap-8">
+            {[...nationalToppers, ...nationalToppers].map((topper, idx) => (
+              <div key={idx} className="bg-white/5 border border-white/10 p-8 rounded-[2rem] min-w-[300px] backdrop-blur-md">
+                 <div className="flex items-center justify-between mb-4">
+                   <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center font-black text-secondary-foreground">
+                     {topper.subject[0]}
+                   </div>
+                   <Badge className="bg-secondary text-secondary-foreground font-black">{topper.rank}</Badge>
+                 </div>
+                 <h4 className="text-xl font-bold">{topper.name}</h4>
+                 <p className="text-sm text-secondary font-bold uppercase tracking-widest mt-1">{topper.subject} Olympiad</p>
+                 <p className="text-xs text-white/40 mt-4 italic">{topper.school}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* DRONA IQ - INSTANT CHALLENGE */}
       <section className="py-32 bg-white relative overflow-hidden">
@@ -339,61 +372,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* SUBJECTS GALAXY */}
-      <section className="py-40 bg-[#1C315E] text-white relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[50rem] h-[50rem] bg-secondary/5 rounded-full blur-[200px] pointer-events-none" />
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-32 text-center lg:text-left">
-            <div className="max-w-3xl">
-              <h2 className="font-headline text-5xl md:text-[8rem] font-bold mb-10 leading-[0.9]">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
-              <p className="text-2xl text-white/40 font-light leading-relaxed">
-                Meticulously designed syllabus frameworks for Classes 1 to 12.
-              </p>
-            </div>
-            <Button size="lg" className="bg-secondary text-secondary-foreground font-black h-24 rounded-full px-20 text-2xl shadow-2xl hover:scale-105 transition-transform" asChild>
-              <Link href="/olympiads">Explore Blueprint</Link>
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {[
-              { name: "Mathematics", icon: Calculator, color: "bg-blue-600", desc: "Logic & Precision" },
-              { name: "Science", icon: Atom, color: "bg-emerald-600", desc: "Concept & Application" },
-              { name: "English", icon: ScrollText, color: "bg-orange-600", desc: "Literacy & Command" },
-              { name: "Reasoning", icon: Zap, color: "bg-purple-600", desc: "Synthesis & Patterns" }
-            ].map((sub, i) => (
-              <Link key={i} href="/syllabus" className="group">
-                <div className="h-full bg-white/5 backdrop-blur-3xl border border-white/10 p-14 rounded-[5rem] transition-all duration-700 hover:bg-white/10 hover:border-secondary/50 hover:-translate-y-6">
-                  <div className={`w-24 h-24 ${sub.color} rounded-[2.5rem] flex items-center justify-center mb-12 shadow-2xl group-hover:rotate-12 transition-all duration-500`}>
-                    <sub.icon className="h-12 w-12 text-white" />
-                  </div>
-                  <h4 className="text-4xl font-bold mb-3">{sub.name}</h4>
-                  <p className="text-sm text-white/40 font-bold uppercase tracking-widest mb-16">{sub.desc}</p>
-                  <div className="flex items-center text-secondary text-[10px] font-black uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-3">
-                    View Roadmap <ArrowRight className="ml-3 h-5 w-5" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TRUST MARQUEE */}
-      <section className="py-24 bg-primary overflow-hidden border-y border-white/5">
-        <div className="container mx-auto px-4 mb-16 text-center">
-           <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Trusted by 500+ Prestigious Institutions Nationwide</p>
-        </div>
-        <div className="flex items-center animate-marquee gap-32 opacity-20">
-          {[...Array(12)].map((_, idx) => (
-            <div key={`school-${idx}`} className="flex items-center gap-6 text-white group cursor-default">
-              <School className="h-12 w-12 group-hover:text-secondary transition-colors" />
-              <span className="font-headline text-3xl font-bold whitespace-nowrap">National School {idx + 1}</span>
-            </div>
-          ))}
         </div>
       </section>
 

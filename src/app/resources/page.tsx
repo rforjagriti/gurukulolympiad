@@ -29,7 +29,7 @@ const resourceCategories = [
   {
     title: "Sample Question Papers",
     icon: FileText,
-    desc: "Experience the actual exam environment with our curated sample papers.",
+    desc: "Experience the actual exam environment with our expert-vetted sample papers.",
     items: [
       { name: "Mathematics Class 1-12", type: "PDF", count: "12 Files" },
       { name: "Science Class 1-12", type: "PDF", count: "12 Files" },
@@ -47,7 +47,7 @@ const resourceCategories = [
     ]
   },
   {
-    title: "Study & Strategy Guides",
+    title: "Strategy Guides",
     icon: Lightbulb,
     desc: "Expert-crafted strategy manuals to boost your national percentile.",
     items: [
@@ -59,7 +59,7 @@ const resourceCategories = [
 ]
 
 export default function ResourcesPage() {
-  // AI Roadmap State
+  // Ajinkya Blueprint State
   const [loading, setLoading] = React.useState(false);
   const [roadmap, setRoadmap] = React.useState<StudyRoadmapOutput | null>(null);
   const [roadmapData, setRoadmapData] = React.useState({
@@ -95,17 +95,17 @@ export default function ResourcesPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl">
             <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 mb-6 rounded-full uppercase tracking-[0.2em] text-[10px]">
-              Drona IQ Learning Hub
+              The Ajinkya Standard Hub
             </Badge>
             <h1 className="font-headline text-5xl md:text-7xl font-bold mb-8 leading-tight">National <br /><span className="text-secondary italic underline decoration-secondary/10">Resource Hub.</span></h1>
             <p className="text-xl text-white/60 leading-relaxed font-light max-w-2xl">
-              Access the most comprehensive library of Olympiad preparation materials. From sample papers to expert AI-powered strategies.
+              Access the most comprehensive library of Olympiad preparation materials, curated by the Ajinkya Expert Panel.
             </p>
           </div>
         </div>
       </section>
 
-      {/* AI ROADMAP GENERATOR - THE "GOD LEVEL" FEATURE */}
+      {/* AJINKYA BLUEPRINT GENERATOR */}
       <section className="py-20 -mt-20 relative z-20">
         <div className="container mx-auto px-4">
           <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
@@ -113,16 +113,16 @@ export default function ResourcesPage() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-6 w-6 text-secondary" />
-                  <CardTitle className="text-3xl font-headline">AI Study Roadmap Generator</CardTitle>
+                  <CardTitle className="text-3xl font-headline">Ajinkya Scholastic Blueprint</CardTitle>
                 </div>
-                <CardDescription className="text-white/60">Generate a personalized 30-day elite study plan powered by Genkit.</CardDescription>
+                <CardDescription className="text-white/60">Generate a personalized 30-day elite study plan powered by the Ajinkya Standard.</CardDescription>
               </div>
               <Button 
                 onClick={handleGenerateRoadmap} 
                 disabled={loading}
                 className="bg-secondary text-secondary-foreground font-black h-14 px-10 rounded-2xl shadow-xl hover:scale-105 transition-all"
               >
-                {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Crafting Plan...</> : "Generate My Plan"}
+                {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Crafting Blueprint...</> : "Generate My Blueprint"}
               </Button>
             </CardHeader>
             <CardContent className="p-10">
@@ -261,12 +261,12 @@ export default function ResourcesPage() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="flex-1">
-              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-8">Drona IQ <br /><span className="text-secondary italic">Preparation DNA.</span></h2>
+              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-8">The Ajinkya <br /><span className="text-secondary italic">Preparation DNA.</span></h2>
               <div className="space-y-6">
                 {[
-                  { title: "Conceptual Depth", desc: "Our resources focus on why things work, not just how.", icon: Brain },
-                  { title: "Logical Synthesis", desc: "Training students to apply multiple concepts simultaneously.", icon: Layout },
-                  { title: "Elite Benchmarking", desc: "Questions calibrated against international Olympiad standards.", icon: Star }
+                  { title: "Conceptual Depth", desc: "Our resources focus on why things work, rooted in human logical synthesis.", icon: Brain },
+                  { title: "Manual Synthesis", desc: "Expert vetting of every complex concept for maximum clarity.", icon: Layout },
+                  { title: "Elite Benchmarking", desc: "Questions calibrated against India's highest merit standards.", icon: Star }
                 ].map((item, i) => (
                   <div key={i} className="flex gap-6 p-6 rounded-3xl border border-border hover:shadow-lg transition-all">
                     <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary shrink-0">
@@ -292,7 +292,7 @@ export default function ResourcesPage() {
                     "Download Class-wise Syllabus",
                     "Solve at least 5 Sample Papers",
                     "Analyze Topper's Answer Guide",
-                    "Enroll in Drona IQ Mock Series",
+                    "Enroll in Ajinkya Mock Series",
                     "Review Revision Topics (Class-1)"
                   ].map((check, i) => (
                     <div key={i} className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
@@ -316,7 +316,7 @@ export default function ResourcesPage() {
           <div className="max-w-3xl mx-auto bg-white p-12 rounded-[3.5rem] shadow-2xl border border-border">
             <Search className="h-12 w-12 text-secondary mx-auto mb-6" />
             <h3 className="font-headline text-3xl font-bold text-primary mb-4">Validate Your Progress</h3>
-            <p className="text-muted-foreground mb-8">Access previous year's official keys and merit lists to benchmark your self-study.</p>
+            <p className="text-muted-foreground mb-8">Access official merit lists to benchmark your self-study against the national top-tier.</p>
             <div className="flex gap-2 max-w-md mx-auto">
               <input 
                 type="text" 

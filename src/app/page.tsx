@@ -37,9 +37,9 @@ const nationalToppers = [
 ]
 
 const testimonials = [
-  { name: "Dr. Rajesh Khanna", role: "Principal, Lotus Valley", content: "Gurukul Olympiad has set a new benchmark in how students are assessed. Their analytical reports are game-changers for schools.", avatar: "https://picsum.photos/seed/t1/100/100" },
-  { name: "Megha Singhal", role: "Parent", content: "The AI feedback helped my daughter understand that her math logic was strong, but she needed speed. We registered for 2025 already!", avatar: "https://picsum.photos/seed/t2/100/100" },
-  { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "Competing with 50,000+ peers gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
+  { name: "Dr. Rajesh Khanna", role: "Principal, Lotus Valley", content: "The Ajinkya Standard has set a new benchmark in how students are assessed. Their analytical reports are game-changers for schools.", avatar: "https://picsum.photos/seed/t1/100/100" },
+  { name: "Megha Singhal", role: "Parent", content: "The Expert DNA feedback helped my daughter understand that her math logic was strong. We registered for 2025 already!", avatar: "https://picsum.photos/seed/t2/100/100" },
+  { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "The Ajinkya Standard gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
 ]
 
 export default function Home() {
@@ -51,7 +51,7 @@ export default function Home() {
     "name": "Gurukul Olympiad Hub",
     "url": "https://gurukulolympiad.edu.in",
     "logo": "https://picsum.photos/seed/logo/200/200",
-    "description": "India's premier National Olympiad platform for Mathematics, Science, and English.",
+    "description": "India's premier National Olympiad platform powered by the Ajinkya Standard of Intelligence.",
     "foundingDate": "2023",
     "address": {
       "@type": "PostalAddress",
@@ -73,7 +73,7 @@ export default function Home() {
       {/* ELITE TICKER */}
       <div className="bg-primary text-white border-b border-white/5 py-3 overflow-hidden whitespace-nowrap sticky top-20 z-40 backdrop-blur-xl bg-primary/95">
         <div className="flex items-center animate-marquee gap-16 font-bold text-[10px] uppercase tracking-[0.3em]">
-          <div className="flex items-center gap-3 text-secondary"><Crown className="h-4 w-4" /> NATIONAL EXCELLENCE CYCLE 2025-26</div>
+          <div className="flex items-center gap-3 text-secondary"><Crown className="h-4 w-4" /> THE AJINKYA STANDARD 2025-26</div>
           <div className="flex items-center gap-3 text-secondary"><Bell className="h-4 w-4" /> ENROLLMENT CLOSING SOON</div>
           <div className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> MATHEMATICS RESULTS VERIFIED</div>
           <div className="flex items-center gap-3 text-secondary"><Star className="h-4 w-4" /> ₹25 LAKH SCHOLARSHIP FUND ACTIVE</div>
@@ -102,16 +102,16 @@ export default function Home() {
             <div className="lg:col-span-7 space-y-10 text-center lg:text-left">
               <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mx-auto lg:mx-0">
                 <div className="h-2 w-2 rounded-full bg-secondary animate-pulse" />
-                <span className="text-[10px] font-black text-white uppercase tracking-[0.5em]">The National Standard of Academic Honor</span>
+                <span className="text-[10px] font-black text-white uppercase tracking-[0.5em]">The National Standard of Human Merit</span>
               </div>
               
               <h1 className="font-headline text-5xl md:text-[7.5rem] font-black leading-[0.85] tracking-tighter">
-                Nurturing <br />
-                <span className="text-secondary italic underline decoration-secondary/10">The Elite.</span>
+                The Ajinkya <br />
+                <span className="text-secondary italic underline decoration-secondary/10">Standard.</span>
               </h1>
 
               <p className="text-xl md:text-2xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Join 50,000+ top scholars. Benchmarking intelligence with India's most rigorous academic evaluation framework. Register for National Olympiad 2025.
+                Join 50,000+ top scholars. Benchmarking human intelligence with India's first hybrid digital-human evaluation framework.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
@@ -136,7 +136,7 @@ export default function Home() {
                     </div>
                     <div>
                       <h4 className="text-2xl font-bold">Merit Registry</h4>
-                      <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-black">Secure Verification Portal</p>
+                      <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-black">Ajinkya Secured Portal</p>
                     </div>
                   </div>
                   <div className="space-y-6">
@@ -172,11 +172,11 @@ export default function Home() {
             <div className="space-y-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/5 text-primary border border-primary/10">
                 <Map className="h-4 w-4 text-secondary" />
-                <span className="text-[10px] font-black uppercase tracking-widest">The Brilliance Pulse</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">The Ajinkya Pulse</span>
               </div>
               <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">India's Intellectual <br /><span className="text-secondary italic">Heatmap.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                Our real-time intelligence map highlights cities and schools emerging as national academic powerhouses. See where the future of India is being built.
+                Our real-time intelligence map highlights cities and schools emerging as national academic powerhouses, measured by the Ajinkya Standard.
               </p>
               <div className="p-8 bg-muted/30 rounded-[3rem] border border-dashed border-primary/20">
                 <div className="flex items-center justify-between mb-4">
@@ -187,7 +187,7 @@ export default function Home() {
                   <div className="h-2 flex-1 bg-primary rounded-full" />
                   <div className="h-2 w-1/4 bg-primary/20 rounded-full" />
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-4 italic">5,432 scholars registered in the last 24 hours.</p>
+                <p className="text-[10px] text-muted-foreground mt-4 italic">5,432 scholars benchmarked in the last 24 hours.</p>
               </div>
             </div>
             <div className="relative">
@@ -198,7 +198,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
                 <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-2 px-6 py-3 bg-white shadow-2xl rounded-full">
                   <Activity className="h-4 w-4 text-secondary animate-bounce" />
-                  <span className="text-xs font-black text-primary uppercase tracking-widest">Real-time National Data</span>
+                  <span className="text-xs font-black text-primary uppercase tracking-widest">Ajinkya Intelligence Data</span>
                 </div>
               </div>
             </div>
@@ -210,7 +210,7 @@ export default function Home() {
       <section className="py-24 bg-[#1C315E] text-white overflow-hidden relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="font-headline text-4xl font-bold mb-4">Hall of <span className="text-secondary italic">Merit</span></h2>
+            <h2 className="font-headline text-4xl font-bold mb-4">Hall of <span className="text-secondary italic">Ajinkya</span></h2>
             <p className="text-white/40 uppercase tracking-[0.3em] text-[10px] font-black">National Top Rank Holders 2024</p>
           </div>
           
@@ -240,7 +240,7 @@ export default function Home() {
               <div className="bg-primary p-12 rounded-[4rem] text-white shadow-2xl relative z-10 border border-white/10">
                 <div className="flex items-center gap-3 mb-8">
                   <ZapIcon className="h-6 w-6 text-secondary fill-secondary" />
-                  <span className="text-xs font-black uppercase tracking-[0.3em] text-secondary">Drona IQ - Daily Spark</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-secondary">Ajinkya IQ - Daily Spark</span>
                 </div>
                 <h3 className="text-3xl font-bold font-headline mb-6">Question of the Day</h3>
                 <div className="p-8 bg-white/5 rounded-3xl border border-white/10 space-y-6">
@@ -268,9 +268,9 @@ export default function Home() {
                 <Sparkles className="h-4 w-4 text-secondary" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Building Intellectual Streaks</span>
               </div>
-              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">Engagement <br /><span className="text-secondary italic">Redefined.</span></h2>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">Authority <br /><span className="text-secondary italic">Redefined.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                Gurukul isn't just an exam; it's a 365-day intellectual journey. Our Daily Spark keeps the mind sharp long after the competition ends.
+                Gurukul isn't just an exam; it's a 365-day journey. The Ajinkya Standard ensures the mind stays sharp long after the competition ends.
               </p>
               <div className="space-y-6">
                  <div className="flex gap-6 items-start">
@@ -278,8 +278,8 @@ export default function Home() {
                      <History className="h-6 w-6 text-secondary" />
                    </div>
                    <div>
-                     <h4 className="font-bold text-primary mb-1">Adaptive Learning</h4>
-                     <p className="text-sm text-muted-foreground">Every challenge is calibrated to the student's previous year performance.</p>
+                     <h4 className="font-bold text-primary mb-1">Adaptive Logic</h4>
+                     <p className="text-sm text-muted-foreground">Every challenge is manually calibrated to human potential benchmarks.</p>
                    </div>
                  </div>
                  <div className="flex gap-6 items-start">
@@ -287,7 +287,7 @@ export default function Home() {
                      <TrendingUp className="h-6 w-6 text-primary" />
                    </div>
                    <div>
-                     <h4 className="font-bold text-primary mb-1">Live Leaderboards</h4>
+                     <h4 className="font-bold text-primary mb-1">Live Merit Lists</h4>
                      <p className="text-sm text-muted-foreground">Daily rewards and national badges for consistent top performers.</p>
                    </div>
                  </div>
@@ -304,24 +304,24 @@ export default function Home() {
             <div className="space-y-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20">
                 <BarChart3 className="h-4 w-4 text-secondary" />
-                <span className="text-[10px] font-black text-primary uppercase tracking-widest">The Competitive Advantage</span>
+                <span className="text-[10px] font-black text-primary uppercase tracking-widest">The Ajinkya Advantage</span>
               </div>
-              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">School Grades <br /><span className="text-secondary italic">vs. National Merit.</span></h2>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">Board Grades <br /><span className="text-secondary italic">vs. Ajinkya Merit.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures potential and competitive standing.
+                A 95% in school measures memory. A National Percentile in the Ajinkya Standard measures true human potential.
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="p-10 bg-white rounded-[3rem] border border-border shadow-sm">
                   <h4 className="font-bold text-primary mb-2 text-sm uppercase tracking-widest">Standard School Exams</h4>
-                  <p className="text-xs text-muted-foreground">Focus on rote learning and fixed syllabus. Lacks national competitive benchmarking.</p>
+                  <p className="text-xs text-muted-foreground">Focus on rote learning. Lacks the rigorous Ajinkya benchmarking.</p>
                 </div>
                 <div className="p-10 bg-primary text-white rounded-[3rem] shadow-2xl relative overflow-hidden group border border-white/5">
                   <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
                     <Trophy className="h-12 w-12" />
                   </div>
-                  <h4 className="font-bold text-secondary mb-2 text-sm uppercase tracking-widest">Gurukul Elite Standard</h4>
-                  <p className="text-xs text-white/60">Scientific Hot-Spot (HOTS) evaluation. National ranking against 50,000+ top-tier peers.</p>
+                  <h4 className="font-bold text-secondary mb-2 text-sm uppercase tracking-widest">Ajinkya Elite Standard</h4>
+                  <p className="text-xs text-white/60">Expert Hot-Spot (HOTS) evaluation. National ranking against India's brightest peers.</p>
                 </div>
               </div>
             </div>
@@ -337,7 +337,7 @@ export default function Home() {
                      <input type="range" className="w-full accent-primary h-2 bg-muted rounded-full cursor-pointer" />
                      <div className="flex justify-between text-[10px] font-bold text-primary/40">
                        <span>BEGINNER</span>
-                       <span>NATIONAL TOPPER</span>
+                       <span>AJINKYA TOPPER</span>
                      </div>
                    </div>
                    <div className="p-10 bg-primary/5 rounded-[2.5rem] border border-dashed border-primary/20 text-center relative">
@@ -345,7 +345,7 @@ export default function Home() {
                       <p className="text-[10px] font-black uppercase text-secondary tracking-[0.3em]">Predicted National Percentile</p>
                    </div>
                    <Button className="w-full h-16 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:-translate-y-1 transition-all" asChild>
-                     <Link href="/registration">Get Certified Roadmap</Link>
+                     <Link href="/registration">Get Scholastic Blueprint</Link>
                    </Button>
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 text-primary mb-4">
               <MessageSquare className="h-4 w-4" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Trusted by the Education Community</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest">Vetted by Experts</span>
             </div>
             <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary tracking-tight">Voices of <span className="text-secondary italic">Excellence.</span></h2>
           </div>

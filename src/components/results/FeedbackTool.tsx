@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -57,10 +56,10 @@ export function FeedbackTool() {
         <CardHeader className="bg-primary text-white py-8">
           <div className="flex items-center gap-3 mb-2">
             <BrainCircuit className="h-8 w-8 text-secondary" />
-            <CardTitle className="text-2xl font-headline">AI Performance Insight Tool</CardTitle>
+            <CardTitle className="text-2xl font-headline">Ajinkya Performance DNA</CardTitle>
           </div>
           <CardDescription className="text-white/70">
-            Get personalized academic reasoning and study tips based on your performance.
+            Get personalized academic reasoning and manual study tips benchmarked by the Ajinkya Standard.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-8">
@@ -91,7 +90,7 @@ export function FeedbackTool() {
               className="bg-primary text-white h-11" 
               disabled={loading}
             >
-              {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Analyzing...</> : "Generate Analysis"}
+              {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Analyzing...</> : "Generate Expert DNA"}
             </Button>
           </form>
         </CardContent>
@@ -102,7 +101,7 @@ export function FeedbackTool() {
           <Card className="border-none shadow-md bg-white">
             <CardHeader className="border-b bg-muted/30">
               <CardTitle className="text-lg flex items-center gap-2 text-primary font-bold">
-                <Sparkles className="h-5 w-5 text-secondary" /> Overall Summary
+                <Sparkles className="h-5 w-5 text-secondary" /> Expert Summary
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
@@ -113,7 +112,7 @@ export function FeedbackTool() {
           <Card className="border-none shadow-md bg-white">
             <CardHeader className="border-b bg-muted/30">
               <CardTitle className="text-lg flex items-center gap-2 text-primary font-bold">
-                <Award className="h-5 w-5 text-secondary" /> Key Strengths
+                <Award className="h-5 w-5 text-secondary" /> Manual Insights
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
@@ -130,13 +129,13 @@ export function FeedbackTool() {
           <Card className="md:col-span-2 border-none shadow-md bg-primary text-white">
             <CardHeader className="border-b border-white/10">
               <CardTitle className="text-lg flex items-center gap-2 font-bold">
-                <Lightbulb className="h-5 w-5 text-secondary" /> Personalized Study Strategy
+                <Lightbulb className="h-5 w-5 text-secondary" /> Ajinkya Strategic Roadmap
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <p className="text-sm leading-relaxed italic text-white/90 mb-6">{feedback.personalizedStudyTips}</p>
               <div className="p-4 bg-white/10 rounded-lg border border-white/10">
-                <p className="text-sm font-medium text-secondary italic">Advisor Message: {feedback.encouragementMessage}</p>
+                <p className="text-sm font-medium text-secondary italic">Scholastic Message: {feedback.encouragementMessage}</p>
               </div>
             </CardContent>
           </Card>

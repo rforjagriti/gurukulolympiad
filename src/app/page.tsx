@@ -81,7 +81,6 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-transparent" />
         </div>
         
-        {/* Abstract Background Elements */}
         <div className="absolute -top-40 -right-40 w-[60rem] h-[60rem] bg-secondary/5 rounded-full blur-[200px] pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10 pt-12">
@@ -111,7 +110,6 @@ export default function Home() {
               </div>
             </div>
             
-            {/* Instant Verification Widget */}
             <div className="lg:col-span-5 hidden lg:block">
               <div className="p-12 bg-white/5 backdrop-blur-3xl rounded-[4rem] border border-white/10 shadow-2xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:rotate-12 transition-transform">
@@ -153,7 +151,7 @@ export default function Home() {
       {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
       <ImpactCounters />
 
-      {/* BENCHMARKING ADVANTAGE - EFFECTIVE SEGMENT */}
+      {/* BENCHMARKING ADVANTAGE - THE CONVINCING SEGMENT */}
       <section className="py-32 bg-white border-b">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">

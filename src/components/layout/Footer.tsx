@@ -13,7 +13,7 @@ export function Footer() {
               <Trophy className="h-8 w-8 text-secondary" />
               <div className="flex flex-col">
                 <span className="font-headline text-2xl font-bold leading-none">GURUKUL</span>
-                <span className="font-headline text-xs font-semibold text-secondary uppercase tracking-[0.2em]">Olympiad Hub</span>
+                <span className="font-headline text-sm font-semibold text-secondary uppercase tracking-[0.2em]">Olympiad Hub</span>
               </div>
             </div>
             <p className="text-primary-foreground/70 text-sm leading-relaxed">
@@ -46,7 +46,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-primary-foreground/80">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-secondary shrink-0" />
-                <span>123 Knowledge Park, Education Hub, New Delhi, 110001</span>
+                <span>123, Excellence Tower, Institutional Area, Janakpuri, New Delhi, 110058</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-secondary shrink-0" />

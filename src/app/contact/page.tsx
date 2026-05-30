@@ -45,8 +45,8 @@ export default function ContactPage() {
     },
     {
       icon: MapPin,
-      title: "Office",
-      details: ["123 Knowledge Park, Education Hub", "New Delhi, 110001, India"],
+      title: "National Office",
+      details: ["123, Excellence Tower, Institutional Area", "Janakpuri, New Delhi, 110058, India"],
       color: "text-green-600"
     },
     {
@@ -175,15 +175,14 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section Placeholder */}
+      {/* Map Section */}
       <section className="py-20 container mx-auto px-4">
         <div className="h-[450px] w-full rounded-[3rem] bg-muted relative overflow-hidden shadow-inner border-8 border-white">
           <div className="absolute inset-0 flex items-center justify-center text-muted-foreground flex-col gap-4">
             <MapPin className="h-12 w-12 opacity-20" />
             <p className="font-medium">Interactive Map View</p>
-            <p className="text-xs">123 Knowledge Park, New Delhi, India</p>
+            <p className="text-xs">123, Excellence Tower, Institutional Area, Janakpuri, New Delhi</p>
           </div>
-          {/* In a real app, you'd embed a Google Map iframe or component here */}
           <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
         </div>
       </section>

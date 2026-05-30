@@ -26,9 +26,8 @@ import {
   TrendingUp,
   Cpu,
   MessageSquare,
-  Newspaper,
-  ZapIcon,
-  Crown
+  Crown,
+  ZapIcon
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -58,9 +57,10 @@ export default function Home() {
     "foundingDate": "2023",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "123, Excellence Tower, Institutional Area, Janakpuri",
       "addressLocality": "New Delhi",
       "addressRegion": "Delhi",
-      "postalCode": "110001",
+      "postalCode": "110058",
       "addressCountry": "IN"
     },
     "sameAs": [
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* GOD LEVEL HERO SECTION */}
+      {/* HERO SECTION */}
       <section className="relative min-h-[95vh] flex items-center bg-primary text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           {heroImage && (
@@ -172,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
+      {/* IMPACT COUNTERS */}
       <ImpactCounters />
 
       {/* DRONA IQ - INSTANT CHALLENGE */}
@@ -240,7 +240,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NATIONAL BENCHMARKING - THE VALUE HOOK */}
+      {/* NATIONAL BENCHMARKING */}
       <section className="py-32 bg-[#F7F8FA] border-y">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -251,7 +251,7 @@ export default function Home() {
               </div>
               <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">School Grades <br /><span className="text-secondary italic">vs. National Merit.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures potential and competitive standing. Join the most prestigious Mathematics Olympiad in India.
+                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures potential and competitive standing.
               </p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -313,7 +313,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS & SOCIAL PROOF */}
+      {/* TESTIMONIALS */}
       <section className="py-32 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-20">
@@ -342,7 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SUBJECT EXCELLENCE GALAXY */}
+      {/* SUBJECTS GALAXY */}
       <section className="py-40 bg-[#1C315E] text-white relative overflow-hidden">
         <div className="absolute bottom-0 right-0 w-[50rem] h-[50rem] bg-secondary/5 rounded-full blur-[200px] pointer-events-none" />
         <div className="container mx-auto px-4">
@@ -350,7 +350,7 @@ export default function Home() {
             <div className="max-w-3xl">
               <h2 className="font-headline text-5xl md:text-[8rem] font-bold mb-10 leading-[0.9]">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
               <p className="text-2xl text-white/40 font-light leading-relaxed">
-                Meticulously designed syllabus frameworks for Classes 1 to 12. Mathematics, Science, and Reasoning benchmarks for national honor.
+                Meticulously designed syllabus frameworks for Classes 1 to 12.
               </p>
             </div>
             <Button size="lg" className="bg-secondary text-secondary-foreground font-black h-24 rounded-full px-20 text-2xl shadow-2xl hover:scale-105 transition-transform" asChild>
@@ -388,8 +388,8 @@ export default function Home() {
            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Trusted by 500+ Prestigious Institutions Nationwide</p>
         </div>
         <div className="flex items-center animate-marquee gap-32 opacity-20">
-          {Array.from({ length: 12 }).map((_, idx) => (
-            <div key={`school-v2-${idx}`} className="flex items-center gap-6 text-white group cursor-default">
+          {[...Array(12)].map((_, idx) => (
+            <div key={`school-${idx}`} className="flex items-center gap-6 text-white group cursor-default">
               <School className="h-12 w-12 group-hover:text-secondary transition-colors" />
               <span className="font-headline text-3xl font-bold whitespace-nowrap">National School {idx + 1}</span>
             </div>
@@ -397,7 +397,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FINAL CALL TO ACTION */}
+      {/* FINAL CTA */}
       <section className="py-48 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-6xl mx-auto space-y-20">
@@ -409,11 +409,8 @@ export default function Home() {
             <h2 className="font-headline text-6xl md:text-[11rem] font-black text-primary leading-[0.75] tracking-tighter">
               Define Your <br /><span className="text-secondary italic underline decoration-secondary/10">Academic Legacy.</span>
             </h2>
-            <p className="text-2xl md:text-3xl text-muted-foreground font-light leading-relaxed max-w-4xl mx-auto">
-              The Gurukul National Merit is a lifetime credential for academic honor. Join the 2025-26 excellence cycle today.
-            </p>
             <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10">
-              <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-28 px-24 rounded-full text-3xl shadow-2xl hover:scale-105 active:scale-95 transition-all" asChild>
+              <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-28 px-24 rounded-full text-3xl shadow-2xl hover:scale-105 transition-all" asChild>
                 <Link href="/registration">Enroll Student Now</Link>
               </Button>
               <Button size="lg" variant="outline" className="border-primary/20 text-primary hover:bg-primary/5 h-28 px-24 rounded-full text-3xl font-bold" asChild>

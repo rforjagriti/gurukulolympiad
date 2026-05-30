@@ -27,7 +27,9 @@ import {
   QrCode,
   Globe2,
   Lock,
-  Sparkles
+  Sparkles,
+  BarChart3,
+  Search
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -90,7 +92,7 @@ export default function Home() {
                 <span className="text-[10px] font-black text-white uppercase tracking-[0.5em]">The National Standard of Academic Honor</span>
               </div>
               
-              <h1 className="font-headline text-6xl md:text-[9rem] font-black leading-[0.85] tracking-tighter">
+              <h1 className="font-headline text-6xl md:text-[8rem] font-black leading-[0.85] tracking-tighter">
                 Honoring <br />
                 <span className="text-secondary italic underline decoration-secondary/10">Scholastic Pride.</span>
               </h1>
@@ -151,8 +153,74 @@ export default function Home() {
       {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
       <ImpactCounters />
 
+      {/* NEW EFFECTIVE SEGMENT: BENCHMARKING ADVANTAGE */}
+      <section className="py-32 bg-white border-b">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="space-y-10">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20">
+                <BarChart3 className="h-4 w-4 text-secondary" />
+                <span className="text-[10px] font-black text-primary uppercase tracking-widest">Why Gurukul Benchmarking?</span>
+              </div>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">School Grades <br /><span className="text-secondary italic">vs. National Merit.</span></h2>
+              <p className="text-xl text-muted-foreground leading-relaxed font-light">
+                A 95% in school only measures memory. A National Percentile in Gurukul Olympiad measures **Potential**.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="p-8 bg-[#F7F8FA] rounded-[3rem] border border-border">
+                  <h4 className="font-bold text-primary mb-2">School Exams</h4>
+                  <p className="text-xs text-muted-foreground">Focus on rote learning and fixed syllabus. Lacks competitive pressure.</p>
+                </div>
+                <div className="p-8 bg-primary text-white rounded-[3rem] shadow-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-4 opacity-10">
+                    <Trophy className="h-12 w-12" />
+                  </div>
+                  <h4 className="font-bold text-secondary mb-2">Gurukul Standard</h4>
+                  <p className="text-xs text-white/60">Scientific Hot-Spot (HOTS) evaluation. National ranking against 50,000+ peers.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="bg-muted p-1 rounded-[4.5rem] shadow-inner">
+                <div className="bg-white p-12 rounded-[4rem] shadow-2xl border border-border">
+                  <div className="space-y-8">
+                     <div className="flex justify-between items-end">
+                       <h5 className="font-headline text-2xl font-bold text-primary">Merit Analysis</h5>
+                       <span className="text-[10px] font-black uppercase text-secondary">Verified Framework</span>
+                     </div>
+                     <div className="space-y-6">
+                        {[
+                          { label: "Conceptual Depth", val: 98, color: "bg-primary" },
+                          { label: "Logic Application", val: 85, color: "bg-secondary" },
+                          { label: "Speed & Accuracy", val: 92, color: "bg-accent" }
+                        ].map((metric, idx) => (
+                          <div key={idx} className="space-y-2">
+                             <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                               <span>{metric.label}</span>
+                               <span>{metric.val}%</span>
+                             </div>
+                             <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
+                               <div className={`${metric.color} h-full rounded-full`} style={{ width: `${metric.val}%` }} />
+                             </div>
+                          </div>
+                        ))}
+                     </div>
+                     <div className="pt-6 border-t flex items-center gap-4 text-xs text-muted-foreground italic">
+                        <Sparkles className="h-4 w-4 text-secondary" /> 
+                        Scientifically calibrated for Classes 1-12 across India.
+                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* THE MERIT JOURNEY - STEPPER */}
-      <section className="py-32 bg-white relative">
+      <section className="py-32 bg-[#F7F8FA] relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-24">
             <h2 className="font-headline text-5xl md:text-8xl font-bold text-primary mb-8 tracking-tighter">The Path to <span className="text-secondary italic underline decoration-secondary/10">Recognition.</span></h2>
@@ -184,7 +252,7 @@ export default function Home() {
       </section>
 
       {/* ASSESSMENT DNA - SCIENTIFIC SECTION */}
-      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden border-y border-border">
+      <section className="py-32 bg-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <Brain className="absolute -top-20 -left-20 w-[40rem] h-[40rem] text-primary" />
         </div>
@@ -201,7 +269,7 @@ export default function Home() {
               
               <div className="space-y-6">
                 {pillars.map((pillar, i) => (
-                  <div key={i} className="flex items-start gap-8 p-8 bg-white rounded-[3rem] border border-border shadow-sm hover:shadow-2xl transition-all group">
+                  <div key={i} className="flex items-start gap-8 p-8 bg-[#F7F8FA] rounded-[3rem] border border-border shadow-sm hover:shadow-2xl transition-all group">
                     <div className="w-16 h-16 bg-primary/5 rounded-[1.5rem] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
                       <pillar.icon className="h-8 w-8" />
                     </div>
@@ -215,7 +283,7 @@ export default function Home() {
             </div>
 
             <div className="flex-1 w-full">
-              <div className="aspect-square relative rounded-[6rem] overflow-hidden border-[15px] border-white shadow-2xl">
+              <div className="aspect-square relative rounded-[6rem] overflow-hidden border-[15px] border-muted shadow-2xl">
                 {awardImage && (
                   <Image src={awardImage.imageUrl} alt="National Recognition" fill className="object-cover" />
                 )}
@@ -237,7 +305,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-24">
             <div className="max-w-3xl">
-              <h2 className="font-headline text-5xl md:text-8xl font-bold mb-8">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
+              <h2 className="font-headline text-5xl md:text-[7rem] font-bold mb-8">Subject <br /><span className="text-secondary italic underline decoration-secondary/10">Excellence.</span></h2>
               <p className="text-2xl text-white/40 font-light leading-relaxed">
                 Meticulously designed syllabus frameworks for Classes 1 to 12. Benchmark your potential against national standards.
               </p>
@@ -304,7 +372,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CALL - THE ELITE INVITATION */}
-      <section className="py-40 bg-white relative overflow-hidden">
+      <section className="py-40 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-5xl mx-auto space-y-16">
             <div className="flex justify-center">
@@ -332,3 +400,4 @@ export default function Home() {
     </div>
   );
 }
+

@@ -1,4 +1,6 @@
+"use client"
 
+import * as React from "react"
 import { 
   FileText, 
   Download, 
@@ -11,11 +13,17 @@ import {
   Brain,
   Star,
   Library,
-  GraduationCap
+  GraduationCap,
+  Sparkles,
+  Loader2,
+  CalendarDays,
+  Target
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { generateStudyRoadmap, type StudyRoadmapOutput } from "@/ai/flows/generate-study-roadmap"
 
 const resourceCategories = [
   {
@@ -51,6 +59,32 @@ const resourceCategories = [
 ]
 
 export default function ResourcesPage() {
+  // AI Roadmap State
+  const [loading, setLoading] = React.useState(false);
+  const [roadmap, setRoadmap] = React.useState<StudyRoadmapOutput | null>(null);
+  const [roadmapData, setRoadmapData] = React.useState({
+    studentClass: "6",
+    subject: "Mathematics",
+    prepLevel: "Intermediate" as const
+  });
+
+  const handleGenerateRoadmap = async () => {
+    setLoading(true);
+    try {
+      const result = await generateStudyRoadmap({
+        studentClass: roadmapData.studentClass,
+        subject: roadmapData.subject,
+        currentPrepLevel: roadmapData.prepLevel,
+        dailyCommitment: "2 hours"
+      });
+      setRoadmap(result);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-[#F7F8FA] min-h-screen">
       {/* Hero Section */}
@@ -65,9 +99,123 @@ export default function ResourcesPage() {
             </Badge>
             <h1 className="font-headline text-5xl md:text-7xl font-bold mb-8 leading-tight">National <br /><span className="text-secondary italic underline decoration-secondary/10">Resource Hub.</span></h1>
             <p className="text-xl text-white/60 leading-relaxed font-light max-w-2xl">
-              Access the most comprehensive library of Olympiad preparation materials. From sample papers to expert strategies, everything you need to excel.
+              Access the most comprehensive library of Olympiad preparation materials. From sample papers to expert AI-powered strategies.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* AI ROADMAP GENERATOR - THE "GOD LEVEL" FEATURE */}
+      <section className="py-20 -mt-20 relative z-20">
+        <div className="container mx-auto px-4">
+          <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
+            <CardHeader className="bg-primary text-white p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-6 w-6 text-secondary" />
+                  <CardTitle className="text-3xl font-headline">AI Study Roadmap Generator</CardTitle>
+                </div>
+                <CardDescription className="text-white/60">Generate a personalized 30-day elite study plan powered by Genkit.</CardDescription>
+              </div>
+              <Button 
+                onClick={handleGenerateRoadmap} 
+                disabled={loading}
+                className="bg-secondary text-secondary-foreground font-black h-14 px-10 rounded-2xl shadow-xl hover:scale-105 transition-all"
+              >
+                {loading ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Crafting Plan...</> : "Generate My Plan"}
+              </Button>
+            </CardHeader>
+            <CardContent className="p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Student Class</p>
+                  <Select value={roadmapData.studentClass} onValueChange={(v) => setRoadmapData({...roadmapData, studentClass: v})}>
+                    <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none font-bold">
+                      <SelectValue placeholder="Select Class" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Array.from({length: 12}, (_, i) => (
+                        <SelectItem key={i+1} value={(i+1).toString()}>Grade {i+1}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Subject Focus</p>
+                  <Select value={roadmapData.subject} onValueChange={(v) => setRoadmapData({...roadmapData, subject: v})}>
+                    <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none font-bold">
+                      <SelectValue placeholder="Select Subject" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Mathematics">Mathematics</SelectItem>
+                      <SelectItem value="Science">Science</SelectItem>
+                      <SelectItem value="English">English</SelectItem>
+                      <SelectItem value="Reasoning">Reasoning</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Current Level</p>
+                  <Select value={roadmapData.prepLevel} onValueChange={(v: any) => setRoadmapData({...roadmapData, prepLevel: v})}>
+                    <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none font-bold">
+                      <SelectValue placeholder="Current Level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Beginner">Beginner</SelectItem>
+                      <SelectItem value="Intermediate">Intermediate</SelectItem>
+                      <SelectItem value="Advanced">Advanced</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {roadmap && (
+                <div className="space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-700">
+                  <div className="p-8 bg-primary/5 rounded-[2.5rem] border border-dashed border-primary/20 text-center">
+                    <h3 className="text-3xl font-headline font-bold text-primary mb-2">{roadmap.roadmapTitle}</h3>
+                    <div className="flex flex-wrap justify-center gap-2 mt-4">
+                      {roadmap.focusAreas.map((area, i) => (
+                        <Badge key={i} className="bg-primary text-white text-[10px] px-4 py-1">{area}</Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {roadmap.weeklyMilestones.map((milestone, i) => (
+                      <div key={i} className="p-8 bg-white border border-border rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all">
+                        <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-secondary-foreground font-black mb-6">
+                          W{milestone.week}
+                        </div>
+                        <h4 className="font-bold text-primary mb-3 text-sm">{milestone.goal}</h4>
+                        <ul className="space-y-2">
+                          {milestone.topics.map((topic, idx) => (
+                            <li key={idx} className="text-[10px] text-muted-foreground flex items-center gap-2">
+                              <CheckCircle2 className="h-3 w-3 text-secondary" /> {topic}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-8 bg-primary text-white rounded-[2.5rem] relative overflow-hidden">
+                    <div className="absolute top-0 right-0 opacity-10 p-6">
+                       <Target className="h-20 w-20" />
+                    </div>
+                    <div className="relative z-10 flex items-start gap-6">
+                      <div className="p-4 bg-white/10 rounded-2xl">
+                        <Lightbulb className="h-8 w-8 text-secondary" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-secondary mb-2 uppercase tracking-widest text-[10px]">National Advisor's Take</h4>
+                        <p className="text-lg font-light italic leading-relaxed">"{roadmap.expertAdvice}"</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </section>
 

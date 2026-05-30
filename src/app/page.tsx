@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -9,47 +8,38 @@ import {
   Trophy, 
   Star, 
   ShieldCheck, 
-  Calculator,
-  Atom,
-  ScrollText,
-  School,
-  Target,
-  Zap,
-  Bell,
-  CheckCircle2,
-  Brain,
-  Globe2,
-  Lock,
-  Sparkles,
-  BarChart3,
-  MousePointer2,
-  History,
-  TrendingUp,
-  Cpu,
-  MessageSquare,
-  Crown,
+  Target, 
+  Zap, 
+  Bell, 
+  CheckCircle2, 
+  Brain, 
+  Globe2, 
+  Lock, 
+  Sparkles, 
+  BarChart3, 
+  MousePointer2, 
+  History, 
+  TrendingUp, 
+  Cpu, 
+  MessageSquare, 
+  Crown, 
   ZapIcon,
-  Quote
+  Map,
+  Activity
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const pillars = [
-  { title: "Conceptual Mastery", desc: "Scientific evaluation of fundamental depth across diverse boards.", icon: Brain },
-  { title: "Logical Synthesis", desc: "Applying multi-layered logic to solve real-world complex data.", icon: Target },
-  { title: "HOTS Integration", desc: "Higher Order Thinking Skills benchmarks for national toppers.", icon: Zap }
-]
-
-const testimonials = [
-  { name: "Dr. Rajesh Khanna", role: "Principal, Lotus Valley", content: "Gurukul Olympiad has set a new benchmark in how students are assessed. Their analytical reports are game-changers for schools.", avatar: "https://picsum.photos/seed/t1/100/100" },
-  { name: "Megha Singhal", role: "Parent", content: "The AI feedback helped my daughter understand that her math logic was strong, but she needed speed. We registered for 2025 already!", avatar: "https://picsum.photos/seed/t2/100/100" },
-  { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "Competing with 50,000+ peers gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
-]
 
 const nationalToppers = [
   { name: "Aryan Sharma", rank: "Rank 1", subject: "Maths", school: "Delhi Public School" },
   { name: "Sanya Gupta", rank: "Rank 1", subject: "Science", school: "The Heritage School" },
   { name: "Ishaan Malhotra", rank: "Rank 1", subject: "English", school: "St. Xavier's" },
   { name: "Ananya Roy", rank: "Rank 1", subject: "Reasoning", school: "Modern School" },
+]
+
+const testimonials = [
+  { name: "Dr. Rajesh Khanna", role: "Principal, Lotus Valley", content: "Gurukul Olympiad has set a new benchmark in how students are assessed. Their analytical reports are game-changers for schools.", avatar: "https://picsum.photos/seed/t1/100/100" },
+  { name: "Megha Singhal", role: "Parent", content: "The AI feedback helped my daughter understand that her math logic was strong, but she needed speed. We registered for 2025 already!", avatar: "https://picsum.photos/seed/t2/100/100" },
+  { name: "Siddharth Jain", role: "National Rank 1 (2024)", content: "Competing with 50,000+ peers gave me the confidence for my board exams. The merit certificate is my proudest achievement.", avatar: "https://picsum.photos/seed/t3/100/100" },
 ]
 
 export default function Home() {
@@ -70,12 +60,7 @@ export default function Home() {
       "addressRegion": "Delhi",
       "postalCode": "110058",
       "addressCountry": "IN"
-    },
-    "sameAs": [
-      "https://facebook.com/gurukulolympiad",
-      "https://twitter.com/gurukulolympiad",
-      "https://linkedin.com/company/gurukulolympiad"
-    ]
+    }
   };
 
   return (
@@ -112,8 +97,6 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-transparent" />
         </div>
         
-        <div className="absolute -top-40 -right-40 w-[60rem] h-[60rem] bg-secondary/5 rounded-full blur-[200px] pointer-events-none" />
-
         <div className="container mx-auto px-4 relative z-10 pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 space-y-10 text-center lg:text-left">
@@ -182,6 +165,47 @@ export default function Home() {
       {/* IMPACT COUNTERS */}
       <ImpactCounters />
 
+      {/* NATIONAL BRILLIANCE PULSE */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="space-y-10">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/5 text-primary border border-primary/10">
+                <Map className="h-4 w-4 text-secondary" />
+                <span className="text-[10px] font-black uppercase tracking-widest">The Brilliance Pulse</span>
+              </div>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">India's Intellectual <br /><span className="text-secondary italic">Heatmap.</span></h2>
+              <p className="text-xl text-muted-foreground leading-relaxed font-light">
+                Our real-time intelligence map highlights cities and schools emerging as national academic powerhouses. See where the future of India is being built.
+              </p>
+              <div className="p-8 bg-muted/30 rounded-[3rem] border border-dashed border-primary/20">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-black uppercase tracking-widest text-primary">Live Pulse: New Delhi</span>
+                  <Badge className="bg-emerald-500 text-white animate-pulse">High Activity</Badge>
+                </div>
+                <div className="flex gap-2">
+                  <div className="h-2 flex-1 bg-primary rounded-full" />
+                  <div className="h-2 w-1/4 bg-primary/20 rounded-full" />
+                </div>
+                <p className="text-[10px] text-muted-foreground mt-4 italic">5,432 scholars registered in the last 24 hours.</p>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-square bg-primary/5 rounded-[4rem] border border-primary/10 flex items-center justify-center overflow-hidden">
+                <div className="relative w-full h-full p-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+                  <Image src="https://picsum.photos/seed/map/800/800" alt="National Heatmap" fill className="object-contain" data-ai-hint="India map data" />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-2 px-6 py-3 bg-white shadow-2xl rounded-full">
+                  <Activity className="h-4 w-4 text-secondary animate-bounce" />
+                  <span className="text-xs font-black text-primary uppercase tracking-widest">Real-time National Data</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* NATIONAL TOPPERS HALL OF FAME */}
       <section className="py-24 bg-[#1C315E] text-white overflow-hidden relative">
         <div className="container mx-auto px-4">
@@ -208,7 +232,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DRONA IQ - INSTANT CHALLENGE */}
+      {/* DRONA IQ - DAILY SPARK */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -216,7 +240,7 @@ export default function Home() {
               <div className="bg-primary p-12 rounded-[4rem] text-white shadow-2xl relative z-10 border border-white/10">
                 <div className="flex items-center gap-3 mb-8">
                   <ZapIcon className="h-6 w-6 text-secondary fill-secondary" />
-                  <span className="text-xs font-black uppercase tracking-[0.3em] text-secondary">Drona IQ - Instant Challenge</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-secondary">Drona IQ - Daily Spark</span>
                 </div>
                 <h3 className="text-3xl font-bold font-headline mb-6">Question of the Day</h3>
                 <div className="p-8 bg-white/5 rounded-3xl border border-white/10 space-y-6">
@@ -242,11 +266,11 @@ export default function Home() {
             <div className="space-y-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/5 text-primary border border-primary/10">
                 <Sparkles className="h-4 w-4 text-secondary" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Scientific Engagement</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">Building Intellectual Streaks</span>
               </div>
               <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tighter">Engagement <br /><span className="text-secondary italic">Redefined.</span></h2>
               <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                Gurukul isn't just an exam; it's a 365-day intellectual journey. Our Drona IQ challenges keep the mind sharp long after the competition ends.
+                Gurukul isn't just an exam; it's a 365-day intellectual journey. Our Daily Spark keeps the mind sharp long after the competition ends.
               </p>
               <div className="space-y-6">
                  <div className="flex gap-6 items-start">
@@ -291,11 +315,6 @@ export default function Home() {
                 <div className="p-10 bg-white rounded-[3rem] border border-border shadow-sm">
                   <h4 className="font-bold text-primary mb-2 text-sm uppercase tracking-widest">Standard School Exams</h4>
                   <p className="text-xs text-muted-foreground">Focus on rote learning and fixed syllabus. Lacks national competitive benchmarking.</p>
-                  <div className="mt-6 flex gap-2">
-                    <div className="h-1.5 flex-1 bg-muted rounded-full overflow-hidden">
-                       <div className="bg-primary/20 h-full w-[100%]" />
-                    </div>
-                  </div>
                 </div>
                 <div className="p-10 bg-primary text-white rounded-[3rem] shadow-2xl relative overflow-hidden group border border-white/5">
                   <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
@@ -303,11 +322,6 @@ export default function Home() {
                   </div>
                   <h4 className="font-bold text-secondary mb-2 text-sm uppercase tracking-widest">Gurukul Elite Standard</h4>
                   <p className="text-xs text-white/60">Scientific Hot-Spot (HOTS) evaluation. National ranking against 50,000+ top-tier peers.</p>
-                  <div className="mt-6 flex gap-2">
-                    <div className="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
-                       <div className="bg-secondary h-full w-[98%]" />
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -329,13 +343,7 @@ export default function Home() {
                    <div className="p-10 bg-primary/5 rounded-[2.5rem] border border-dashed border-primary/20 text-center relative">
                       <div className="text-7xl font-black text-primary mb-2 tabular-nums">94.2</div>
                       <p className="text-[10px] font-black uppercase text-secondary tracking-[0.3em]">Predicted National Percentile</p>
-                      <div className="absolute -top-3 -right-3 bg-secondary text-secondary-foreground p-2 rounded-lg rotate-12 shadow-lg">
-                        <Star className="h-4 w-4" />
-                      </div>
                    </div>
-                   <p className="text-[10px] text-center text-muted-foreground italic leading-relaxed">
-                     *Analysis based on 2024 cycle historical data for Grade 6 Mathematics Framework.
-                   </p>
                    <Button className="w-full h-16 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:-translate-y-1 transition-all" asChild>
                      <Link href="/registration">Get Certified Roadmap</Link>
                    </Button>

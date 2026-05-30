@@ -3,7 +3,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ImpactCounters } from '@/components/ui/impact-counters';
-import { ArrowRight, CheckCircle, Trophy, Users, BookOpen, Star, Calendar } from 'lucide-react';
+import { 
+  ArrowRight, 
+  CheckCircle, 
+  Trophy, 
+  Users, 
+  BookOpen, 
+  Star, 
+  Calendar, 
+  MapPin, 
+  Building2, 
+  ShieldCheck, 
+  GraduationCap 
+} from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
@@ -156,8 +168,69 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Dehradun Society Initiative */}
+      <section className="py-24 bg-white overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="lg:w-1/2 space-y-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-2">
+                <MapPin className="h-4 w-4 text-accent" />
+                <span className="text-xs font-bold text-accent uppercase tracking-widest">Dehradun Society Outreach</span>
+              </div>
+              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Bringing Excellence to <span className="text-secondary italic">Your Neighborhood</span></h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Drona IQ Gurukul Olympiad is proud to announce its special initiative for residential societies across Dehradun. We are conducting on-ground excellence examinations directly within your community to identify and nurture local talent.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[
+                  { icon: Building2, title: "Society Exams", desc: "On-site examinations conducted in Dehradun's premier societies." },
+                  { icon: ShieldCheck, title: "Secure Testing", desc: "Safe and familiar environment for students to perform their best." },
+                  { icon: Users, title: "Local Recognition", desc: "Honoring the bright minds within your residential community." },
+                  { icon: GraduationCap, title: "Academic Guidance", desc: "Direct access to expert mentoring for participating students." }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <div className="p-2 bg-muted rounded-lg text-primary">
+                      <item.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-primary text-sm">{item.title}</h4>
+                      <p className="text-xs text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <Button className="bg-primary text-white rounded-full h-12 px-8 shadow-lg shadow-primary/20" asChild>
+                <Link href="/contact">Request Exam in Your Society <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </div>
+            
+            <div className="lg:w-1/2 relative">
+              <div className="aspect-[4/3] relative rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-muted/50">
+                 <Image 
+                   src="https://picsum.photos/seed/dehradun1/800/600" 
+                   alt="Dehradun Society Event" 
+                   fill 
+                   className="object-cover"
+                   data-ai-hint="residential building society Dehradun"
+                 />
+                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+                 <div className="absolute bottom-8 left-8 text-white">
+                    <p className="text-2xl font-bold">Drona IQ Initiative</p>
+                    <p className="text-sm opacity-80 uppercase tracking-widest">Empowering Dehradun Societies</p>
+                 </div>
+              </div>
+              <div className="absolute -top-6 -right-6 bg-secondary p-4 rounded-2xl shadow-xl animate-bounce">
+                <Trophy className="h-8 w-8 text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-[#F7F8FA]">
         <div className="container mx-auto px-4">
           <div className="bg-primary rounded-[3rem] p-12 md:p-20 relative overflow-hidden text-center text-white">
             <div className="absolute inset-0 opacity-10 pointer-events-none">

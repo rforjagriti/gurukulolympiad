@@ -45,8 +45,7 @@ const testimonials = [
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
-  const scienceImage = PlaceHolderImages.find(img => img.id === 'science-lab');
-
+  
   // JSON-LD Structured Data for SEO
   const jsonLd = {
     "@context": "https://schema.org",

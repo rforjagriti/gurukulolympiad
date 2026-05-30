@@ -21,7 +21,13 @@ import {
   School as SchoolIcon,
   Medal,
   Target,
-  Zap
+  Zap,
+  Award,
+  Bell,
+  CheckCircle2,
+  TrendingUp,
+  Search,
+  Brain
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -66,21 +72,40 @@ const roadmapSteps = [
   { title: "Achieve", desc: "Unlock medals, merit certificates, and scholarships.", icon: Trophy },
 ]
 
+const toppers = [
+  { name: "Aditya Sharma", rank: "Rank 1", school: "Global Academy", subject: "Mathematics", image: "https://picsum.photos/seed/topper1/200/200" },
+  { name: "Ishita Gupta", rank: "Rank 1", school: "Modern School", subject: "Science", image: "https://picsum.photos/seed/topper2/200/200" },
+  { name: "Rahul Verma", rank: "Rank 1", school: "St. Xavier's", subject: "English", image: "https://picsum.photos/seed/topper3/200/200" },
+  { name: "Sneha Roy", rank: "Rank 2", school: "Delhi Public", subject: "Reasoning", image: "https://picsum.photos/seed/topper4/200/200" },
+]
+
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
   const awardImage = PlaceHolderImages.find(img => img.id === 'prize-distribution');
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full bg-background overflow-hidden">
+      {/* Breaking News Ticker - URGENCY */}
+      <div className="bg-secondary/10 border-b border-secondary/20 py-3 overflow-hidden whitespace-nowrap">
+        <div className="flex items-center animate-marquee gap-12 text-primary font-bold text-xs uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-secondary"><Bell className="h-4 w-4" /> REGISTRATIONS OPEN FOR 2025-26 CYCLE</div>
+          <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-green-600" /> RESULTS DECLARED FOR SCIENCE OLYMPIAD 2024</div>
+          <div className="flex items-center gap-2 text-secondary"><Star className="h-4 w-4" /> ₹25 LAKH SCHOLARSHIP FUND ANNOUNCED</div>
+          <div className="flex items-center gap-2"><TrendingUp className="h-4 w-4 text-blue-600" /> 500+ PARTNER SCHOOLS ALREADY ENROLLED</div>
+          <div className="flex items-center gap-2 text-secondary"><Bell className="h-4 w-4" /> REGISTRATIONS OPEN FOR 2025-26 CYCLE</div>
+          <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-green-600" /> RESULTS DECLARED FOR SCIENCE OLYMPIAD 2024</div>
+        </div>
+      </div>
+
       {/* Hero Section - The Grand Entrance */}
-      <section className="relative min-h-[95vh] flex items-center bg-primary text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-15">
+      <section className="relative min-h-[90vh] flex items-center bg-primary text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
               alt={heroImage.description}
               fill
-              className="object-cover"
+              className="object-cover scale-110 animate-pulse duration-[10000ms]"
               priority
               data-ai-hint={heroImage.imageHint}
             />
@@ -90,30 +115,25 @@ export default function Home() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl">
-            <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-secondary/10 border border-secondary/30 mb-8 backdrop-blur-md">
-              <Star className="h-4 w-4 text-secondary fill-secondary animate-pulse" />
-              <span className="text-xs font-bold text-secondary uppercase tracking-[0.4em]">National Excellence Hub 2025</span>
+            <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-secondary/10 border border-secondary/30 mb-10 backdrop-blur-md">
+              <div className="h-2 w-2 rounded-full bg-secondary animate-ping" />
+              <span className="text-[10px] font-black text-secondary uppercase tracking-[0.4em]">National Excellence Hub 2025-26</span>
             </div>
-            <h1 className="font-headline text-6xl md:text-9xl font-black mb-8 leading-[0.9] tracking-tight">
-              Championing <span className="text-secondary italic">Scholastic</span> Pride.
+            <h1 className="font-headline text-7xl md:text-[9.5rem] font-black mb-10 leading-[0.85] tracking-tight">
+              Honoring <br />
+              <span className="text-secondary italic underline decoration-secondary/10">Scholastic</span> Pride.
             </h1>
-            <p className="text-xl md:text-2xl text-white/70 mb-12 font-light leading-relaxed max-w-3xl">
-              India's premier standard for academic benchmarking. We identify, nurture, and celebrate the brightest minds through a standardized national framework.
+            <p className="text-xl md:text-3xl text-white/60 mb-16 font-light leading-relaxed max-w-3xl">
+              India's premier standard for academic benchmarking. Identifying the brightest minds through a standardized national framework.
             </p>
             <div className="flex flex-col sm:flex-row gap-6">
-              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-14 rounded-full text-xl shadow-[0_20px_50px_rgba(197,160,33,0.3)] transition-all hover:scale-105" asChild>
-                <Link href="/registration">Enroll Now <ArrowRight className="ml-2 h-6 w-6" /></Link>
+              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-[0_20px_50px_rgba(197,160,33,0.3)] transition-all hover:scale-105 active:scale-95" asChild>
+                <Link href="/registration">Enroll Student <ArrowRight className="ml-3 h-6 w-6" /></Link>
               </Button>
-              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-14 rounded-full text-xl backdrop-blur-sm" asChild>
+              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-xl backdrop-blur-sm" asChild>
                 <Link href="/syllabus">Explore Framework</Link>
               </Button>
             </div>
-          </div>
-        </div>
-        
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:block animate-bounce opacity-30">
-          <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-white rounded-full" />
           </div>
         </div>
       </section>
@@ -121,80 +141,93 @@ export default function Home() {
       {/* Impact Stats - Credibility in Numbers */}
       <ImpactCounters />
 
-      {/* The Roadmap - Journey to the Podium */}
-      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-24">
-            <h2 className="font-headline text-5xl md:text-6xl font-bold text-primary mb-6">Path to <span className="text-secondary italic">National Ranking</span></h2>
-            <div className="w-24 h-1.5 bg-secondary mx-auto mb-8 rounded-full" />
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">From registration to national recognition, we guide every student through a structured roadmap of growth.</p>
+      {/* Hall of Fame - GOD LEVEL SOCIAL PROOF */}
+      <section className="py-32 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row justify-between items-end gap-8 mb-20">
+            <div className="max-w-2xl">
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-6">Hall of <span className="text-secondary italic">Excellence</span></h2>
+              <p className="text-xl text-muted-foreground leading-relaxed">Celebrating the National Toppers of the 2024 Academic Cycle. Their journey inspires thousands.</p>
+            </div>
+            <Button variant="link" className="text-primary font-bold text-lg p-0" asChild>
+               <Link href="/results">View Full Merit List <ArrowRight className="ml-2 h-5 w-5" /></Link>
+            </Button>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            {roadmapSteps.map((step, i) => (
-              <div key={i} className="relative flex flex-col items-center text-center group">
-                <div className="w-24 h-24 bg-white rounded-[2rem] flex items-center justify-center text-primary mb-8 shadow-xl shadow-primary/5 border border-border group-hover:bg-primary group-hover:text-white transition-all duration-500 hover:rotate-6">
-                  <step.icon className="h-10 w-10 transition-transform group-hover:scale-110" />
-                  <div className="absolute -top-4 -right-4 w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-secondary-foreground font-black text-sm border-4 border-white">
-                    {i + 1}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {toppers.map((topper, i) => (
+              <div key={i} className="group relative">
+                <div className="aspect-square relative rounded-[3rem] overflow-hidden mb-6 border-4 border-muted group-hover:border-secondary transition-all duration-500 shadow-xl group-hover:shadow-secondary/20">
+                  <Image src={topper.image} alt={topper.name} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
+                  <div className="absolute top-4 right-4 bg-secondary text-secondary-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg">
+                    {topper.rank}
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-primary mb-4">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed px-4">{step.desc}</p>
-                {i < roadmapSteps.length - 1 && (
-                  <div className="hidden md:block absolute top-12 left-full w-full h-[2px] bg-dashed-primary opacity-10 -z-10" />
-                )}
+                <div className="text-center">
+                  <h4 className="text-2xl font-bold text-primary group-hover:text-secondary transition-colors">{topper.name}</h4>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest font-black mt-1">{topper.subject} • {topper.school}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pillars of Integrity */}
-      <section className="py-32 bg-white">
+      {/* Scientific Assessment DNA */}
+      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none opacity-5">
+          <Search className="absolute -top-20 -left-20 w-[40rem] h-[40rem] text-primary" />
+        </div>
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-             <div>
-                <h2 className="font-headline text-5xl md:text-6xl font-bold text-primary mb-8">Built on <span className="text-secondary italic">Academic Rigor</span></h2>
-                <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-                   Gurukul Olympiad isn't just a test; it's a scientific assessment ecosystem designed to identify the leaders of tomorrow.
-                </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  {features.map((feature, i) => (
-                    <div key={i} className="p-8 rounded-[2.5rem] bg-[#F7F8FA] border border-border group hover:bg-primary transition-all duration-500">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6 group-hover:bg-secondary">
-                        <feature.icon className={`h-7 w-7 ${feature.color} group-hover:text-white`} />
-                      </div>
-                      <h3 className="text-xl font-bold text-primary mb-4 group-hover:text-white">{feature.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed group-hover:text-white/70">{feature.desc}</p>
-                    </div>
-                  ))}
+          <div className="max-w-4xl mx-auto text-center mb-24">
+            <h2 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-8">Assessment <span className="text-secondary italic">DNA</span></h2>
+            <p className="text-xl text-muted-foreground leading-relaxed">Our proctored examinations are built on three scientific pillars to pinpoint true intellectual potential.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              { title: "Conceptual Mastery", desc: "Going beyond rote learning to test the depth of fundamental understanding in every subject.", icon: Brain },
+              { title: "Logical Application", desc: "Scientific scenarios that challenge students to apply concepts in real-world problem solving.", icon: Target },
+              { title: "HOTS Framework", desc: "Higher Order Thinking Skills questions that distinguish national toppers from the crowd.", icon: Zap }
+            ].map((pillar, i) => (
+              <div key={i} className="p-12 bg-white rounded-[4rem] border border-border shadow-sm hover:shadow-2xl transition-all duration-500 text-center group hover:-translate-y-4">
+                <div className="w-20 h-20 bg-primary/5 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                  <pillar.icon className="h-10 w-10 text-primary group-hover:text-white" />
                 </div>
-             </div>
-             
-             <div className="relative">
-                <div className="aspect-[4/5] relative rounded-[4rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)] border-[20px] border-white">
-                  {awardImage && (
-                    <Image
-                      src={awardImage.imageUrl}
-                      alt={awardImage.description}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={awardImage.imageHint}
-                    />
-                  )}
-                </div>
-                <div className="absolute -bottom-12 -right-12 bg-primary p-12 rounded-[3rem] shadow-2xl hidden lg:block">
-                   <p className="text-secondary font-black text-6xl">₹25L</p>
-                   <p className="text-white/60 text-xs font-bold uppercase tracking-[0.2em] mt-3">Scholarship Pool 2025</p>
-                </div>
-             </div>
+                <h3 className="text-2xl font-bold text-primary mb-4">{pillar.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{pillar.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Subject Framework - The Core Hub */}
+      {/* The Roadmap - Journey to the Podium */}
+      <section className="py-32 bg-white">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-24">
+            <h2 className="font-headline text-5xl md:text-[6rem] font-bold text-primary mb-6">Path to <span className="text-secondary italic underline decoration-secondary/20">Prestige</span></h2>
+            <p className="text-muted-foreground text-xl max-w-2xl mx-auto">From registration to national ranking, we guide every scholar through a structured roadmap of growth.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+            {roadmapSteps.map((step, i) => (
+              <div key={i} className="relative flex flex-col items-center text-center group">
+                <div className="w-28 h-28 bg-white rounded-[2.5rem] flex items-center justify-center text-primary mb-10 shadow-xl shadow-primary/5 border border-border group-hover:bg-primary group-hover:text-white transition-all duration-700 hover:rotate-6">
+                  <step.icon className="h-12 w-12 transition-transform group-hover:scale-110" />
+                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-secondary-foreground font-black text-sm border-4 border-white shadow-lg">
+                    {i + 1}
+                  </div>
+                </div>
+                <h3 className="text-3xl font-bold text-primary mb-4">{step.title}</h3>
+                <p className="text-muted-foreground leading-relaxed px-6 font-medium">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* National Curriculum Hub */}
       <section className="py-32 bg-[#1C315E] text-white relative overflow-hidden">
         <div className="absolute -top-40 -left-40 w-[40rem] h-[40rem] bg-secondary/5 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute -bottom-40 -right-40 w-[40rem] h-[40rem] bg-accent/10 rounded-full blur-[150px] pointer-events-none" />
@@ -202,12 +235,12 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-24">
             <div className="max-w-3xl">
-              <h2 className="font-headline text-5xl md:text-7xl font-bold mb-8">National <span className="text-secondary italic">Curriculum</span> Hub</h2>
-              <p className="text-white/60 text-xl font-light leading-relaxed">
+              <h2 className="font-headline text-5xl md:text-8xl font-bold mb-10 leading-tight">National <br /><span className="text-secondary italic underline decoration-secondary/10">Curriculum</span> Hub</h2>
+              <p className="text-white/50 text-2xl font-light leading-relaxed">
                 Meticulously designed for Classes 1 to 12. Our framework bridges international standards with Indian school board requirements.
               </p>
             </div>
-            <Button size="lg" className="bg-secondary text-secondary-foreground font-black h-16 rounded-full px-12 text-lg shadow-xl shadow-secondary/20 hover:scale-105 transition-transform" asChild>
+            <Button size="lg" className="bg-secondary text-secondary-foreground font-black h-20 rounded-full px-16 text-xl shadow-2xl shadow-secondary/30 hover:scale-110 transition-transform active:scale-95" asChild>
               <Link href="/olympiads">Explore All Modules</Link>
             </Button>
           </div>
@@ -215,14 +248,14 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {subjectCards.map((sub, i) => (
               <Link key={i} href={sub.href} className="group">
-                <div className="h-full bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] transition-all duration-500 hover:bg-white/10 hover:border-secondary/30 hover:-translate-y-4">
-                  <div className={`w-16 h-16 ${sub.color} rounded-[1.5rem] flex items-center justify-center mb-8 shadow-2xl group-hover:scale-110 transition-transform`}>
-                    <sub.icon className="h-8 w-8 text-white" />
+                <div className="h-full bg-white/5 backdrop-blur-3xl border border-white/10 p-12 rounded-[4rem] transition-all duration-700 hover:bg-white/10 hover:border-secondary/50 hover:-translate-y-6">
+                  <div className={`w-20 h-20 ${sub.color} rounded-[2rem] flex items-center justify-center mb-10 shadow-2xl group-hover:scale-125 group-hover:rotate-6 transition-all duration-500`}>
+                    <sub.icon className="h-10 w-10 text-white" />
                   </div>
-                  <h4 className="text-2xl font-bold mb-3">{sub.name}</h4>
-                  <p className="text-sm text-white/40 uppercase tracking-widest font-black">{sub.count}</p>
-                  <div className="mt-10 flex items-center text-secondary text-sm font-black opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-2">
-                    View Syllabus <ArrowRight className="ml-2 h-4 w-4" />
+                  <h4 className="text-3xl font-bold mb-4">{sub.name}</h4>
+                  <p className="text-xs text-white/30 uppercase tracking-[0.3em] font-black">{sub.count}</p>
+                  <div className="mt-12 flex items-center text-secondary text-sm font-black opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-3">
+                    Detailed Syllabus <ArrowRight className="ml-3 h-5 w-5" />
                   </div>
                 </div>
               </Link>
@@ -234,53 +267,94 @@ export default function Home() {
       {/* Examination Ecosystem */}
       <section className="py-32 bg-white overflow-hidden">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-headline text-5xl md:text-6xl font-bold text-primary mb-12">Seamless <span className="text-secondary italic">Examination</span> Ecosystem</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-20 leading-relaxed">
-            Choose the mode that suits you best. Whether at school or from home, our proctoring ensures integrity.
+          <h2 className="font-headline text-5xl md:text-8xl font-bold text-primary mb-12">Seamless <span className="text-secondary italic">Examination</span> Ecosystem</h2>
+          <p className="text-2xl text-muted-foreground max-w-3xl mx-auto mb-24 leading-relaxed font-light">
+            Choose the mode that suits you best. Whether at school or from home, our proctoring ensures complete academic integrity.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div className="p-12 bg-[#F7F8FA] rounded-[4rem] border border-border group hover:shadow-2xl transition-all duration-500">
-               <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm">
-                  <Globe className="h-10 w-10 text-secondary" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-6xl mx-auto">
+            <div className="p-16 bg-[#F7F8FA] rounded-[5rem] border border-border group hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] transition-all duration-700">
+               <div className="w-24 h-24 bg-white rounded-[2rem] flex items-center justify-center mx-auto mb-10 shadow-lg group-hover:rotate-12 transition-transform">
+                  <Globe className="h-12 w-12 text-secondary" />
                </div>
-               <h3 className="text-3xl font-bold text-primary mb-4">Online Proctored</h3>
-               <p className="text-muted-foreground leading-relaxed mb-8">Secure, AI-monitored exams conducted globally from the safety of your home.</p>
-               <Button variant="outline" className="rounded-full h-12 px-8 border-primary/20 text-primary font-bold">Register Online</Button>
+               <h3 className="text-4xl font-bold text-primary mb-6">Online Proctored</h3>
+               <p className="text-muted-foreground leading-relaxed mb-12 text-lg">Secure, AI-monitored exams conducted globally from the safety of your home environment.</p>
+               <Button variant="outline" className="rounded-full h-16 px-12 border-primary/20 text-primary font-bold text-lg hover:bg-primary hover:text-white transition-all">Register Online</Button>
             </div>
             
-            <div className="p-12 bg-primary text-white rounded-[4rem] group hover:shadow-2xl transition-all duration-500">
-               <div className="w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
-                  <SchoolIcon className="h-10 w-10 text-secondary" />
+            <div className="p-16 bg-primary text-white rounded-[5rem] group hover:shadow-[0_50px_100px_-20px_rgba(28,49,94,0.4)] transition-all duration-700">
+               <div className="w-24 h-24 bg-white/10 rounded-[2rem] flex items-center justify-center mx-auto mb-10 group-hover:rotate-12 transition-transform">
+                  <SchoolIcon className="h-12 w-12 text-secondary" />
                </div>
-               <h3 className="text-3xl font-bold mb-4">School Centered</h3>
-               <p className="text-white/60 leading-relaxed mb-8">Traditional paper-based tests conducted at authorized partner school centers.</p>
-               <Button className="bg-secondary text-secondary-foreground rounded-full h-12 px-8 font-bold border-none">Partner Your School</Button>
+               <h3 className="text-4xl font-bold mb-6">School Centered</h3>
+               <p className="text-white/50 leading-relaxed mb-12 text-lg">Traditional paper-based tests conducted at authorized partner school centers nationwide.</p>
+               <Button className="bg-secondary text-secondary-foreground rounded-full h-16 px-12 font-bold text-lg border-none hover:scale-105 active:scale-95 transition-all">Partner Your School</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Scholarship Pool - PRESTIGE SECTION */}
+      <section className="py-32 bg-primary relative overflow-hidden">
+        <div className="absolute right-0 bottom-0 opacity-10 translate-x-1/4 translate-y-1/4">
+           <GraduationCap className="h-[45rem] w-[45rem]" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div className="space-y-12">
+              <h2 className="font-headline text-5xl md:text-8xl font-black text-white leading-tight">National <br /><span className="text-secondary italic underline decoration-secondary/10">Merit</span> Grants</h2>
+              <p className="text-2xl text-white/50 font-light leading-relaxed">
+                Empowering the bright minds of India. We offer annual scholarships totaling ₹25 Lakhs to support the further education of our national toppers.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div className="p-10 bg-white/5 rounded-[3rem] border border-white/10 hover:bg-white/10 transition-all group">
+                   <div className="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      <Medal className="h-7 w-7 text-secondary-foreground" />
+                   </div>
+                   <h4 className="text-2xl font-bold text-secondary mb-3">Academic Excellence</h4>
+                   <p className="text-sm text-white/40 font-medium">Cash grants for Top 10 National Ranks in Core subjects.</p>
+                </div>
+                <div className="p-10 bg-white/5 rounded-[3rem] border border-white/10 hover:bg-white/10 transition-all group">
+                   <div className="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      <Award className="h-7 w-7 text-white" />
+                   </div>
+                   <h4 className="text-2xl font-bold text-white mb-3">Creative Merit</h4>
+                   <p className="text-sm text-white/40 font-medium">Fellowships for top performers in Art and Literature.</p>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-[4/5] relative rounded-[5rem] overflow-hidden border-[25px] border-white/10 shadow-2xl">
+                {awardImage && (
+                  <Image src={awardImage.imageUrl} alt="Award Ceremony" fill className="object-cover" />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
+                <div className="absolute bottom-16 left-16">
+                   <div className="text-7xl font-black text-secondary tracking-tight">₹25L</div>
+                   <div className="text-white/60 text-xs font-bold uppercase tracking-[0.3em] mt-2">Annual Merit Pool</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Final Call - Invitation to Excellence */}
-      <section className="py-32 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none opacity-5">
-           <Trophy className="absolute -bottom-20 -right-20 w-[40rem] h-[40rem]" />
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <div className="max-w-4xl mx-auto space-y-12">
-            <h2 className="font-headline text-6xl md:text-8xl font-black text-white leading-[0.9]">
-              Define Your <span className="text-secondary italic underline decoration-secondary/30">Future</span> Today.
+      <section className="py-40 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-5xl mx-auto space-y-16">
+            <h2 className="font-headline text-7xl md:text-[9.5rem] font-black text-primary leading-[0.85] tracking-tighter">
+              Define Your <br /><span className="text-secondary italic underline decoration-secondary/10">Legacy.</span>
             </h2>
-            <p className="text-2xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto">
+            <p className="text-3xl text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
               The 2025 National Talent Hunt is now open. Join thousands of students and compete for national prestige.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-black h-20 px-16 rounded-full text-2xl shadow-2xl transition-all hover:scale-105" asChild>
-                <Link href="/registration">Register Student</Link>
+            <div className="flex flex-col sm:flex-row justify-center gap-8">
+              <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-24 px-20 rounded-full text-2xl shadow-2xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all" asChild>
+                <Link href="/registration">Register Now</Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-2xl backdrop-blur-md" asChild>
-                <Link href="/contact">Partner with Us</Link>
+              <Button size="lg" variant="outline" className="border-primary/20 text-primary hover:bg-primary/5 h-24 px-20 rounded-full text-2xl" asChild>
+                <Link href="/contact">Partner Schools</Link>
               </Button>
             </div>
           </div>
@@ -289,3 +363,4 @@ export default function Home() {
     </div>
   );
 }
+

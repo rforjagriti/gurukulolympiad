@@ -48,6 +48,12 @@
       "description": "Students studying in a quiet, well-stocked library",
       "imageUrl": "https://picsum.photos/seed/library1/1200/800",
       "imageHint": "library students study"
+    },
+    {
+      "id": "jury-vetted",
+      "description": "A panel of high-level academic experts reviewing exam papers",
+      "imageUrl": "https://picsum.photos/seed/jury1/800/1000",
+      "imageHint": "professors meeting panel"
     }
   ]
 }

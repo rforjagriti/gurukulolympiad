@@ -1,7 +1,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock, Database } from "lucide-react"
+import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock, Database, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
@@ -66,12 +66,15 @@ export default function AwardsPage() {
                   <p className="text-sm text-muted-foreground">Immutable achievement records secured by AES-256 encryption.</p>
                 </div>
               </div>
-              <div className="flex gap-4">
-                 <input 
-                   type="text" 
-                   placeholder="Enter Certificate ID" 
-                   className="bg-muted/50 border border-border rounded-xl px-6 h-12 focus:ring-2 focus:ring-secondary outline-none font-mono text-sm"
-                 />
+              <div className="flex gap-4 w-full md:w-auto">
+                 <div className="relative flex-1 md:w-64">
+                    <input 
+                      type="text" 
+                      placeholder="Enter Certificate ID" 
+                      className="w-full bg-muted/50 border border-border rounded-xl px-6 h-12 focus:ring-2 focus:ring-secondary outline-none font-mono text-sm"
+                    />
+                    <Search className="absolute right-4 top-3.5 h-4 w-4 text-muted-foreground" />
+                 </div>
                  <Button className="bg-primary text-white h-12 rounded-xl font-bold px-8">Verify Merit</Button>
               </div>
            </Card>

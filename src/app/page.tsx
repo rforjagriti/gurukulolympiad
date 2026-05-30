@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ImpactCounters } from '@/components/ui/impact-counters';
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { 
   ArrowRight, 
   Trophy, 
@@ -26,12 +26,16 @@ import {
   Map,
   Activity,
   Heart,
-  Fingerprint
+  Fingerprint,
+  Users2,
+  Medal,
+  GraduationCap
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
+  const juryImage = PlaceHolderImages.find(img => img.id === 'jury-vetted');
   
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
@@ -115,49 +119,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NATIONAL INTELLIGENCE HEATMAP - THE PULSE */}
-      <section className="py-32 bg-white relative overflow-hidden">
+      {/* NATIONAL JURY PANEL - THE HUMAN VETTING PROOF */}
+      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
-             <div className="flex-1 space-y-8">
-                <Badge className="bg-primary text-white px-4 py-1">Real-time Data</Badge>
-                <h2 className="text-5xl md:text-6xl font-headline font-bold text-primary tracking-tighter">
-                  National <span className="text-secondary italic">Brilliance Pulse.</span>
-                </h2>
-                <p className="text-xl text-muted-foreground leading-relaxed font-light">
-                  Watch as the map of India lights up with the intellectual growth of the next generation. Our heatmap tracks merit achievements across 500+ cities in real-time.
-                </p>
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="p-6 bg-[#F7F8FA] rounded-3xl border border-border">
-                    <div className="text-4xl font-black text-primary">85%</div>
-                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">Growth in North India</p>
-                  </div>
-                  <div className="p-6 bg-[#F7F8FA] rounded-3xl border border-border">
-                    <div className="text-4xl font-black text-primary">12K</div>
-                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mt-1">Daily Challenges Solved</p>
+             <div className="flex-1 w-full order-2 lg:order-1">
+                <div className="relative aspect-[4/5] bg-white rounded-[4rem] shadow-2xl overflow-hidden border-[16px] border-white">
+                  {juryImage && (
+                    <Image
+                      src={juryImage.imageUrl}
+                      alt="Expert Jury Panel"
+                      fill
+                      className="object-cover"
+                      data-ai-hint={juryImage.imageHint}
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
+                  <div className="absolute bottom-10 left-10 right-10">
+                     <div className="flex items-center gap-4 text-white">
+                        <Users2 className="h-10 w-10 text-secondary" />
+                        <div>
+                          <p className="font-headline text-2xl font-bold">National Expert Jury</p>
+                          <p className="text-xs text-white/60 uppercase tracking-widest font-black">Manually Vetting Top 1% Papers</p>
+                        </div>
+                     </div>
                   </div>
                 </div>
-                <Button className="h-14 px-10 rounded-full bg-primary text-white font-bold" asChild>
-                  <Link href="/schools">View School Rankings <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
              </div>
-             <div className="flex-1 w-full">
-                <div className="relative aspect-square bg-primary rounded-[4rem] shadow-2xl p-12 overflow-hidden flex items-center justify-center border-[12px] border-muted">
-                  <div className="absolute inset-0 opacity-10">
-                    <Map className="h-full w-full p-20" />
-                  </div>
-                  <div className="relative z-10 text-center space-y-8">
-                     <div className="relative inline-block">
-                        <Activity className="h-32 w-32 text-secondary animate-pulse" />
-                        <div className="absolute -top-4 -right-4 h-8 w-8 bg-emerald-500 rounded-full animate-ping" />
-                     </div>
-                     <h3 className="text-3xl font-black text-white">Live Intelligence Stream</h3>
-                     <p className="text-white/40 text-sm font-bold uppercase tracking-widest">Ajinkya Standard Monitoring Active</p>
-                  </div>
-                  {/* Decorative Pings */}
-                  <div className="absolute top-1/4 left-1/3 h-2 w-2 bg-secondary rounded-full animate-ping" />
-                  <div className="absolute bottom-1/3 right-1/4 h-3 w-3 bg-secondary rounded-full animate-ping delay-700" />
-                  <div className="absolute top-1/2 right-1/2 h-2 w-2 bg-emerald-400 rounded-full animate-ping delay-300" />
+             <div className="flex-1 space-y-8 order-1 lg:order-2">
+                <Badge className="bg-secondary text-secondary-foreground px-4 py-1">Manual Authority</Badge>
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-primary tracking-tighter">
+                  Beyond Generic <br /><span className="text-secondary italic underline decoration-secondary/10">Algorithms.</span>
+                </h2>
+                <p className="text-xl text-muted-foreground leading-relaxed font-light italic">
+                  "Every merit rank at Gurukul is manually audited. Our Ajinkya Standard combines digital precision with human wisdom to ensure absolute scholastic integrity."
+                </p>
+                <div className="space-y-6">
+                   <div className="flex items-center gap-6 p-6 bg-white rounded-3xl shadow-sm border border-border">
+                      <div className="h-12 w-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary">
+                        <CheckCircle2 className="h-6 w-6 text-secondary" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-primary">Human-in-the-Loop Vetting</h4>
+                        <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Final 3 stages of ranking are audited by PhDs</p>
+                      </div>
+                   </div>
+                   <div className="flex items-center gap-6 p-6 bg-white rounded-3xl shadow-sm border border-border">
+                      <div className="h-12 w-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary">
+                        <ShieldCheck className="h-6 w-6 text-secondary" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-primary">Biometric Exam Auditing</h4>
+                        <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Prevention of proxy participation nationwide</p>
+                      </div>
+                   </div>
                 </div>
              </div>
           </div>

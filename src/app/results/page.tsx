@@ -21,11 +21,15 @@ import {
   Crown,
   Sparkles,
   Zap,
-  GraduationCap
+  GraduationCap,
+  Package,
+  Truck,
+  UserPlus
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Label } from "@/components/ui/label"
 import { 
   ChartContainer, 
   ChartTooltip, 
@@ -245,6 +249,27 @@ export default function ResultsPage() {
                 </div>
              </div>
 
+             {/* ELITE UPGRADES - MANUAL COUNSELING & PHYSICAL MEDALS */}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-white border-t-8 border-secondary flex flex-col items-center text-center">
+                   <Package className="h-16 w-16 text-secondary mb-6" />
+                   <h3 className="text-2xl font-bold text-primary mb-2">Claim Physical Gold Medal</h3>
+                   <p className="text-sm text-muted-foreground mb-8">As a National Rank holder, claim your manually engraved physical medal of honor.</p>
+                   <Button className="w-full bg-primary text-white h-14 rounded-2xl font-black shadow-xl">
+                      Ship My Medal <Truck className="ml-2 h-5 w-5" />
+                   </Button>
+                </Card>
+
+                <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-white border-t-8 border-emerald-500 flex flex-col items-center text-center">
+                   <UserPlus className="h-16 w-16 text-emerald-500 mb-6" />
+                   <h3 className="text-2xl font-bold text-primary mb-2">Manual Expert Review</h3>
+                   <p className="text-sm text-muted-foreground mb-8">Book a 1-on-1 session with our National Jury to deep dive into your scholastic DNA.</p>
+                   <Button variant="outline" className="w-full border-emerald-500 text-emerald-600 h-14 rounded-2xl font-black hover:bg-emerald-50">
+                      Request Consultation <ArrowRight className="ml-2 h-5 w-5" />
+                   </Button>
+                </Card>
+             </div>
+
              {/* AI Feedback - AJINKYA ENGINE */}
              <FeedbackTool />
              
@@ -273,4 +298,3 @@ export default function ResultsPage() {
     </div>
   )
 }
-

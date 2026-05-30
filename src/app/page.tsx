@@ -153,7 +153,7 @@ export default function Home() {
       {/* NATIONAL IMPACT - DYNAMIC COUNTERS */}
       <ImpactCounters />
 
-      {/* NEW EFFECTIVE SEGMENT: BENCHMARKING ADVANTAGE */}
+      {/* BENCHMARKING ADVANTAGE - EFFECTIVE SEGMENT */}
       <section className="py-32 bg-white border-b">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">

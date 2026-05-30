@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,7 +41,12 @@
 }
 
 @media print {
-  /* Hide UI elements */
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+
+  /* Hide all UI elements */
   .no-print, 
   nav, 
   header, 
@@ -59,55 +65,55 @@
     color: black !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: 100% !important;
   }
   
   .container {
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 20px !important;
+    padding: 0 !important;
   }
 
-  /* Force Accordions to expand during print */
-  [data-state="closed"] > div {
+  /* Force elements to be visible */
+  .printable-section {
     display: block !important;
-    height: auto !important;
-    opacity: 1 !important;
-    visibility: visible !important;
+    break-inside: avoid;
+    margin-bottom: 1.5cm !important;
   }
 
-  .accordion-content, 
-  [role="region"] {
+  /* Expand all grid columns to full width for readability in PDF */
+  .grid {
     display: block !important;
-    height: auto !important;
   }
 
-  /* Styling for printed cards */
+  /* Typography for PDF */
+  h1 { font-size: 28pt !important; color: #1C315E !important; margin-bottom: 20pt !important; }
+  h2 { font-size: 22pt !important; color: #1C315E !important; margin-bottom: 15pt !important; }
+  h3 { font-size: 18pt !important; color: #1C315E !important; margin-bottom: 10pt !important; }
+  h4 { font-size: 14pt !important; color: #C5A021 !important; margin-top: 15pt !important; }
+  p, li, span { font-size: 11pt !important; color: #334155 !important; }
+
+  /* Card styling for print */
   .card {
     border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
-    break-inside: avoid;
-    margin-bottom: 20px !important;
+    border-radius: 12pt !important;
+    margin-bottom: 30pt !important;
+    padding: 20pt !important;
   }
 
-  /* Text improvements */
-  h1, h2, h3 {
-    color: #1C315E !important;
+  .bg-primary, .bg-secondary, .bg-accent {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Specific Syllabus spacing */
+  .pl-14 {
+    padding-left: 20pt !important;
   }
   
-  p, span, li {
-    color: #334155 !important;
-  }
-
-  .badge {
-    border: 1px solid #ccc !important;
-    background: #f1f5f9 !important;
-    color: black !important;
-  }
-
-  /* Progress bar fix for print */
-  .progress-indicator {
-    background-color: #1C315E !important;
-    -webkit-print-color-adjust: exact;
+  .space-y-10 > * + * {
+    margin-top: 25pt !important;
   }
 }

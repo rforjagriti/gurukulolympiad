@@ -134,8 +134,8 @@ export default function Home() {
                         className="w-full bg-white/5 border border-white/10 rounded-2xl h-16 px-6 text-lg focus:outline-none focus:ring-2 focus:ring-secondary transition-all"
                       />
                     </div>
-                    <Button className="w-full h-16 bg-primary border border-white/10 hover:bg-white/5 font-black text-lg rounded-2xl transition-all">
-                      Validate Credentials
+                    <Button className="w-full h-16 bg-primary border border-white/10 hover:bg-white/5 font-black text-lg rounded-2xl transition-all" asChild>
+                       <Link href="/results" className="flex items-center justify-center">Validate Credentials</Link>
                     </Button>
                     <div className="flex items-center justify-center gap-2 text-[10px] text-white/30 uppercase tracking-[0.2em] font-black">
                       <Lock className="h-3 w-3" /> Secure National Registry

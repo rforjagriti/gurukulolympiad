@@ -346,8 +346,8 @@ export default function Home() {
            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Trusted by over 500+ Prestigious Institutions Nationwide</p>
         </div>
         <div className="flex items-center animate-marquee gap-24 opacity-30">
-          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i) => (
-            <div key={i} className="flex items-center gap-4 text-white">
+          {[1,2,3,4,5,6,1,2,3,4,5,6].map((i, index) => (
+            <div key={`${i}-${index}`} className="flex items-center gap-4 text-white">
               <School className="h-8 w-8" />
               <span className="font-headline text-2xl font-bold whitespace-nowrap">National School {i}</span>
             </div>

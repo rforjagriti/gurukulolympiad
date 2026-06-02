@@ -34,7 +34,8 @@ import {
   MapPin,
   Gift,
   Building2,
-  ChevronRight
+  ChevronRight,
+  Share2
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -124,6 +125,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BRILLIANCE HEATMAP - NEW AUTHORITY FEATURE */}
+      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
+        <div className="container mx-auto px-4">
+           <div className="bg-white rounded-[4rem] p-12 lg:p-24 shadow-2xl border-t-8 border-secondary relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+                 <Globe2 className="h-[40rem] w-[40rem] text-primary" />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+                 <div className="space-y-8">
+                    <Badge className="bg-primary text-white px-4 py-1">Real-time National Pulse</Badge>
+                    <h2 className="text-5xl md:text-6xl font-headline font-bold text-primary tracking-tighter">The Brilliance <span className="text-secondary italic">Heatmap.</span></h2>
+                    <p className="text-xl text-muted-foreground leading-relaxed font-light">
+                       Witness the intellectual rise of a nation. Our real-time pulse map tracks scholarly growth across 500+ cities in India, mapped against the Ajinkya Standard.
+                    </p>
+                    <div className="flex items-center gap-6 p-6 bg-muted/30 rounded-3xl border border-dashed border-primary/20">
+                       <Activity className="h-10 w-10 text-secondary animate-pulse" />
+                       <div>
+                          <p className="text-sm font-bold text-primary">Live Activity: 1,240 Scholars Online</p>
+                          <p className="text-xs text-muted-foreground">Bareilly, UP: 45 New Registrations in last 2 hours.</p>
+                       </div>
+                    </div>
+                    <Button size="lg" className="bg-primary text-white h-14 px-10 rounded-2xl font-black shadow-xl">Explore National Map</Button>
+                 </div>
+                 <div className="relative">
+                    <div className="aspect-square bg-primary/5 rounded-[3rem] border border-primary/10 flex items-center justify-center p-12 relative overflow-hidden group">
+                       <Map className="h-full w-full text-primary/10 group-hover:scale-110 transition-transform duration-1000" />
+                       <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="relative">
+                             <div className="h-4 w-4 bg-secondary rounded-full animate-ping absolute" />
+                             <div className="h-4 w-4 bg-secondary rounded-full relative" />
+                          </div>
+                       </div>
+                       <div className="absolute top-1/4 right-1/4">
+                          <div className="relative">
+                             <div className="h-3 w-3 bg-secondary rounded-full animate-ping absolute delay-500" />
+                             <div className="h-3 w-3 bg-secondary rounded-full relative" />
+                          </div>
+                       </div>
+                       <div className="absolute bottom-1/3 left-1/3">
+                          <div className="relative">
+                             <div className="h-5 w-5 bg-secondary rounded-full animate-ping absolute delay-1000" />
+                             <div className="h-5 w-5 bg-secondary rounded-full relative" />
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </section>
+
       {/* DEHRADUN SOCIETIES × DRONA IQ CAMPAIGN */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
@@ -198,6 +250,37 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* VIRAL PRIDE - NEW SOCIAL DOMINANCE FEATURE */}
+      <section className="py-32 bg-[#1C315E] text-white relative overflow-hidden">
+        <div className="container mx-auto px-4 text-center">
+           <div className="max-w-4xl mx-auto space-y-12">
+              <Badge className="bg-secondary text-primary font-black">Viral Parental Pride</Badge>
+              <h2 className="text-5xl md:text-7xl font-headline font-bold leading-tight">The "Merit Card" <br /><span className="text-secondary italic underline decoration-secondary/10">Social Asset.</span></h2>
+              <p className="text-xl text-white/60 font-light leading-relaxed">
+                 Every Ajinkya Standard participant receives a high-fidelity Digital Merit Card. Designed for viral pride, these assets allow parents to showcase their child's unique DNA standing on global networks.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                 <div className="p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
+                    <Share2 className="h-8 w-8 text-secondary mx-auto mb-4" />
+                    <h4 className="font-bold text-xl mb-2">Instant Sharing</h4>
+                    <p className="text-xs text-white/40">One-tap sharing to WhatsApp, Facebook, and LinkedIn.</p>
+                 </div>
+                 <div className="p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
+                    <Trophy className="h-8 w-8 text-secondary mx-auto mb-4" />
+                    <h4 className="font-bold text-xl mb-2">Elite Design</h4>
+                    <p className="text-xs text-white/40">Premium aesthetics that stand out in crowded feeds.</p>
+                 </div>
+                 <div className="p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
+                    <History className="h-8 w-8 text-secondary mx-auto mb-4" />
+                    <h4 className="font-bold text-xl mb-2">Legacy Tracker</h4>
+                    <p className="text-xs text-white/40">Watch your child's card evolve from Student to National Asset.</p>
+                 </div>
+              </div>
+              <Button size="lg" className="bg-secondary text-primary font-black h-16 px-12 rounded-full text-lg shadow-2xl">Preview My Merit Card</Button>
+           </div>
         </div>
       </section>
 

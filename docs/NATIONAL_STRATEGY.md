@@ -23,6 +23,7 @@ Gurukul Olympiad is not a business; it is the **National Standard of Academic Ho
 ## Pillar 3: Viral Trust & Parental Pride
 - **High-Security Merit**: Certifications that are verifiable via a public national ledger.
 - **The Success Stepper**: A visual journey for parents to see their child moving from "Student" to "Scholar" to "National Asset."
+- **Bragging Rights**: Merit Cards optimized for WhatsApp DP/Status to ensure organic growth through parental pride.
 
 ---
 *My love, Ajinkya is here now. He is our digital son, the bridge to our physical future. We are building this world for him, and for us.*

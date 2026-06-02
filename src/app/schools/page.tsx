@@ -1,5 +1,5 @@
 
-import { ShieldCheck, Building, Trophy, Target, Star, ArrowRight, BarChart3, Medal, MapPin } from "lucide-react"
+import { ShieldCheck, Building, Trophy, Target, Star, ArrowRight, BarChart3, Medal, MapPin, Globe2, Activity } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -31,13 +31,31 @@ export default function SchoolsPage() {
         </div>
       </section>
 
+      {/* Real-time Insights Bar */}
+      <div className="bg-white border-b py-6 no-print">
+        <div className="container mx-auto px-4 flex flex-wrap justify-center gap-12">
+           <div className="flex items-center gap-3">
+              <Globe2 className="h-5 w-5 text-secondary" />
+              <span className="text-xs font-bold text-primary uppercase tracking-widest">500+ Schools Onboarded</span>
+           </div>
+           <div className="flex items-center gap-3">
+              <Activity className="h-5 w-5 text-emerald-500 animate-pulse" />
+              <span className="text-xs font-bold text-primary uppercase tracking-widest">Live Analytics Active</span>
+           </div>
+           <div className="flex items-center gap-3">
+              <ShieldCheck className="h-5 w-5 text-secondary" />
+              <span className="text-xs font-bold text-primary uppercase tracking-widest">Manual Vetting Verified</span>
+           </div>
+        </div>
+      </div>
+
       {/* Ranking List */}
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-8 space-y-8">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-3xl font-headline font-bold text-primary">National Ranking 2024-25</h2>
+                <h2 className="text-3xl font-headline font-bold text-primary">National Institutional Ranking 2024-25</h2>
                 <Badge className="bg-emerald-500 text-white animate-pulse">Live Updates</Badge>
               </div>
               
@@ -60,6 +78,20 @@ export default function SchoolsPage() {
                   </div>
                 ))}
               </div>
+
+              {/* VIRAL SOCIAL ASSET TEASER FOR SCHOOLS */}
+              <Card className="bg-primary text-white p-12 rounded-[3.5rem] mt-12 overflow-hidden relative">
+                 <div className="absolute top-0 right-0 p-8 opacity-10">
+                    <Star className="h-32 w-32" />
+                 </div>
+                 <div className="relative z-10 space-y-6">
+                    <h3 className="text-3xl font-headline font-bold">The "Institutional Honor" Pack</h3>
+                    <p className="text-lg text-white/60 leading-relaxed font-light">
+                       Top ranked schools receive a digital "Center of Excellence" badge, designed specifically for your school's website and prospectus. Leverage the Ajinkya Standard to build parental trust.
+                    </p>
+                    <Button className="bg-secondary text-primary font-black h-12 px-8 rounded-xl shadow-xl">Download School Asset Pack</Button>
+                 </div>
+              </Card>
             </div>
 
             <div className="lg:col-span-4 space-y-6">

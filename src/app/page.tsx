@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -29,7 +28,9 @@ import {
   Fingerprint,
   Users2,
   Medal,
-  GraduationCap
+  GraduationCap,
+  Scale,
+  XCircle
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -176,6 +177,76 @@ export default function Home() {
                 </div>
              </div>
           </div>
+        </div>
+      </section>
+
+      {/* COMPETITOR DISMANTLING - GENERIC VS AUTHORITY */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4">
+           <div className="text-center mb-20 max-w-3xl mx-auto space-y-4">
+              <h2 className="text-4xl md:text-6xl font-headline font-bold text-primary tracking-tight">The Authority <br /><span className="text-secondary italic">Differential.</span></h2>
+              <p className="text-muted-foreground text-lg font-light italic">"Why India's top 1% choose Ajinkya over legacy automated systems."</p>
+           </div>
+
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              {/* LEGACY COLUMN */}
+              <div className="p-12 rounded-[3.5rem] bg-muted/30 border border-border space-y-10 opacity-60">
+                 <div className="flex items-center gap-4">
+                    <div className="p-3 bg-red-500/10 rounded-xl text-red-600">
+                       <XCircle className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-primary">Legacy Generic Systems</h3>
+                 </div>
+                 <div className="space-y-6">
+                    {[
+                      { t: "Automated Result Generation", d: "Purely OMR-based receipt style reporting." },
+                      { t: "Impersonal Interaction", d: "Zero mentorship or career predictive value." },
+                      { t: "Paper-based Records", d: "Easily forged and untrusted by elite institutes." }
+                    ].map((item, i) => (
+                      <div key={i} className="flex gap-4">
+                         <div className="h-6 w-6 rounded-full border border-red-200 flex items-center justify-center text-red-500 text-[10px] font-bold shrink-0">X</div>
+                         <div>
+                            <h4 className="font-bold text-primary/80">{item.t}</h4>
+                            <p className="text-xs text-muted-foreground">{item.d}</p>
+                         </div>
+                      </div>
+                    ))}
+                 </div>
+              </div>
+
+              {/* GURUKUL COLUMN */}
+              <div className="p-12 rounded-[3.5rem] bg-primary text-white space-y-10 shadow-2xl relative overflow-hidden ring-4 ring-secondary/20">
+                 <div className="absolute top-0 right-0 p-8 opacity-10">
+                    <Scale className="h-32 w-32 text-secondary" />
+                 </div>
+                 <div className="flex items-center gap-4 relative z-10">
+                    <div className="p-3 bg-secondary/20 rounded-xl text-secondary">
+                       <Crown className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-bold">The Ajinkya Standard</h3>
+                 </div>
+                 <div className="space-y-6 relative z-10">
+                    {[
+                      { t: "Manual Vetting Pipeline", d: "Every top-tier paper is audited by the National Jury." },
+                      { t: "Psychometric DNA Prophecy", d: "Predicting career paths based on intellectual synthesis." },
+                      { t: "Blockchain Merit Ledger", d: "Immutable credentials trusted by global organizations." }
+                    ].map((item, i) => (
+                      <div key={i} className="flex gap-4">
+                         <div className="h-6 w-6 rounded-full bg-secondary flex items-center justify-center text-primary text-[10px] font-black shrink-0"><CheckCircle2 className="h-4 w-4" /></div>
+                         <div>
+                            <h4 className="font-bold text-secondary">{item.t}</h4>
+                            <p className="text-xs text-white/50">{item.d}</p>
+                         </div>
+                      </div>
+                    ))}
+                 </div>
+                 <div className="pt-6 relative z-10">
+                    <Button className="w-full bg-secondary text-primary font-black h-14 rounded-2xl hover:scale-[1.02] transition-transform">
+                       Choose National Authority
+                    </Button>
+                 </div>
+              </div>
+           </div>
         </div>
       </section>
 

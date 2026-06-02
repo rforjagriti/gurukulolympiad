@@ -30,7 +30,11 @@ import {
   Medal,
   GraduationCap,
   Scale,
-  XCircle
+  XCircle,
+  MapPin,
+  Gift,
+  Building2,
+  ChevronRight
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -113,6 +117,83 @@ export default function Home() {
                       <span className="text-lg font-black text-secondary">Verified</span>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DEHRADUN SOCIETIES × DRONA IQ CAMPAIGN - NEW HIGH IMPACT SECTION */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="bg-primary rounded-[4rem] p-12 lg:p-24 text-white shadow-2xl relative overflow-hidden border-8 border-white ring-1 ring-primary/10">
+            <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+               <Building2 className="h-[30rem] w-[30rem]" />
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+              <div className="space-y-10">
+                <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-secondary text-primary font-black text-[10px] uppercase tracking-widest shadow-xl">
+                   <MapPin className="h-4 w-4" /> Dehradun Societies Exclusive
+                </div>
+                <h2 className="text-5xl md:text-7xl font-headline font-bold leading-[0.9] tracking-tighter">
+                  Gurukul Olympiad <br />
+                  <span className="text-secondary italic underline decoration-secondary/10">× DRONA IQ</span>
+                </h2>
+                <p className="text-xl text-white/60 leading-relaxed font-light">
+                  Bring India's Leading Olympiad to your doorstep. We are inviting Dehradun societies to participate in a National-Level program where every child's merit is celebrated.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-6">
+                  {[
+                    { icon: Medal, title: "Certificate", desc: "Every participant receives a certificate.", label: "🏅" },
+                    { icon: ShieldCheck, title: "Medal", desc: "Medal for every participating student.", label: "🥇" },
+                    { icon: Trophy, title: "Society Topper", desc: "Mementos and recognition for toppers.", label: "🏆" },
+                    { icon: Gift, title: "Grand Finale", desc: "Attractive prizes for final winners.", label: "🎁" }
+                  ].map((item, i) => (
+                    <div key={i} className="p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md group hover:bg-secondary hover:text-primary transition-all">
+                      <div className="text-3xl mb-4">{item.label}</div>
+                      <h4 className="font-bold text-lg mb-1">{item.title}</h4>
+                      <p className="text-xs text-white/50 group-hover:text-primary/70 leading-relaxed">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-12">
+                <Card className="bg-white/5 border border-white/10 rounded-[3rem] p-12 backdrop-blur-3xl shadow-2xl">
+                  <h3 className="text-2xl font-bold mb-10 flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-secondary fill-secondary" /> Competition Journey
+                  </h3>
+                  <div className="space-y-8 relative">
+                    <div className="absolute left-6 top-4 bottom-4 w-0.5 bg-secondary/30" />
+                    {[
+                      { step: "01", title: "Society Exam", desc: "Conducted within your society premises for maximum convenience." },
+                      { step: "02", title: "Society Toppers", desc: "Identification of local champions with mementos and medals." },
+                      { step: "03", title: "Championship Round", desc: "Top performers advance to the regional hub." },
+                      { step: "04", title: "Grand Finale", desc: "National stage competition for prestigious awards." }
+                    ].map((step, i) => (
+                      <div key={i} className="flex gap-6 relative z-10">
+                        <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-primary font-black text-xs shrink-0 shadow-lg">
+                          {step.step}
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-xl">{step.title}</h5>
+                          <p className="text-sm text-white/40">{step.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+                
+                <div className="flex flex-col sm:flex-row gap-6">
+                  <Button className="flex-1 bg-secondary text-primary font-black h-20 rounded-[2rem] text-xl shadow-2xl hover:scale-[1.02] transition-transform">
+                    Book Olympiad for Society
+                  </Button>
+                  <Button variant="outline" className="flex-1 border-white/20 text-white h-20 rounded-[2rem] text-xl backdrop-blur-md hover:bg-white/10">
+                    Partner with DRONA IQ
+                  </Button>
                 </div>
               </div>
             </div>

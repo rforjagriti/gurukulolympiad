@@ -1,4 +1,6 @@
 
+'use client';
+
 import {
   Accordion,
   AccordionContent,
@@ -6,6 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { HelpCircle, MessageCircle, FileQuestion, BookOpen, Award, ShieldCheck } from "lucide-react"
+import { JsonLd } from "@/components/SEO/JsonLd";
 
 const faqData = [
   {
@@ -71,8 +74,20 @@ const faqData = [
 ]
 
 export default function FAQPage() {
+  const schemaFaqs = faqData.flatMap(section => 
+    section.items.map(item => ({
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  );
+
   return (
     <div className="bg-[#F7F8FA] min-h-screen">
+      <JsonLd type="FAQPage" data={{ mainEntity: schemaFaqs }} />
+      
       {/* Hero Header */}
       <section className="bg-primary py-24 text-white relative overflow-hidden">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none translate-x-1/4 -translate-y-1/4">

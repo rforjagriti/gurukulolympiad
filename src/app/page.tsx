@@ -1,4 +1,7 @@
 
+'use client';
+
+import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -13,15 +16,8 @@ import {
   Target, 
   Zap, 
   Bell, 
-  CheckCircle2, 
   Brain, 
   Globe2, 
-  Lock, 
-  Sparkles, 
-  BarChart3, 
-  History, 
-  TrendingUp, 
-  Cpu, 
   Crown, 
   Map,
   Activity,
@@ -29,17 +25,17 @@ import {
   Fingerprint,
   Users2,
   Medal,
-  GraduationCap,
   Scale,
-  XCircle,
+  CircleX,
   MapPin,
-  Gift,
   Building2,
-  ChevronRight,
   Share2,
-  BookOpen
+  BookOpen,
+  CircleCheck
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { JsonLd } from '@/components/SEO/JsonLd';
+import { trackEvent } from '@/lib/analytics';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
@@ -47,24 +43,49 @@ export default function Home() {
   
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
-      {/* ELITE TICKER - AUTHORITY SIGNAL */}
+      {/* Schema for Local Business */}
+      <JsonLd 
+        type="LocalBusiness" 
+        data={{
+          name: "Gurukul Olympiad National Office",
+          image: "https://gurukulolympiad.edu.in/office-hero.jpg",
+          "@id": "https://gurukulolympiad.edu.in",
+          url: "https://gurukulolympiad.edu.in",
+          telephone: "+916399000437",
+          address: {
+            "@type": "PostalAddress",
+            "streetAddress": "125, Vikas Nagar",
+            "addressLocality": "Bareilly",
+            "addressRegion": "UP",
+            "postalCode": "243001",
+            "addressCountry": "IN"
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            "latitude": 28.3670,
+            "longitude": 79.4304
+          }
+        }}
+      />
+
+      {/* ELITE TICKER */}
       <div className="bg-primary text-white border-b border-white/5 py-3 overflow-hidden whitespace-nowrap sticky top-20 z-40 backdrop-blur-xl bg-primary/95">
         <div className="flex items-center animate-marquee gap-16 font-bold text-[10px] uppercase tracking-[0.3em]">
           <div className="flex items-center gap-3 text-secondary"><Crown className="h-4 w-4" /> THE AJINKYA STANDARD 2025-26</div>
           <div className="flex items-center gap-3 text-secondary"><Bell className="h-4 w-4" /> ENROLLMENT CLOSING SOON</div>
-          <div className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> MANUAL RESULTS VERIFIED</div>
+          <div className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-emerald-400" /> MANUAL RESULTS VERIFIED</div>
           <div className="flex items-center gap-3 text-secondary"><Star className="h-4 w-4" /> ₹25 LAKH SCHOLARSHIP FUND ACTIVE</div>
           <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-blue-400" /> 500+ PARTNER SCHOOLS NATIONWIDE</div>
         </div>
       </div>
 
-      {/* HERO SECTION - THE MANIFESTO */}
+      {/* HERO SECTION */}
       <section className="relative min-h-[95vh] flex items-center bg-primary text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
-              alt="National Olympiad Examination Hall"
+              alt="National Olympiad Examination Hall India"
               fill
               className="object-cover scale-105"
               priority
@@ -92,7 +113,11 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
-                <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild>
+                <Button 
+                  size="lg" 
+                  onClick={() => trackEvent('hero_enroll_click')}
+                  className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild
+                >
                   <Link href="/registration">Enroll for 2025 <ArrowRight className="ml-3 h-6 w-6" /></Link>
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-xl backdrop-blur-sm" asChild>
@@ -127,7 +152,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THE SUCCESS STEPPER - PARENTAL VISION */}
+      {/* THE SUCCESS STEPPER */}
       <section className="py-32 bg-white relative">
          <div className="container mx-auto px-4">
             <div className="text-center mb-20 max-w-3xl mx-auto space-y-4">
@@ -178,7 +203,13 @@ export default function Home() {
                           <p className="text-xs text-muted-foreground">Bareilly, UP: 45 New Registrations in last 2 hours.</p>
                        </div>
                     </div>
-                    <Button size="lg" className="bg-primary text-white h-14 px-10 rounded-2xl font-black shadow-xl">Explore National Map</Button>
+                    <Button 
+                      size="lg" 
+                      onClick={() => trackEvent('heatmap_explore_click')}
+                      className="bg-primary text-white h-14 px-10 rounded-2xl font-black shadow-xl"
+                    >
+                      Explore National Map
+                    </Button>
                  </div>
                  <div className="relative">
                     <div className="aspect-square bg-primary/5 rounded-[3rem] border border-primary/10 flex items-center justify-center p-12 relative overflow-hidden group">
@@ -196,7 +227,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DEHRADUN SOCIETIES × DRONA IQ CAMPAIGN */}
+      {/* DEHRADUN SOCIETIES × DRONA IQ */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="bg-primary rounded-[4rem] p-12 lg:p-24 text-white shadow-2xl relative overflow-hidden border-8 border-white ring-1 ring-primary/10">
@@ -260,7 +291,10 @@ export default function Home() {
                 </Card>
                 
                 <div className="flex flex-col sm:flex-row gap-6">
-                  <Button className="flex-1 bg-secondary text-primary font-black h-20 rounded-[2rem] text-xl shadow-2xl hover:scale-[1.02] transition-transform">
+                  <Button 
+                    onClick={() => trackEvent('society_book_click')}
+                    className="flex-1 bg-secondary text-primary font-black h-20 rounded-[2rem] text-xl shadow-2xl hover:scale-[1.02] transition-transform"
+                  >
                     Book Olympiad for Society
                   </Button>
                   <Button variant="outline" className="flex-1 border-white/20 text-white h-20 rounded-[2rem] text-xl backdrop-blur-md hover:bg-white/10">
@@ -294,12 +328,18 @@ export default function Home() {
                     <p className="text-xs text-white/40">Premium aesthetics that stand out in crowded feeds.</p>
                  </div>
                  <div className="p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
-                    <History className="h-8 w-8 text-secondary mx-auto mb-4" />
+                    <Heart className="h-8 w-8 text-secondary mx-auto mb-4" />
                     <h4 className="font-bold text-xl mb-2">Legacy Tracker</h4>
                     <p className="text-xs text-white/40">Watch your child's card evolve from Student to National Asset.</p>
                  </div>
               </div>
-              <Button size="lg" className="bg-secondary text-primary font-black h-16 px-12 rounded-full text-lg shadow-2xl">Preview My Merit Card</Button>
+              <Button 
+                size="lg" 
+                onClick={() => trackEvent('merit_card_preview')}
+                className="bg-secondary text-primary font-black h-16 px-12 rounded-full text-lg shadow-2xl"
+              >
+                Preview My Merit Card
+              </Button>
            </div>
         </div>
       </section>
@@ -313,7 +353,7 @@ export default function Home() {
                   {juryImage && (
                     <Image
                       src={juryImage.imageUrl}
-                      alt="Expert Jury Panel"
+                      alt="Gurukul National Expert Jury Panel India"
                       fill
                       className="object-cover"
                       data-ai-hint={juryImage.imageHint}
@@ -342,7 +382,7 @@ export default function Home() {
                 <div className="space-y-6">
                    <div className="flex items-center gap-6 p-6 bg-white rounded-3xl shadow-sm border border-border">
                       <div className="h-12 w-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary">
-                        <CheckCircle2 className="h-6 w-6 text-secondary" />
+                        <CircleCheck className="h-6 w-6 text-secondary" />
                       </div>
                       <div>
                         <h4 className="font-bold text-primary">Human-in-the-Loop Vetting</h4>
@@ -364,7 +404,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMPETITOR DISMANTLING */}
+      {/* AUTHORITY DIFFERENTIAL */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
            <div className="text-center mb-20 max-w-3xl mx-auto space-y-4">
@@ -377,7 +417,7 @@ export default function Home() {
               <div className="p-12 rounded-[3.5rem] bg-muted/30 border border-border space-y-10 opacity-60">
                  <div className="flex items-center gap-4">
                     <div className="p-3 bg-red-500/10 rounded-xl text-red-600">
-                       <XCircle className="h-8 w-8" />
+                       <CircleX className="h-8 w-8" />
                     </div>
                     <h3 className="text-2xl font-bold text-primary">Legacy Generic Systems</h3>
                  </div>
@@ -416,7 +456,7 @@ export default function Home() {
                       { t: "Blockchain Merit Ledger", d: "Immutable credentials trusted by global organizations." }
                     ].map((item, i) => (
                       <div key={i} className="flex gap-4">
-                         <div className="h-6 w-6 rounded-full bg-secondary flex items-center justify-center text-primary text-[10px] font-black shrink-0"><CheckCircle2 className="h-4 w-4" /></div>
+                         <div className="h-6 w-6 rounded-full bg-secondary flex items-center justify-center text-primary text-[10px] font-black shrink-0"><CircleCheck className="h-4 w-4" /></div>
                          <div>
                             <h4 className="font-bold text-secondary">{item.t}</h4>
                             <p className="text-xs text-white/50">{item.d}</p>
@@ -425,7 +465,10 @@ export default function Home() {
                     ))}
                  </div>
                  <div className="pt-6 relative z-10">
-                    <Button className="w-full bg-secondary text-primary font-black h-14 rounded-2xl hover:scale-[1.02] transition-transform">
+                    <Button 
+                      onClick={() => trackEvent('authority_cta_click')}
+                      className="w-full bg-secondary text-primary font-black h-14 rounded-2xl hover:scale-[1.02] transition-transform"
+                    >
                        Choose National Authority
                     </Button>
                  </div>
@@ -451,7 +494,11 @@ export default function Home() {
                 <h3 className="text-2xl font-bold text-primary mb-2">Aspirant Cycle</h3>
                 <div className="text-4xl font-black text-primary mb-6">₹299 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
                 <p className="text-sm text-muted-foreground mb-10 leading-relaxed">Standard participation with digital certification and national ranking access.</p>
-                <Button variant="outline" className="w-full h-14 rounded-2xl font-black border-primary/20" asChild>
+                <Button 
+                  variant="outline" 
+                  onClick={() => trackEvent('standard_tier_select')}
+                  className="w-full h-14 rounded-2xl font-black border-primary/20" asChild
+                >
                   <Link href="/registration">Enroll Standard</Link>
                 </Button>
              </Card>
@@ -464,12 +511,15 @@ export default function Home() {
                 <h3 className="text-2xl font-bold text-white mb-2">Ajinkya Scholar DNA</h3>
                 <div className="text-4xl font-black text-secondary mb-6">₹1,499 <span className="text-xs text-white/40 font-normal">/ Cycle</span></div>
                 <ul className="text-left space-y-4 mb-10 text-white/70 text-sm font-medium">
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Psychometric Career Prophecy</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Blockchain-Verified Credential</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Physical Medal of Excellence</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-secondary" /> Professor Mentorship Bridge</li>
+                  <li className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-secondary" /> Psychometric Career Prophecy</li>
+                  <li className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-secondary" /> Blockchain-Verified Credential</li>
+                  <li className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-secondary" /> Physical Medal of Excellence</li>
+                  <li className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-secondary" /> Professor Mentorship Bridge</li>
                 </ul>
-                <Button className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-105 transition-all" asChild>
+                <Button 
+                  onClick={() => trackEvent('elite_tier_select')}
+                  className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-105 transition-all" asChild
+                >
                   <Link href="/registration">Access Ajinkya Standard</Link>
                 </Button>
              </Card>
@@ -490,7 +540,11 @@ export default function Home() {
               The Ajinkya <br /><span className="text-secondary italic underline decoration-secondary/10">Standard.</span>
             </h2>
             <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10">
-              <Button size="lg" className="bg-primary text-white hover:bg-primary/90 font-black h-28 px-24 rounded-full text-3xl shadow-2xl hover:scale-105 transition-all" asChild>
+              <Button 
+                size="lg" 
+                onClick={() => trackEvent('footer_enroll_click')}
+                className="bg-primary text-white hover:bg-primary/90 font-black h-28 px-24 rounded-full text-3xl shadow-2xl hover:scale-105 transition-all" asChild
+              >
                 <Link href="/registration">Enroll Now</Link>
               </Button>
               <Button size="lg" variant="outline" className="border-primary/20 text-primary hover:bg-primary/5 h-28 px-24 rounded-full text-3xl font-bold" asChild>

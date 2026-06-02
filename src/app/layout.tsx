@@ -1,31 +1,40 @@
-import type {Metadata} from 'next';
+
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import Script from 'next/script';
+import { JsonLd } from '@/components/SEO/JsonLd';
+
+export const viewport: Viewport = {
+  themeColor: '#1C315E',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   title: 'Gurukul Olympiad Hub | National Standard for Academic Excellence 2025-26',
-  description: 'Join India\'s premier National Olympiad platform for Mathematics, Science, English and Creative arts. Register for 2025-26 exams, access results, and unlock merit scholarships worth ₹25 Lakhs.',
+  description: 'India\'s premier National Olympiad platform. Register for Mathematics, Science, and Creative arts. Join 50,000+ scholars on the Ajinkya Merit Ledger. Verified by the National Expert Jury.',
   keywords: [
     'National Olympiad 2025', 
     'Math Olympiad India', 
     'Science Olympiad Registration', 
+    'Ajinkya Standard', 
     'Drona IQ Assessment', 
     'Student Merit Scholarships', 
-    'Academic Excellence India',
-    'Olympiad Results 2025',
-    'School Talent Hunt'
+    'Bareilly Educational Hub',
+    'Olympiad Results 2025'
   ],
-  authors: [{ name: 'Gurukul Olympiad Hub' }],
   metadataBase: new URL('https://gurukulolympiad.edu.in'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Gurukul Olympiad Hub | Compete. Learn. Achieve.',
-    description: 'The National Standard of Academic Honor. Benchmark your potential with India\'s most rigorous evaluation framework.',
+    title: 'Gurukul Olympiad Hub | National Authority in Academic Merit',
+    description: 'Benchmark your potential with India\'s most rigorous evaluation framework. The Ajinkya Standard is here.',
     url: 'https://gurukulolympiad.edu.in',
     siteName: 'Gurukul Olympiad Hub',
     images: [
@@ -41,9 +50,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gurukul Olympiad Hub | National Standard for Academic Excellence',
-    description: 'India\'s premier platform for academic and creative Olympiads. Register for 2025-26 now.',
+    site: '@GurukulOlympiad',
+    creator: '@RahulPratapSingh',
+    title: 'Gurukul Olympiad Hub | National Academic Authority',
+    description: 'Register for 2025-26 now. Experience the Ajinkya Standard of merit.',
     images: ['https://picsum.photos/seed/og1/1200/630'],
+  },
+  verification: {
+    google: 'google-site-verification-id',
+    yandex: 'yandex-verification-id',
+    me: ['rforjagriti@gmail.com'],
   },
 };
 
@@ -58,6 +74,38 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        
+        {/* Microsoft Clarity */}
+        <Script id="clarity-script" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "XXXXXXXXXX");`}
+        </Script>
+
+        {/* Global Schema */}
+        <JsonLd 
+          type="EducationalOrganization" 
+          data={{
+            name: "Gurukul Olympiad Hub",
+            url: "https://gurukulolympiad.edu.in",
+            logo: "https://gurukulolympiad.edu.in/logo.png",
+            address: {
+              "@type": "PostalAddress",
+              "streetAddress": "125, Vikas Nagar, near Swastik hospital",
+              "addressLocality": "Bareilly",
+              "addressRegion": "UP",
+              "postalCode": "243001",
+              "addressCountry": "IN"
+            },
+            contactPoint: {
+              "@type": "ContactPoint",
+              "telephone": "+91-6399000437",
+              "contactType": "National Office"
+            }
+          }} 
+        />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <FirebaseClientProvider>
@@ -68,6 +116,22 @@ export default function RootLayout({
           <Footer />
           <Toaster />
         </FirebaseClientProvider>
+        
+        {/* Google Analytics */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.gtag || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-XXXXXXXXXX', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
       </body>
     </html>
   );

@@ -24,7 +24,10 @@ import {
   GraduationCap,
   Package,
   Truck,
-  UserPlus
+  UserPlus,
+  Share2,
+  CheckCircle2,
+  Smartphone
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -62,7 +65,7 @@ export default function ResultsPage() {
   const [showDashboard, setShowDashboard] = React.useState(false)
 
   return (
-    <div className="bg-[#F7F8FA] min-h-screen">
+    <div className="bg-[#F7F8FA] min-h-screen pb-24">
       {/* Header - AUTHORITY STYLE */}
       <section className="bg-primary py-24 text-white relative overflow-hidden">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none translate-x-1/4 -translate-y-1/4">
@@ -155,7 +158,7 @@ export default function ResultsPage() {
              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 {/* DNA Visualization */}
                 <Card className="lg:col-span-8 border-none shadow-2xl rounded-[3.5rem] bg-white overflow-hidden">
-                  <CardHeader className="bg-primary text-white p-12 relative">
+                  <CardHeader className="bg-primary text-white p-12 relative border-none">
                     <div className="absolute top-0 right-0 p-8 opacity-10">
                       <Activity className="h-32 w-32" />
                     </div>
@@ -231,6 +234,21 @@ export default function ResultsPage() {
                       </div>
                    </Card>
                    
+                   {/* VIRAL MERIT CARD PREVIEW */}
+                   <Card className="border-none shadow-2xl rounded-[3rem] p-8 bg-secondary text-primary-foreground relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 p-4 opacity-20">
+                        <Share2 className="h-20 w-20" />
+                      </div>
+                      <Badge className="bg-primary text-white font-black mb-4">SOCIAL ASSET</Badge>
+                      <h4 className="text-xl font-bold mb-4">Viral Merit Card</h4>
+                      <p className="text-xs text-primary/70 leading-relaxed mb-6 font-medium">
+                        Share your child's achievement DNA on WhatsApp & LinkedIn with our elite social asset.
+                      </p>
+                      <Button className="w-full bg-primary text-white h-12 rounded-xl font-black flex items-center gap-2">
+                         <Smartphone className="h-4 w-4" /> Download for WhatsApp
+                      </Button>
+                   </Card>
+
                    {/* NATIONAL CAREER PROPHECY - THE AJINKYA EDGE */}
                    <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-[#1C5D80] text-white relative overflow-hidden group">
                       <div className="absolute top-0 right-0 p-4 opacity-10">
@@ -250,7 +268,7 @@ export default function ResultsPage() {
              </div>
 
              {/* ELITE UPGRADES - MANUAL COUNSELING & PHYSICAL MEDALS */}
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10">
                 <Card className="border-none shadow-2xl rounded-[3rem] p-10 bg-white border-t-8 border-secondary flex flex-col items-center text-center">
                    <Package className="h-16 w-16 text-secondary mb-6" />
                    <h3 className="text-2xl font-bold text-primary mb-2">Claim Physical Gold Medal</h3>
@@ -271,10 +289,12 @@ export default function ResultsPage() {
              </div>
 
              {/* AI Feedback - AJINKYA ENGINE */}
-             <FeedbackTool />
+             <div className="pt-20">
+               <FeedbackTool />
+             </div>
              
              {/* FINAL AUTHORITY CARD */}
-             <Card className="border-none shadow-2xl rounded-[4rem] p-16 bg-white text-center relative overflow-hidden border-2 border-secondary/10">
+             <Card className="border-none shadow-2xl rounded-[4rem] p-16 bg-white text-center relative overflow-hidden border-2 border-secondary/10 mt-20">
                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-secondary to-transparent" />
                <div className="max-w-3xl mx-auto space-y-10">
                  <ShieldCheck className="h-16 w-16 text-secondary mx-auto animate-pulse" />

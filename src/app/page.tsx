@@ -31,7 +31,9 @@ import {
   Building2,
   Share2,
   BookOpen,
-  CircleCheck
+  CircleCheck,
+  Smartphone,
+  UsersRound
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { JsonLd } from '@/components/SEO/JsonLd';
@@ -362,7 +364,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
                   <div className="absolute bottom-10 left-10 right-10">
                      <div className="flex items-center gap-4 text-white">
-                        <Users2 className="h-10 w-10 text-secondary" />
+                        <UsersRound className="h-10 w-10 text-secondary" />
                         <div>
                           <p className="font-headline text-2xl font-bold">National Expert Jury</p>
                           <p className="text-xs text-white/60 uppercase tracking-widest font-black">Manually Vetting Top 1% Papers</p>

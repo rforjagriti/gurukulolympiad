@@ -34,19 +34,19 @@ export default function ContactPage() {
     {
       icon: Phone,
       title: "Phone",
-      details: ["+91 11 2345 6789", "+91 98765 43210"],
+      details: ["+91 6399000437", "+91 9720057787"],
       color: "text-blue-600"
     },
     {
       icon: Mail,
       title: "Email",
-      details: ["info@gurukulolympiad.edu.in", "support@gurukul.edu"],
+      details: ["rforjagriti@gmail.com"],
       color: "text-red-500"
     },
     {
       icon: MapPin,
       title: "National Office",
-      details: ["123, Excellence Tower, Institutional Area", "Janakpuri, New Delhi, 110058, India"],
+      details: ["125, Vikas Nagar, near Swastik hospital", "Bareilly, UP, 243001, India"],
       color: "text-green-600"
     },
     {
@@ -181,7 +181,7 @@ export default function ContactPage() {
           <div className="absolute inset-0 flex items-center justify-center text-muted-foreground flex-col gap-4">
             <MapPin className="h-12 w-12 opacity-20" />
             <p className="font-medium">Interactive Map View</p>
-            <p className="text-xs">123, Excellence Tower, Institutional Area, Janakpuri, New Delhi</p>
+            <p className="text-xs">125, Vikas Nagar, near Swastik hospital, Bareilly, UP, 243001</p>
           </div>
           <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
         </div>

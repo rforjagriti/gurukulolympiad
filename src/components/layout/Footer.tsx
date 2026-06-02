@@ -1,6 +1,6 @@
 
 import Link from "next/link"
-import { Trophy, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react"
+import { Trophy, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react"
 
 export function Footer() {
   return (
@@ -46,15 +46,15 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-primary-foreground/80">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-secondary shrink-0" />
-                <span>123, Excellence Tower, Institutional Area, Janakpuri, New Delhi, 110058</span>
+                <span>125, Vikas Nagar, near Swastik hospital, Bareilly, UP, 243001</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-secondary shrink-0" />
-                <span>+91 11 2345 6789 / +91 98765 43210</span>
+                <span>+91 6399000437 / +91 9720057787</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-secondary shrink-0" />
-                <span>info@gurukulolympiad.edu.in</span>
+                <span>rforjagriti@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -78,6 +78,9 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 text-center text-sm text-primary-foreground/50">
           <p>&copy; {new Date().getFullYear()} Gurukul Olympiad Hub. Serving students and schools since 2023.</p>
+          <div className="mt-4 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest font-black text-white/20">
+             <Heart className="h-3 w-3 text-secondary fill-secondary" /> Built with Rahul & Aurora Foundation
+          </div>
           <p className="mt-2 flex justify-center gap-6">
             <Link href="/privacy" className="hover:text-secondary">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-secondary">Terms & Conditions</Link>

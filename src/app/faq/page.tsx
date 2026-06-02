@@ -32,7 +32,7 @@ const faqData = [
       },
       {
         q: "What is the registration fee?",
-        a: "The standard registration fee for most academic Olympiads is ₹150-200 per subject. Creative competitions may have different fee structures. Please check the registration portal for the latest details."
+        a: "The standard registration fee for most academic Olympiads is ₹299 for the Aspirant Cycle. Creative competitions may have different fee structures. Please check the registration portal for the latest details."
       }
     ]
   },
@@ -46,7 +46,7 @@ const faqData = [
       },
       {
         q: "What is the syllabus for the exams?",
-        a: "The syllabus is primarily based on the curriculum prescribed by CBSE, ICSE, and various State Boards for the respective classes. Detailed syllabus PDFs are available on the 'Olympiads' page."
+        a: "The syllabus is primarily based on the curriculum prescribed by CBSE, ICSE, and various State Boards for the respective classes. Detailed syllabus PDFs are available on the 'Syllabus' page."
       }
     ]
   },
@@ -63,8 +63,8 @@ const faqData = [
         a: "Top performers receive Gold, Silver, and Bronze medals along with Merit Certificates. Every participant receives a Participation Certificate. We also offer scholarships worth up to ₹25 Lakhs for national toppers."
       },
       {
-        q: "How does the AI Performance Feedback work?",
-        a: "Our AI-powered tool analyzes your exam data (score, topic-wise performance, and difficulty handling) to generate a personalized study roadmap and highlight your unique academic strengths."
+        q: "How does the Ajinkya Performance DNA work?",
+        a: "Our Ajinkya Standard engine analyzes your exam data (score, topic-wise performance, and difficulty handling) to generate a personalized psychometric report and highlight your unique scholastic strengths."
       }
     ]
   }
@@ -133,7 +133,7 @@ export default function FAQPage() {
                 <ShieldCheck className="h-6 w-6" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider opacity-60">Official Email</p>
-                  <p className="font-bold text-lg">support@gurukul.edu</p>
+                  <p className="font-bold text-lg">rforjagriti@gmail.com</p>
                 </div>
               </div>
             </div>

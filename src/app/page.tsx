@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ImpactCounters } from '@/components/ui/impact-counters';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { useToast } from "@/hooks/use-toast";
 import { 
   ArrowRight, 
   Trophy, 
@@ -40,12 +41,20 @@ import { JsonLd } from '@/components/SEO/JsonLd';
 import { trackEvent } from '@/lib/analytics';
 
 export default function Home() {
+  const { toast } = useToast();
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
   const juryImage = PlaceHolderImages.find(img => img.id === 'jury-vetted');
   
+  const handleMapExplore = () => {
+    trackEvent('heatmap_explore_click');
+    toast({
+      title: "Map Authenticating...",
+      description: "Loading real-time scholastic data from 500+ cities.",
+    });
+  };
+
   return (
     <div className="flex flex-col w-full bg-background overflow-hidden selection:bg-secondary selection:text-secondary-foreground">
-      {/* Schema for Local Business */}
       <JsonLd 
         type="LocalBusiness" 
         data={{
@@ -117,7 +126,6 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-6 pt-4 justify-center lg:justify-start">
                 <Button 
                   size="lg" 
-                  onClick={() => trackEvent('hero_enroll_click')}
                   className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black h-20 px-16 rounded-full text-xl shadow-2xl transition-all hover:-translate-y-2" asChild
                 >
                   <Link href="/registration">Enroll for 2025 <ArrowRight className="ml-3 h-6 w-6" /></Link>
@@ -207,7 +215,7 @@ export default function Home() {
                     </div>
                     <Button 
                       size="lg" 
-                      onClick={() => trackEvent('heatmap_explore_click')}
+                      onClick={handleMapExplore}
                       className="bg-primary text-white h-14 px-10 rounded-2xl font-black shadow-xl"
                     >
                       Explore National Map
@@ -294,13 +302,13 @@ export default function Home() {
                 
                 <div className="flex flex-col sm:flex-row gap-6">
                   <Button 
-                    onClick={() => trackEvent('society_book_click')}
+                    asChild
                     className="flex-1 bg-secondary text-primary font-black h-20 rounded-[2rem] text-xl shadow-2xl hover:scale-[1.02] transition-transform"
                   >
-                    Book Olympiad for Society
+                    <Link href="/contact">Book Olympiad for Society</Link>
                   </Button>
-                  <Button variant="outline" className="flex-1 border-white/20 text-white h-20 rounded-[2rem] text-xl backdrop-blur-md hover:bg-white/10">
-                    Partner with DRONA IQ
+                  <Button asChild variant="outline" className="flex-1 border-white/20 text-white h-20 rounded-[2rem] text-xl backdrop-blur-md hover:bg-white/10">
+                    <Link href="/contact">Partner with DRONA IQ</Link>
                   </Button>
                 </div>
               </div>
@@ -337,10 +345,10 @@ export default function Home() {
               </div>
               <Button 
                 size="lg" 
-                onClick={() => trackEvent('merit_card_preview')}
+                asChild
                 className="bg-secondary text-primary font-black h-16 px-12 rounded-full text-lg shadow-2xl"
               >
-                Preview My Merit Card
+                <Link href="/results">Preview My Merit Card</Link>
               </Button>
            </div>
         </div>
@@ -468,10 +476,10 @@ export default function Home() {
                  </div>
                  <div className="pt-6 relative z-10">
                     <Button 
-                      onClick={() => trackEvent('authority_cta_click')}
+                      asChild
                       className="w-full bg-secondary text-primary font-black h-14 rounded-2xl hover:scale-[1.02] transition-transform"
                     >
-                       Choose National Authority
+                       <Link href="/registration">Choose National Authority</Link>
                     </Button>
                  </div>
               </div>
@@ -498,7 +506,6 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground mb-10 leading-relaxed">Standard participation with digital certification and national ranking access.</p>
                 <Button 
                   variant="outline" 
-                  onClick={() => trackEvent('standard_tier_select')}
                   className="w-full h-14 rounded-2xl font-black border-primary/20" asChild
                 >
                   <Link href="/registration">Enroll Standard</Link>
@@ -519,7 +526,6 @@ export default function Home() {
                   <li className="flex items-center gap-3"><CircleCheck className="h-4 w-4 text-secondary" /> Professor Mentorship Bridge</li>
                 </ul>
                 <Button 
-                  onClick={() => trackEvent('elite_tier_select')}
                   className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-105 transition-all" asChild
                 >
                   <Link href="/registration">Access Ajinkya Standard</Link>
@@ -544,7 +550,6 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10">
               <Button 
                 size="lg" 
-                onClick={() => trackEvent('footer_enroll_click')}
                 className="bg-primary text-white hover:bg-primary/90 font-black h-28 px-24 rounded-full text-3xl shadow-2xl hover:scale-105 transition-all" asChild
               >
                 <Link href="/registration">Enroll Now</Link>

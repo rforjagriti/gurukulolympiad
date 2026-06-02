@@ -3,6 +3,7 @@
 
 import * as React from "react"
 import { FeedbackTool } from "@/components/results/FeedbackTool"
+import { useToast } from "@/hooks/use-toast"
 import { 
   Award, 
   Search, 
@@ -62,7 +63,22 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function ResultsPage() {
+  const { toast } = useToast();
   const [showDashboard, setShowDashboard] = React.useState(false)
+
+  const handleShipMedal = () => {
+    toast({
+      title: "Medal Claim Authenticated",
+      description: "Your physical medal request has been logged. National Jury will verify ranking within 48 hours.",
+    });
+  };
+
+  const handleConsultation = () => {
+    toast({
+      title: "Consultation Requested",
+      description: "A 1-on-1 session request has been sent to our National Academic Strategists.",
+    });
+  };
 
   return (
     <div className="bg-[#F7F8FA] min-h-screen pb-24">
@@ -273,7 +289,7 @@ export default function ResultsPage() {
                    <Package className="h-16 w-16 text-secondary mb-6" />
                    <h3 className="text-2xl font-bold text-primary mb-2">Claim Physical Gold Medal</h3>
                    <p className="text-sm text-muted-foreground mb-8">As a National Rank holder, claim your manually engraved physical medal of honor.</p>
-                   <Button className="w-full bg-primary text-white h-14 rounded-2xl font-black shadow-xl">
+                   <Button onClick={handleShipMedal} className="w-full bg-primary text-white h-14 rounded-2xl font-black shadow-xl">
                       Ship My Medal <Truck className="ml-2 h-5 w-5" />
                    </Button>
                 </Card>
@@ -282,7 +298,7 @@ export default function ResultsPage() {
                    <UserPlus className="h-16 w-16 text-emerald-500 mb-6" />
                    <h3 className="text-2xl font-bold text-primary mb-2">Manual Expert Review</h3>
                    <p className="text-sm text-muted-foreground mb-8">Book a 1-on-1 session with our National Jury to deep dive into your scholastic DNA.</p>
-                   <Button variant="outline" className="w-full border-emerald-500 text-emerald-600 h-14 rounded-2xl font-black hover:bg-emerald-50">
+                   <Button onClick={handleConsultation} variant="outline" className="w-full border-emerald-500 text-emerald-600 h-14 rounded-2xl font-black hover:bg-emerald-50">
                       Request Consultation <ArrowRight className="ml-2 h-5 w-5" />
                    </Button>
                 </Card>

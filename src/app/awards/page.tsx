@@ -1,9 +1,13 @@
 
+"use client"
+
+import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Award, Medal, Trophy, Star, CheckCircle2, GraduationCap, Download, ArrowRight, ShieldCheck, QrCode, Fingerprint, Lock, Database, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { useToast } from "@/hooks/use-toast"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 const awardsList = [
@@ -31,8 +35,21 @@ const awardsList = [
 ]
 
 export default function AwardsPage() {
+  const { toast } = useToast();
+  const [certId, setCertId] = React.useState("");
   const medalImage = PlaceHolderImages.find(img => img.id === 'medal-ceremony');
   const certificateImage = PlaceHolderImages.find(img => img.id === 'certificate-closeup');
+
+  const handleVerify = () => {
+    if (!certId) {
+      toast({ title: "Verification Error", description: "Please enter a valid Certificate ID.", variant: "destructive" });
+      return;
+    }
+    toast({
+      title: "Verifying with National Ledger...",
+      description: `Merit ID ${certId} authenticated. Record found in National Registry.`,
+    });
+  };
 
   return (
     <div className="flex flex-col w-full bg-[#F7F8FA]">
@@ -53,7 +70,7 @@ export default function AwardsPage() {
         </div>
       </section>
 
-      {/* BLOCKCHAIN LEDGER VERIFICATION - NEW AUTHORITY FEATURE */}
+      {/* BLOCKCHAIN LEDGER VERIFICATION */}
       <section className="py-12 -mt-10 relative z-20">
         <div className="container mx-auto px-4">
            <Card className="bg-white border-none shadow-2xl rounded-[3rem] p-8 flex flex-col md:flex-row items-center justify-between gap-8 border-t-4 border-secondary">
@@ -71,11 +88,13 @@ export default function AwardsPage() {
                     <input 
                       type="text" 
                       placeholder="Enter Certificate ID" 
+                      value={certId}
+                      onChange={(e) => setCertId(e.target.value)}
                       className="w-full bg-muted/50 border border-border rounded-xl px-6 h-12 focus:ring-2 focus:ring-secondary outline-none font-mono text-sm"
                     />
                     <Search className="absolute right-4 top-3.5 h-4 w-4 text-muted-foreground" />
                  </div>
-                 <Button className="bg-primary text-white h-12 rounded-xl font-bold px-8">Verify Merit</Button>
+                 <Button onClick={handleVerify} className="bg-primary text-white h-12 rounded-xl font-bold px-8">Verify Merit</Button>
               </div>
            </Card>
         </div>

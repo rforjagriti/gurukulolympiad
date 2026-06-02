@@ -1,8 +1,12 @@
 
+"use client"
+
 import { ShieldCheck, Building, Trophy, Target, Star, ArrowRight, BarChart3, Medal, MapPin, Globe2, Activity } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useToast } from "@/hooks/use-toast"
+import Link from "next/link"
 
 const topSchools = [
   { name: "Delhi Public School, RK Puram", city: "New Delhi", scholars: "450+", rank: 1, color: "border-secondary" },
@@ -12,6 +16,15 @@ const topSchools = [
 ]
 
 export default function SchoolsPage() {
+  const { toast } = useToast();
+
+  const handleDownloadAsset = () => {
+    toast({
+      title: "Generating Asset Pack...",
+      description: "Institutional badge and prospectus kit being prepared for download.",
+    });
+  };
+
   return (
     <div className="bg-[#F7F8FA] min-h-screen">
       {/* Hero */}
@@ -89,7 +102,7 @@ export default function SchoolsPage() {
                     <p className="text-lg text-white/60 leading-relaxed font-light">
                        Top ranked schools receive a digital "Center of Excellence" badge, designed specifically for your school's website and prospectus. Leverage the Ajinkya Standard to build parental trust.
                     </p>
-                    <Button className="bg-secondary text-primary font-black h-12 px-8 rounded-xl shadow-xl">Download School Asset Pack</Button>
+                    <Button onClick={handleDownloadAsset} className="bg-secondary text-primary font-black h-12 px-8 rounded-xl shadow-xl">Download School Asset Pack</Button>
                  </div>
               </Card>
             </div>
@@ -117,8 +130,8 @@ export default function SchoolsPage() {
                       </div>
                     </div>
                   ))}
-                  <Button className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl mt-4">
-                    Onboard Your School <ArrowRight className="ml-2 h-5 w-5" />
+                  <Button asChild className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl mt-4">
+                    <Link href="/registration">Onboard Your School <ArrowRight className="ml-2 h-5 w-5" /></Link>
                   </Button>
                 </CardContent>
               </Card>

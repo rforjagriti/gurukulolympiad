@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -35,7 +36,8 @@ import {
   Gift,
   Building2,
   ChevronRight,
-  Share2
+  Share2,
+  BookOpen
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -125,7 +127,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BRILLIANCE HEATMAP - NEW AUTHORITY FEATURE */}
+      {/* THE SUCCESS STEPPER - PARENTAL VISION */}
+      <section className="py-32 bg-white relative">
+         <div className="container mx-auto px-4">
+            <div className="text-center mb-20 max-w-3xl mx-auto space-y-4">
+               <Badge className="bg-primary/5 text-primary border-primary/10">The Scholar Journey</Badge>
+               <h2 className="text-4xl md:text-6xl font-headline font-bold text-primary">From Student to <br /><span className="text-secondary italic">National Asset.</span></h2>
+               <p className="text-muted-foreground text-lg font-light">Watch your child's legacy unfold through the Ajinkya Standard phases.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+               <div className="absolute top-1/2 left-0 w-full h-1 bg-muted -translate-y-1/2 hidden md:block" />
+               {[
+                 { step: "01", title: "Aspirant", desc: "Foundational assessment to identify raw cognitive potential.", icon: Zap },
+                 { step: "02", title: "Scholar", desc: "Domain mastery recognized by the National Expert Jury.", icon: BookOpen },
+                 { step: "03", title: "Elite", desc: "Top 1% performing scholars with unique DNA mapping.", icon: Crown },
+                 { step: "04", title: "Asset", desc: "A national intellectual resource with lifelong credentials.", icon: ShieldCheck }
+               ].map((item, i) => (
+                 <div key={i} className="relative z-10 flex flex-col items-center text-center group">
+                    <div className="w-20 h-20 bg-white rounded-[2rem] shadow-xl border border-border flex items-center justify-center mb-8 group-hover:scale-110 group-hover:border-secondary transition-all">
+                       <item.icon className="h-8 w-8 text-primary group-hover:text-secondary" />
+                    </div>
+                    <div className="text-xs font-black text-secondary uppercase tracking-[0.2em] mb-2">{item.step} Phase</div>
+                    <h4 className="text-xl font-bold text-primary mb-3">{item.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed px-4">{item.desc}</p>
+                 </div>
+               ))}
+            </div>
+         </div>
+      </section>
+
+      {/* BRILLIANCE HEATMAP */}
       <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4">
            <div className="bg-white rounded-[4rem] p-12 lg:p-24 shadow-2xl border-t-8 border-secondary relative overflow-hidden">
@@ -155,18 +187,6 @@ export default function Home() {
                           <div className="relative">
                              <div className="h-4 w-4 bg-secondary rounded-full animate-ping absolute" />
                              <div className="h-4 w-4 bg-secondary rounded-full relative" />
-                          </div>
-                       </div>
-                       <div className="absolute top-1/4 right-1/4">
-                          <div className="relative">
-                             <div className="h-3 w-3 bg-secondary rounded-full animate-ping absolute delay-500" />
-                             <div className="h-3 w-3 bg-secondary rounded-full relative" />
-                          </div>
-                       </div>
-                       <div className="absolute bottom-1/3 left-1/3">
-                          <div className="relative">
-                             <div className="h-5 w-5 bg-secondary rounded-full animate-ping absolute delay-1000" />
-                             <div className="h-5 w-5 bg-secondary rounded-full relative" />
                           </div>
                        </div>
                     </div>
@@ -199,10 +219,10 @@ export default function Home() {
                 
                 <div className="grid grid-cols-2 gap-6">
                   {[
-                    { icon: Medal, title: "Certificate", desc: "Every participant receives a certificate.", label: "🏅" },
-                    { icon: ShieldCheck, title: "Medal", desc: "Medal for every participating student.", label: "🥇" },
-                    { icon: Trophy, title: "Society Topper", desc: "Mementos and recognition for toppers.", label: "🏆" },
-                    { icon: Gift, title: "Grand Finale", desc: "Attractive prizes for final winners.", label: "🎁" }
+                    { title: "Certificate", desc: "Every participant receives a certificate.", label: "🏅" },
+                    { title: "Medal", desc: "Medal for every participating student.", label: "🥇" },
+                    { title: "Society Topper", desc: "Mementos and recognition for toppers.", label: "🏆" },
+                    { title: "Grand Finale", desc: "Attractive prizes for final winners.", label: "🎁" }
                   ].map((item, i) => (
                     <div key={i} className="p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md group hover:bg-secondary hover:text-primary transition-all">
                       <div className="text-3xl mb-4">{item.label}</div>
@@ -253,7 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VIRAL PRIDE - NEW SOCIAL DOMINANCE FEATURE */}
+      {/* VIRAL PRIDE SECTION */}
       <section className="py-32 bg-[#1C315E] text-white relative overflow-hidden">
         <div className="container mx-auto px-4 text-center">
            <div className="max-w-4xl mx-auto space-y-12">
@@ -284,7 +304,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NATIONAL JURY PANEL - THE HUMAN VETTING PROOF */}
+      {/* NATIONAL JURY PANEL */}
       <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
@@ -344,7 +364,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMPETITOR DISMANTLING - GENERIC VS AUTHORITY */}
+      {/* COMPETITOR DISMANTLING */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
            <div className="text-center mb-20 max-w-3xl mx-auto space-y-4">
@@ -417,7 +437,7 @@ export default function Home() {
       {/* IMPACT COUNTERS */}
       <ImpactCounters />
 
-      {/* ELITE SCHOLAR TIER - MONETIZATION FOCUS */}
+      {/* ELITE SCHOLAR TIER */}
       <section className="py-32 bg-[#F7F8FA]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">

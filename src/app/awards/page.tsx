@@ -111,7 +111,7 @@ export default function AwardsPage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative">
-              <div className="aspect-[4/5] relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[12px] border-muted">
+              <div className="aspect-[4/5] relative rounded-[2rem] overflow-hidden shadow-2xl border-[12px] border-muted">
                 {certificateImage && (
                   <Image
                     src={certificateImage.imageUrl}

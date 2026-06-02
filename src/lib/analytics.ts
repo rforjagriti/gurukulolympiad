@@ -1,4 +1,3 @@
-
 'use client';
 
 /**
@@ -16,7 +15,7 @@ export const trackEvent = (eventName: string, params: Record<string, any> = {}) 
 };
 
 export const ANALYTICS_IDS = {
-  GA_MEASUREMENT_ID: 'G-XXXXXXXXXX', // Replace with production ID
+  GA_MEASUREMENT_ID: 'G-76X6KCTN9Q',
   GTM_ID: 'GTM-XXXXXXX',
   CLARITY_ID: 'XXXXXXX',
 };

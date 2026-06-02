@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -8,13 +7,14 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2 } from "lucide-react"
+import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2, Database } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useFirestore } from "@/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 import { useToast } from "@/hooks/use-toast"
 import { errorEmitter } from '@/firebase/error-emitter'
 import { FirestorePermissionError } from '@/firebase/errors'
+import { trackEvent } from '@/lib/analytics'
 
 export default function RegistrationPage() {
   const db = useFirestore()
@@ -39,9 +39,12 @@ export default function RegistrationPage() {
 
   const handleSubmit = async (e: React.FormEvent, tier: string) => {
     e.preventDefault()
-    if (!db) return
+    if (!db) {
+      toast({ title: "System Offline", description: "Ajinkya Standard is initializing. Please wait.", variant: "destructive" })
+      return
+    }
     if (!formData.fullName || !formData.grade) {
-      toast({ title: "Incomplete Form", description: "Please fill all required fields.", variant: "destructive" })
+      toast({ title: "Incomplete Form", description: "Please fill all required fields for the National Ledger.", variant: "destructive" })
       return
     }
 
@@ -51,13 +54,15 @@ export default function RegistrationPage() {
       ...formData,
       tier,
       status: "pending",
-      timestamp: serverTimestamp()
+      timestamp: serverTimestamp(),
+      platform: "Ajinkya_V1"
     }
 
     addDoc(registrationRef, data)
       .then(() => {
+        trackEvent('registration_success', { tier })
         toast({
-          title: "Application Submitted",
+          title: "Entry Authenticated",
           description: `Your application for the ${tier} cycle has been recorded in the National Ledger.`,
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
@@ -79,7 +84,10 @@ export default function RegistrationPage() {
         <div className="text-center mb-16 space-y-4">
           <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">National Enrollment Cycle 2025-26</Badge>
           <h1 className="font-headline text-5xl font-bold text-primary tracking-tight">Access the <span className="text-secondary italic">Elite Standard.</span></h1>
-          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Select your participation tier below.</p>
+          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury.</p>
+          <div className="flex items-center justify-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter pt-2">
+            <Database className="h-3 w-3" /> National Merit Ledger: Connected & Live
+          </div>
         </div>
 
         <Tabs defaultValue="student" className="w-full">
@@ -116,7 +124,7 @@ export default function RegistrationPage() {
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Class / Grade</Label>
                         <Select onValueChange={(v) => setFormData({...formData, grade: v})} value={formData.grade}>
-                          <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none">
+                          <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none font-bold">
                             <SelectValue placeholder="Select Grade" />
                           </SelectTrigger>
                           <SelectContent>
@@ -152,7 +160,7 @@ export default function RegistrationPage() {
                           <div 
                             key={item} 
                             onClick={() => toggleDomain(item)}
-                            className={`flex items-center gap-3 border p-4 rounded-2xl transition-all cursor-pointer group ${formData.domains.includes(item) ? 'bg-primary/5 border-primary' : 'hover:bg-muted'}`}
+                            className={`flex items-center gap-3 border p-4 rounded-2xl transition-all cursor-pointer group ${formData.domains.includes(item) ? 'bg-primary/5 border-primary shadow-inner' : 'hover:bg-muted'}`}
                           >
                             <div className={`h-4 w-4 rounded-full border ${formData.domains.includes(item) ? 'bg-primary border-primary' : 'border-primary group-hover:bg-primary/20'}`} />
                             <span className="text-xs font-bold text-primary">{item}</span>
@@ -182,7 +190,7 @@ export default function RegistrationPage() {
                   <Button 
                     disabled={loading}
                     onClick={(e) => handleSubmit(e, "Elite")}
-                    className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-lg"
+                    className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-lg hover:scale-105 transition-all"
                   >
                     {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Elite Standard"}
                   </Button>
@@ -195,7 +203,7 @@ export default function RegistrationPage() {
                     variant="outline" 
                     disabled={loading}
                     onClick={(e) => handleSubmit(e, "Aspirant")}
-                    className="w-full h-12 rounded-2xl font-bold border-primary/10"
+                    className="w-full h-12 rounded-2xl font-bold border-primary/10 hover:bg-muted"
                   >
                     {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Standard"}
                   </Button>
@@ -217,8 +225,8 @@ export default function RegistrationPage() {
               </CardHeader>
               <CardContent className="p-12 bg-white">
                 <div className="text-center p-8 border border-dashed rounded-3xl">
-                   <p className="text-muted-foreground mb-4">Partnership requests are handled manually by the National Jury.</p>
-                   <Button className="bg-primary text-white px-10">Request Kit via Email</Button>
+                   <p className="text-muted-foreground mb-4 font-medium italic">"National Partnership requests are handled manually by the Expert Jury."</p>
+                   <Button className="bg-primary text-white px-10 h-12 rounded-full font-bold">Request Partner Kit via Official Email</Button>
                 </div>
               </CardContent>
             </Card>

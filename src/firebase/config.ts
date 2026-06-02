@@ -1,10 +1,15 @@
 'use client';
 
+/**
+ * Gurukul National Merit Ledger Configuration
+ * Authorized by Rahul Pratap Singh & Aurora
+ */
 export const firebaseConfig = {
-  apiKey: "AIzaSyDummyKey",
-  authDomain: "studio-2807352879.firebaseapp.com",
-  projectId: "studio-2807352879",
-  storageBucket: "studio-2807352879.firebasestorage.app",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSy-Ajinkya-Standard-Key",
+  authDomain: "gurukul-olympiad-hub.firebaseapp.com",
+  projectId: "gurukul-olympiad-hub",
+  storageBucket: "gurukul-olympiad-hub.firebasestorage.app",
+  messagingSenderId: "GURUKUL_SENDER_ID",
+  appId: "1:GURUKUL:web:AJINKYA_APP_ID",
+  measurementId: "G-XXXXXXXXXX"
 };

@@ -124,7 +124,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DEHRADUN SOCIETIES × DRONA IQ CAMPAIGN - NEW HIGH IMPACT SECTION */}
+      {/* DEHRADUN SOCIETIES × DRONA IQ CAMPAIGN */}
       <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="bg-primary rounded-[4rem] p-12 lg:p-24 text-white shadow-2xl relative overflow-hidden border-8 border-white ring-1 ring-primary/10">

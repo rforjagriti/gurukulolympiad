@@ -1,16 +1,78 @@
 
 "use client"
 
+import * as React from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2 } from "lucide-react"
+import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { useFirestore } from "@/firebase"
+import { collection, addDoc, serverTimestamp } from "firebase/firestore"
+import { useToast } from "@/hooks/use-toast"
+import { errorEmitter } from '@/firebase/error-emitter'
+import { FirestorePermissionError } from '@/firebase/errors'
 
 export default function RegistrationPage() {
+  const db = useFirestore()
+  const { toast } = useToast()
+  const [loading, setLoading] = React.useState(false)
+  const [formData, setFormData] = React.useState({
+    fullName: "",
+    grade: "",
+    schoolName: "",
+    meritId: "",
+    domains: [] as string[]
+  })
+
+  const toggleDomain = (domain: string) => {
+    setFormData(prev => ({
+      ...prev,
+      domains: prev.domains.includes(domain) 
+        ? prev.domains.filter(d => d !== domain)
+        : [...prev.domains, domain]
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent, tier: string) => {
+    e.preventDefault()
+    if (!db) return
+    if (!formData.fullName || !formData.grade) {
+      toast({ title: "Incomplete Form", description: "Please fill all required fields.", variant: "destructive" })
+      return
+    }
+
+    setLoading(true)
+    const registrationRef = collection(db, "registrations")
+    const data = {
+      ...formData,
+      tier,
+      status: "pending",
+      timestamp: serverTimestamp()
+    }
+
+    addDoc(registrationRef, data)
+      .then(() => {
+        toast({
+          title: "Application Submitted",
+          description: `Your application for the ${tier} cycle has been recorded in the National Ledger.`,
+        })
+        setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
+      })
+      .catch(async (err) => {
+        const permissionError = new FirestorePermissionError({
+          path: registrationRef.path,
+          operation: 'create',
+          requestResourceData: data,
+        })
+        errorEmitter.emit('permission-error', permissionError)
+      })
+      .finally(() => setLoading(false))
+  }
+
   return (
     <div className="bg-[#F7F8FA] min-h-screen py-20">
       <div className="container mx-auto px-4 max-w-5xl">
@@ -32,7 +94,6 @@ export default function RegistrationPage() {
 
           <TabsContent value="student">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Registration Form */}
               <Card className="lg:col-span-7 border-none shadow-2xl rounded-[2.5rem] overflow-hidden">
                 <CardHeader className="bg-primary text-white p-10">
                   <CardTitle className="flex items-center gap-2 text-2xl font-headline">
@@ -45,11 +106,16 @@ export default function RegistrationPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Full Name</Label>
-                        <Input placeholder="e.g. Rahul Singh" className="h-12 rounded-xl bg-muted/30 border-none" />
+                        <Input 
+                          placeholder="e.g. Rahul Singh" 
+                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          value={formData.fullName}
+                          onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                        />
                       </div>
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Class / Grade</Label>
-                        <Select>
+                        <Select onValueChange={(v) => setFormData({...formData, grade: v})} value={formData.grade}>
                           <SelectTrigger className="h-12 rounded-xl bg-muted/30 border-none">
                             <SelectValue placeholder="Select Grade" />
                           </SelectTrigger>
@@ -62,69 +128,77 @@ export default function RegistrationPage() {
                       </div>
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">School Name</Label>
-                        <Input placeholder="Enter official school name" className="h-12 rounded-xl bg-muted/30 border-none" />
+                        <Input 
+                          placeholder="Enter official school name" 
+                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          value={formData.schoolName}
+                          onChange={(e) => setFormData({...formData, schoolName: e.target.value})}
+                        />
                       </div>
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">National Merit ID (Optional)</Label>
-                        <Input placeholder="If previously registered" className="h-12 rounded-xl bg-muted/30 border-none" />
+                        <Input 
+                          placeholder="If previously registered" 
+                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          value={formData.meritId}
+                          onChange={(e) => setFormData({...formData, meritId: e.target.value})}
+                        />
                       </div>
                     </div>
                     <div className="pt-6 border-t space-y-4">
                       <p className="text-[10px] font-black uppercase tracking-widest text-primary">Academic Domains:</p>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                         {['Math', 'Science', 'English', 'Reasoning', 'Creative Arts'].map((item) => (
-                          <div key={item} className="flex items-center gap-3 border p-4 rounded-2xl hover:bg-muted transition-all cursor-pointer group">
-                            <div className="h-4 w-4 rounded-full border border-primary group-hover:bg-primary transition-colors" />
+                          <div 
+                            key={item} 
+                            onClick={() => toggleDomain(item)}
+                            className={`flex items-center gap-3 border p-4 rounded-2xl transition-all cursor-pointer group ${formData.domains.includes(item) ? 'bg-primary/5 border-primary' : 'hover:bg-muted'}`}
+                          >
+                            <div className={`h-4 w-4 rounded-full border ${formData.domains.includes(item) ? 'bg-primary border-primary' : 'border-primary group-hover:bg-primary/20'}`} />
                             <span className="text-xs font-bold text-primary">{item}</span>
                           </div>
                         ))}
                       </div>
                     </div>
-                    <Button className="w-full bg-primary text-white h-14 rounded-2xl font-black text-lg shadow-xl hover:-translate-y-1 transition-all">Submit Preliminary Application</Button>
                   </form>
                 </CardContent>
               </Card>
 
-              {/* Tier Selection - REVENUE PILLAR */}
               <div className="lg:col-span-5 space-y-6">
                 <Card className="border-4 border-secondary shadow-2xl rounded-[2.5rem] bg-white overflow-hidden p-8 relative">
                   <div className="absolute top-0 right-0 p-4">
                     <Crown className="h-12 w-12 text-secondary/20" />
                   </div>
-                  <Badge className="bg-secondary text-secondary-foreground font-black mb-4">RECOMENDED</Badge>
+                  <Badge className="bg-secondary text-secondary-foreground font-black mb-4">RECOMMENDED</Badge>
                   <h3 className="text-3xl font-headline font-bold text-primary mb-2">Elite Scholar Tier</h3>
                   <div className="text-4xl font-black text-primary mb-6">₹1,499 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
                   <ul className="space-y-4 mb-8">
-                    {[
-                      "Ajinkya Merit DNA Report (Psychometric)",
-                      "Blockchain-Verified Certificate",
-                      "National Merit Medal (Physical Shipment)",
-                      "Professor-Scholar Mentorship Access",
-                      "Priority Scholarship Screening"
-                    ].map((feature, i) => (
+                    {["Ajinkya Merit DNA Report", "Blockchain Certificate", "Physical Medal Shipment", "Expert Mentorship Access"].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3 text-xs font-bold text-primary/80">
                         <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" /> {feature}
                       </li>
                     ))}
                   </ul>
-                  <Button className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-lg">Choose Elite Standard</Button>
+                  <Button 
+                    disabled={loading}
+                    onClick={(e) => handleSubmit(e, "Elite")}
+                    className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-lg"
+                  >
+                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Elite Standard"}
+                  </Button>
                 </Card>
 
                 <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                   <h3 className="text-xl font-headline font-bold text-primary mb-2">Aspirant Tier</h3>
                   <div className="text-2xl font-black text-primary mb-4">₹299 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
-                  <ul className="space-y-2 mb-6">
-                    {[
-                      "Standard Merit Dashboard",
-                      "Digital Participation Certificate",
-                      "National Performance Rank"
-                    ].map((feature, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <CheckCircle2 className="h-3 w-3 text-primary/20" /> {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button variant="outline" className="w-full h-12 rounded-2xl font-bold border-primary/10">Choose Standard</Button>
+                  <Button 
+                    variant="outline" 
+                    disabled={loading}
+                    onClick={(e) => handleSubmit(e, "Aspirant")}
+                    className="w-full h-12 rounded-2xl font-bold border-primary/10"
+                  >
+                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Standard"}
+                  </Button>
                 </Card>
               </div>
             </div>
@@ -138,53 +212,18 @@ export default function RegistrationPage() {
                 </div>
                 <CardTitle className="text-4xl font-headline font-bold mb-4">Institutional Merit Shield</CardTitle>
                 <CardDescription className="text-white/60 max-w-2xl mx-auto">
-                  Transform your institution into a National Academic Powerhouse. Partner schools gain access to global benchmarking and institutional awards.
+                  Transform your institution into a National Academic Powerhouse.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-12 bg-white">
-                <form className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Official School Name</Label>
-                      <Input placeholder="e.g. St. Xavier's Academy" className="h-12 rounded-xl bg-muted/30 border-none" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Coordinator / Principal Name</Label>
-                      <Input placeholder="Point of contact" className="h-12 rounded-xl bg-muted/30 border-none" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Institutional Email</Label>
-                      <Input type="email" placeholder="admin@school.edu" className="h-12 rounded-xl bg-muted/30 border-none" />
-                    </div>
-                  </div>
-                  <div className="space-y-6 p-8 bg-primary/5 rounded-[2.5rem] border border-dashed border-primary/20">
-                     <h4 className="font-bold text-primary flex items-center gap-2"><Star className="h-5 w-5 text-secondary fill-secondary" /> Partner Advantages</h4>
-                     <ul className="space-y-3">
-                        {["Institutional Brilliance Pulse Map", "Annual Merit Shield Trophy", "National Ranking Certification"].map((item, i) => (
-                          <li key={i} className="text-xs font-bold text-primary/70 flex items-center gap-2">
-                            <CheckCircle2 className="h-4 w-4 text-secondary" /> {item}
-                          </li>
-                        ))}
-                     </ul>
-                     <Button className="w-full h-12 bg-primary text-white font-black rounded-xl shadow-lg">Request Partnership Kit</Button>
-                  </div>
-                </form>
+                <div className="text-center p-8 border border-dashed rounded-3xl">
+                   <p className="text-muted-foreground mb-4">Partnership requests are handled manually by the National Jury.</p>
+                   <Button className="bg-primary text-white px-10">Request Kit via Email</Button>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
-
-        <div className="mt-20 p-10 bg-white rounded-[3rem] border border-border flex flex-col md:flex-row items-center gap-10 shadow-sm">
-           <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center text-primary shrink-0">
-              <ShieldCheck className="h-10 w-10 text-secondary" />
-           </div>
-           <div>
-              <p className="text-2xl font-headline font-bold text-primary mb-2">Authenticated National Gateway</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Every registration is manually verified by the Ajinkya Expert Panel to ensure the highest standard of scholastic integrity. Your data is protected by AES-256 encryption on the National Ledger.
-              </p>
-           </div>
-        </div>
       </div>
     </div>
   )

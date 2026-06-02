@@ -24,38 +24,29 @@
       "description": "Secure record of a student's enrollment in a specific competition cycle.",
       "type": "object",
       "properties": {
-        "studentId": { "type": "string" },
-        "olympiadKey": { "type": "string" },
-        "year": { "type": "number" },
+        "studentName": { "type": "string" },
+        "email": { "type": "string" },
+        "grade": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "tier": { "type": "string" },
+        "domains": { "type": "array", "items": { "type": "string" } },
         "status": { "type": "string", "enum": ["pending", "confirmed", "completed"] },
         "timestamp": { "type": "string", "format": "date-time" }
       },
-      "required": ["studentId", "olympiadKey", "year"]
+      "required": ["studentName", "grade", "schoolName"]
     },
-    "PerformanceResult": {
-      "title": "Performance Result",
-      "description": "High-fidelity performance metrics used for national ranking and AI study roadmaps.",
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Communication from schools or parents directly to the National Office.",
       "type": "object",
       "properties": {
-        "studentId": { "type": "string" },
-        "registrationId": { "type": "string" },
-        "score": { "type": "number" },
-        "maxScore": { "type": "number" },
-        "percentile": { "type": "number" },
-        "nationalRank": { "type": "number" },
-        "securityHash": { "type": "string", "description": "Blockchain verification hash for the result." },
-        "competencies": {
-          "type": "object",
-          "properties": {
-            "logic": { "type": "number" },
-            "speed": { "type": "number" },
-            "accuracy": { "type": "number" },
-            "concepts": { "type": "number" },
-            "application": { "type": "number" }
-          }
-        }
-      },
-      "required": ["studentId", "registrationId", "score"]
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
     }
   },
   "auth": {
@@ -70,9 +61,9 @@
       "schema": "Registration",
       "description": "National enrollment database."
     },
-    "/results/{resultId}": {
-      "schema": "PerformanceResult",
-      "description": "Verified national merit data with blockchain security."
+    "/contact_messages/{msgId}": {
+      "schema": "ContactMessage",
+      "description": "Direct communication records for manual vetting."
     }
   }
 }

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2, Database } from "lucide-react"
+import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2, Database, Activity } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useFirestore } from "@/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
@@ -43,7 +43,7 @@ export default function RegistrationPage() {
       toast({ title: "System Offline", description: "Ajinkya Standard is initializing. Please wait.", variant: "destructive" })
       return
     }
-    if (!formData.fullName || !formData.grade) {
+    if (!formData.fullName || !formData.grade || !formData.schoolName) {
       toast({ title: "Incomplete Form", description: "Please fill all required fields for the National Ledger.", variant: "destructive" })
       return
     }
@@ -51,7 +51,11 @@ export default function RegistrationPage() {
     setLoading(true)
     const registrationRef = collection(db, "registrations")
     const data = {
-      ...formData,
+      studentName: formData.fullName,
+      grade: formData.grade,
+      schoolName: formData.schoolName,
+      meritId: formData.meritId,
+      domains: formData.domains,
       tier,
       status: "pending",
       timestamp: serverTimestamp(),
@@ -63,7 +67,7 @@ export default function RegistrationPage() {
         trackEvent('registration_success', { tier })
         toast({
           title: "Entry Authenticated",
-          description: `Your application for the ${tier} cycle has been recorded in the National Ledger.`,
+          description: `Your application for the ${tier} cycle has been recorded in the National Ledger. Our Expert Jury will verify it.`,
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
@@ -84,9 +88,14 @@ export default function RegistrationPage() {
         <div className="text-center mb-16 space-y-4">
           <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">National Enrollment Cycle 2025-26</Badge>
           <h1 className="font-headline text-5xl font-bold text-primary tracking-tight">Access the <span className="text-secondary italic">Elite Standard.</span></h1>
-          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury.</p>
-          <div className="flex items-center justify-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter pt-2">
-            <Database className="h-3 w-3" /> National Merit Ledger: Connected & Live
+          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury to ensure absolute integrity.</p>
+          <div className="flex items-center justify-center gap-4 pt-4">
+            <div className="flex items-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter">
+              <Database className="h-3 w-3" /> National Ledger: Connected
+            </div>
+            <div className="flex items-center gap-2 text-[9px] font-black uppercase text-secondary tracking-tighter">
+              <Activity className="h-3 w-3 animate-pulse" /> Ajinkya Pulse: Active
+            </div>
           </div>
         </div>
 
@@ -107,10 +116,10 @@ export default function RegistrationPage() {
                   <CardTitle className="flex items-center gap-2 text-2xl font-headline">
                     <ClipboardList className="h-6 w-6 text-secondary" /> National Application
                   </CardTitle>
-                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger.</CardDescription>
+                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Your data is encrypted and verified manually.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-10 bg-white">
-                  <form className="space-y-6">
+                  <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Full Name</Label>
@@ -119,6 +128,7 @@ export default function RegistrationPage() {
                           className="h-12 rounded-xl bg-muted/30 border-none" 
                           value={formData.fullName}
                           onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                          required
                         />
                       </div>
                       <div className="space-y-2">
@@ -141,6 +151,7 @@ export default function RegistrationPage() {
                           className="h-12 rounded-xl bg-muted/30 border-none" 
                           value={formData.schoolName}
                           onChange={(e) => setFormData({...formData, schoolName: e.target.value})}
+                          required
                         />
                       </div>
                       <div className="space-y-2">
@@ -219,14 +230,21 @@ export default function RegistrationPage() {
                   <School className="h-10 w-10" />
                 </div>
                 <CardTitle className="text-4xl font-headline font-bold mb-4">Institutional Merit Shield</CardTitle>
-                <CardDescription className="text-white/60 max-w-2xl mx-auto">
-                  Transform your institution into a National Academic Powerhouse.
+                <CardDescription className="text-white/60 max-w-2xl mx-auto text-base">
+                  Transform your institution into a National Academic Powerhouse. Partner with the Ajinkya Standard to benchmark your students against the best in India.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-12 bg-white">
-                <div className="text-center p-8 border border-dashed rounded-3xl">
-                   <p className="text-muted-foreground mb-4 font-medium italic">"National Partnership requests are handled manually by the Expert Jury."</p>
-                   <Button className="bg-primary text-white px-10 h-12 rounded-full font-bold">Request Partner Kit via Official Email</Button>
+                <div className="text-center p-12 border-2 border-dashed rounded-[3rem] space-y-6">
+                   <p className="text-primary/70 text-lg font-medium italic">"National Partnership requests are handled manually by the Expert Jury."</p>
+                   <div className="flex flex-col sm:flex-row justify-center gap-4">
+                     <Button className="bg-primary text-white px-10 h-14 rounded-2xl font-black shadow-xl" asChild>
+                       <a href="mailto:rforjagriti@gmail.com?subject=Institutional Partnership Request">Request Partner Kit</a>
+                     </Button>
+                     <Button variant="outline" className="border-primary/20 text-primary h-14 px-10 rounded-2xl font-bold" asChild>
+                       <a href="tel:+916399000437">Consult National Office</a>
+                     </Button>
+                   </div>
                 </div>
               </CardContent>
             </Card>

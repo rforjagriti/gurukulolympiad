@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useToast } from "@/hooks/use-toast"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { Badge } from "@/components/ui/badge"
 
 const awardsList = [
   {
@@ -37,8 +38,7 @@ const awardsList = [
 export default function AwardsPage() {
   const { toast } = useToast();
   const [certId, setCertId] = React.useState("");
-  const certificateImage = PlaceHolderImages.find(img => img.id === 'certificate-closeup');
-
+  
   const handleVerify = () => {
     if (!certId) {
       toast({ title: "Verification Error", description: "Please enter a valid Certificate ID.", variant: "destructive" });

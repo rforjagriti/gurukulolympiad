@@ -1,23 +1,21 @@
-
 "use client"
 
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Menu, X, Trophy, ShieldCheck, Users } from "lucide-react"
+import { Menu, X, Trophy, BrainCircuit, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
+  { name: "Drona IQ", href: "/drona-iq" },
   { name: "Olympiads", href: "/olympiads" },
+  { name: "Results", href: "/results" },
   { name: "Syllabus", href: "/syllabus" },
   { name: "Resources", href: "/resources" },
   { name: "Schools", href: "/schools" },
-  { name: "Mentorship", href: "/mentorship" },
-  { name: "Results", href: "/results" },
-  { name: "FAQ", href: "/faq" },
+  { name: "About", href: "/about" },
 ]
 
 export function Navbar() {

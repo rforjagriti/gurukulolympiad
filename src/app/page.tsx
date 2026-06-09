@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -34,7 +33,8 @@ import {
   BookOpen,
   CircleCheck,
   Smartphone,
-  UsersRound
+  BrainCircuit,
+  Sparkles
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { JsonLd } from '@/components/SEO/JsonLd';
@@ -43,7 +43,6 @@ import { trackEvent } from '@/lib/analytics';
 export default function Home() {
   const { toast } = useToast();
   const heroImage = PlaceHolderImages.find(img => img.id === 'exam-hall');
-  const juryImage = PlaceHolderImages.find(img => img.id === 'jury-vetted');
   
   const handleMapExplore = () => {
     trackEvent('heatmap_explore_click');
@@ -131,7 +130,7 @@ export default function Home() {
                   <Link href="/registration">Enroll for 2026 <ArrowRight className="ml-3 h-6 w-6" /></Link>
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 h-20 px-16 rounded-full text-xl backdrop-blur-sm" asChild>
-                  <Link href="/syllabus">Expert Frameworks</Link>
+                  <Link href="/drona-iq">Ask Drona IQ</Link>
                 </Button>
               </div>
             </div>
@@ -158,6 +157,45 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DRONA IQ TEASER */}
+      <section className="py-32 bg-primary relative overflow-hidden">
+        <div className="absolute left-0 bottom-0 opacity-10 -translate-x-1/4 translate-y-1/4">
+          <BrainCircuit className="h-[40rem] w-[40rem] text-secondary" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-20">
+             <div className="flex-1 space-y-8 text-center lg:text-left">
+                <Badge className="bg-secondary text-primary font-black uppercase tracking-widest">Powered by Ajinkya Standard</Badge>
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-white tracking-tighter">Meet Your <br /><span className="text-secondary italic">Drona IQ Mentor.</span></h2>
+                <p className="text-xl text-white/60 leading-relaxed font-light">
+                  Our Socratic AI doesn't just give answers. It guides students through conceptual logic, fostering deep-seated intellectual growth for the 2026 national cycle.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                   <div className="p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md">
+                      <Zap className="h-8 w-8 text-secondary mb-4" />
+                      <h4 className="font-bold text-white">Socratic Logic</h4>
+                      <p className="text-xs text-white/40 mt-2">Guidance that asks the right questions.</p>
+                   </div>
+                   <div className="p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md">
+                      <Sparkles className="h-8 w-8 text-secondary mb-4" />
+                      <h4 className="font-bold text-white">Adaptive Path</h4>
+                      <p className="text-xs text-white/40 mt-2">Personalized learning for 2026 excellence.</p>
+                   </div>
+                </div>
+                <Button size="lg" className="bg-secondary text-primary font-black h-16 px-12 rounded-2xl shadow-2xl hover:scale-105 transition-all" asChild>
+                   <Link href="/drona-iq">Experience Drona IQ <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                </Button>
+             </div>
+             <div className="flex-1 w-full relative">
+                <div className="aspect-square bg-white/5 rounded-[4rem] border border-white/10 flex items-center justify-center p-12 relative overflow-hidden group">
+                   <div className="absolute inset-0 bg-gradient-to-tr from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                   <BrainCircuit className="h-64 w-64 text-secondary animate-pulse" />
+                </div>
+             </div>
           </div>
         </div>
       </section>

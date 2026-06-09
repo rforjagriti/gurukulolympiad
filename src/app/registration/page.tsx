@@ -37,14 +37,13 @@ export default function RegistrationPage() {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent, tier: string) => {
-    e.preventDefault()
+  const handleSubmit = async (tier: string) => {
     if (!db) {
-      toast({ title: "System Offline", description: "Ajinkya Standard is initializing. Please wait.", variant: "destructive" })
+      toast({ title: "National Ledger Offline", description: "Reconnecting to Ajinkya Engine...", variant: "destructive" })
       return
     }
     if (!formData.fullName || !formData.grade || !formData.schoolName) {
-      toast({ title: "Incomplete Form", description: "Please fill all required fields for the National Ledger.", variant: "destructive" })
+      toast({ title: "Validation Error", description: "All fields marked in the Ajinkya Standard must be completed.", variant: "destructive" })
       return
     }
 
@@ -59,7 +58,7 @@ export default function RegistrationPage() {
       tier,
       status: "pending",
       timestamp: serverTimestamp(),
-      platform: "Ajinkya_V1",
+      platform: "Ajinkya_Standard_V1",
       notification_target: "info@olympiadexam.com"
     }
 
@@ -67,8 +66,8 @@ export default function RegistrationPage() {
       .then(() => {
         trackEvent('registration_success', { tier })
         toast({
-          title: "Entry Authenticated",
-          description: `Your application has been logged in the National Ledger and forwarded to info@olympiadexam.com. Our Expert Jury will verify it.`,
+          title: "Application Authenticated",
+          description: "Your data has been securely logged in the National Merit Ledger. A verification email has been sent to info@olympiadexam.com.",
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
@@ -117,7 +116,7 @@ export default function RegistrationPage() {
                   <CardTitle className="flex items-center gap-2 text-2xl font-headline">
                     <ClipboardList className="h-6 w-6 text-secondary" /> National Application
                   </CardTitle>
-                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Notifications are routed through info@olympiadexam.com.</CardDescription>
+                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Data routed via info@olympiadexam.com.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-10 bg-white">
                   <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
@@ -126,7 +125,7 @@ export default function RegistrationPage() {
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">Full Name</Label>
                         <Input 
                           placeholder="e.g. Rahul Singh" 
-                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          className="h-12 rounded-xl bg-muted/30 border-none font-bold" 
                           value={formData.fullName}
                           onChange={(e) => setFormData({...formData, fullName: e.target.value})}
                           required
@@ -149,7 +148,7 @@ export default function RegistrationPage() {
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">School Name</Label>
                         <Input 
                           placeholder="Enter official school name" 
-                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          className="h-12 rounded-xl bg-muted/30 border-none font-bold" 
                           value={formData.schoolName}
                           onChange={(e) => setFormData({...formData, schoolName: e.target.value})}
                           required
@@ -159,7 +158,7 @@ export default function RegistrationPage() {
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">National Merit ID (Optional)</Label>
                         <Input 
                           placeholder="If previously registered" 
-                          className="h-12 rounded-xl bg-muted/30 border-none" 
+                          className="h-12 rounded-xl bg-muted/30 border-none font-bold" 
                           value={formData.meritId}
                           onChange={(e) => setFormData({...formData, meritId: e.target.value})}
                         />
@@ -174,7 +173,7 @@ export default function RegistrationPage() {
                             onClick={() => toggleDomain(item)}
                             className={`flex items-center gap-3 border p-4 rounded-2xl transition-all cursor-pointer group ${formData.domains.includes(item) ? 'bg-primary/5 border-primary shadow-inner' : 'hover:bg-muted'}`}
                           >
-                            <div className={`h-4 w-4 rounded-full border ${formData.domains.includes(item) ? 'bg-primary border-primary' : 'border-primary group-hover:bg-primary/20'}`} />
+                            <div className={`h-4 w-4 rounded-full border ${formData.domains.includes(item) ? 'bg-primary border-primary shadow-lg shadow-primary/20' : 'border-primary group-hover:bg-primary/10'}`} />
                             <span className="text-xs font-bold text-primary">{item}</span>
                           </div>
                         ))}
@@ -201,10 +200,10 @@ export default function RegistrationPage() {
                   </ul>
                   <Button 
                     disabled={loading}
-                    onClick={(e) => handleSubmit(e, "Elite")}
-                    className="w-full h-14 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-lg hover:scale-105 transition-all"
+                    onClick={() => handleSubmit("Elite")}
+                    className="w-full h-16 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-[1.02] transition-all"
                   >
-                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Elite Standard"}
+                    {loading ? <Loader2 className="animate-spin h-6 w-6" /> : "Authenticate Elite Status"}
                   </Button>
                 </Card>
 
@@ -214,10 +213,10 @@ export default function RegistrationPage() {
                   <Button 
                     variant="outline" 
                     disabled={loading}
-                    onClick={(e) => handleSubmit(e, "Aspirant")}
+                    onClick={() => handleSubmit("Aspirant")}
                     className="w-full h-12 rounded-2xl font-bold border-primary/10 hover:bg-muted"
                   >
-                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Standard"}
+                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Standard Enrollment"}
                   </Button>
                 </Card>
               </div>
@@ -232,15 +231,15 @@ export default function RegistrationPage() {
                 </div>
                 <CardTitle className="text-4xl font-headline font-bold mb-4">Institutional Merit Shield</CardTitle>
                 <CardDescription className="text-white/60 max-w-2xl mx-auto text-base">
-                  Transform your institution into a National Academic Powerhouse. Partner with the Ajinkya Standard to benchmark your students against the best in India.
+                  Benchmark your institution against the national elite. Partner with the Ajinkya Standard to unlock institutional honor.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-12 bg-white">
                 <div className="text-center p-12 border-2 border-dashed rounded-[3rem] space-y-6">
-                   <p className="text-primary/70 text-lg font-medium italic">"National Partnership requests are handled manually via info@olympiadexam.com."</p>
+                   <p className="text-primary/70 text-lg font-medium italic">"Institutional Partnership applications are manually vetted via info@olympiadexam.com."</p>
                    <div className="flex flex-col sm:flex-row justify-center gap-4">
                      <Button className="bg-primary text-white px-10 h-14 rounded-2xl font-black shadow-xl" asChild>
-                       <a href="mailto:info@olympiadexam.com?subject=Institutional Partnership Request">Request Partner Kit</a>
+                       <a href="mailto:info@olympiadexam.com?subject=Institutional Partnership Request">Request Partnership Kit</a>
                      </Button>
                      <Button variant="outline" className="border-primary/20 text-primary h-14 px-10 rounded-2xl font-bold" asChild>
                        <a href="tel:+916399000437">Consult National Office</a>

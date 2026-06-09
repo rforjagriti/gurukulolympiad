@@ -3,6 +3,7 @@
 /**
  * Gurukul National Merit Ledger Configuration
  * Authorized by Rahul Pratap Singh & Aurora
+ * Synchronized with Project ID: gurukulolympiad-87363
  */
 export const firebaseConfig = {
   apiKey: "AIzaSyAkmHDesAJLddtlyMseyG0jhKIw_q32OSM",

@@ -10,8 +10,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { useToast } from "@/hooks/use-toast"
 import { useFirestore } from "@/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
-import { errorEmitter } from '@/firebase/error-emitter'
-import { FirestorePermissionError } from '@/firebase/errors'
 import { trackEvent } from '@/lib/analytics'
 
 export default function ContactPage() {
@@ -29,7 +27,11 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!db) {
-      toast({ title: "National Ledger Offline", description: "Reconnecting to Ajinkya Engine...", variant: "destructive" })
+      toast({ 
+        title: "National Ledger Offline", 
+        description: "Checking secure link to Ajinkya Standard. Please verify Firestore is active in the console.", 
+        variant: "destructive" 
+      })
       return
     }
     
@@ -51,13 +53,13 @@ export default function ContactPage() {
         })
         setFormData({ name: "", email: "", phone: "", subject: "", message: "" })
       })
-      .catch(async (err) => {
-        const permissionError = new FirestorePermissionError({
-          path: messagesRef.path,
-          operation: 'create',
-          requestResourceData: data,
+      .catch((err) => {
+        console.error("Submission Error:", err);
+        toast({
+          title: "Inquiry Error",
+          description: "Security Handshake Failed. Ensure Firestore Rules allow public create for 'contact_messages' collection.",
+          variant: "destructive"
         })
-        errorEmitter.emit('permission-error', permissionError)
       })
       .finally(() => setLoading(false))
   }
@@ -96,10 +98,10 @@ export default function ContactPage() {
           </p>
           <div className="flex items-center justify-center gap-6 pt-8">
             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-400">
-               <Database className="h-4 w-4" /> Ledger Active
+               <Database className="h-4 w-4" /> Ledger Status: {db ? 'Active' : 'Syncing'}
             </div>
             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-secondary">
-               <Activity className="h-4 w-4 animate-pulse" /> Expert Sync
+               <Activity className="h-4 w-4 animate-pulse" /> Expert Sync: Online
             </div>
           </div>
         </div>

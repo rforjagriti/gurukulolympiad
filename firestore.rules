@@ -1,8 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow public creation for registration and contact for MVP
-    // In production, we will restrict this to verified scholars
+    // PUBLIC CREATE ACCESS FOR MVP
+    // This allows students to register and contact without complex auth wall
     match /registrations/{regId} {
       allow create: if true;
       allow read, update, delete: if false;
@@ -11,6 +11,7 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if false;
     }
+    // SECURE USER PROFILES
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow write: if request.auth != null && request.auth.uid == userId;

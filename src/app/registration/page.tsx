@@ -7,13 +7,11 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2, Database, Activity } from "lucide-react"
+import { School, User, ClipboardList, ShieldCheck, Crown, Star, CheckCircle2, Loader2, Database, Activity, AlertCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useFirestore } from "@/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 import { useToast } from "@/hooks/use-toast"
-import { errorEmitter } from '@/firebase/error-emitter'
-import { FirestorePermissionError } from '@/firebase/errors'
 import { trackEvent } from '@/lib/analytics'
 
 export default function RegistrationPage() {
@@ -39,7 +37,11 @@ export default function RegistrationPage() {
 
   const handleSubmit = async (tier: string) => {
     if (!db) {
-      toast({ title: "National Ledger Offline", description: "Reconnecting to Ajinkya Engine...", variant: "destructive" })
+      toast({ 
+        title: "National Ledger Offline", 
+        description: "Checking connection to Ajinkya Engine. Please ensure Firestore is enabled in your console.", 
+        variant: "destructive" 
+      })
       return
     }
     if (!formData.fullName || !formData.grade || !formData.schoolName) {
@@ -62,6 +64,7 @@ export default function RegistrationPage() {
       notification_target: "info@olympiadexam.com"
     }
 
+    // Direct Firestore write without blocking await for faster UX
     addDoc(registrationRef, data)
       .then(() => {
         trackEvent('registration_success', { tier })
@@ -71,13 +74,13 @@ export default function RegistrationPage() {
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
-      .catch(async (err) => {
-        const permissionError = new FirestorePermissionError({
-          path: registrationRef.path,
-          operation: 'create',
-          requestResourceData: data,
+      .catch((err) => {
+        console.error("Firestore Error:", err);
+        toast({
+          title: "Ledger Submission Failed",
+          description: "Access Denied by National Security Rules. Please check your Firebase Console 'Rules' tab and ensure Firestore is in 'Test Mode' or 'Public Create' is allowed.",
+          variant: "destructive"
         })
-        errorEmitter.emit('permission-error', permissionError)
       })
       .finally(() => setLoading(false))
   }
@@ -91,7 +94,7 @@ export default function RegistrationPage() {
           <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury at info@olympiadexam.com.</p>
           <div className="flex items-center justify-center gap-4 pt-4">
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter">
-              <Database className="h-3 w-3" /> National Ledger: Connected
+              <Database className="h-3 w-3" /> National Ledger: {db ? 'Connected' : 'Offline'}
             </div>
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-secondary tracking-tighter">
               <Activity className="h-3 w-3 animate-pulse" /> Ajinkya Pulse: Active

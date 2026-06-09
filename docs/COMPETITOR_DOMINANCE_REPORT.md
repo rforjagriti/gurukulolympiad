@@ -4,7 +4,7 @@
 To dismantle the market share of legacy players (SOF, SilverZone, Crest, Unified Council) by highlighting the "Generic vs. Authority" gap.
 
 ## 1. The Competitor Flaws (The "Generic Noise")
-- **SOF (Science Olympiad Foundation)**: Too large, impersonal, and slow. Their results feel like automated receipts. No emotional connection with parents.
+- **SOF (Science Olympiad Foundation)**: Too large, impersonal, and slow. Their results feel like automated receipts. No emotional connection with parents. 
 - **SilverZone / Unified Council**: Outdated UI/UX. Their certifications lack the "Prestige Factor." They don't offer a roadmap, just a rank.
 - **Crest/Unicus**: Purely digital and robotic. They lack the "Manual Trust" and "National Jury" weight.
 

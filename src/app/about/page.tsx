@@ -1,5 +1,8 @@
 
-import { Trophy, Users, Shield, Rocket, Target, Heart } from "lucide-react"
+import { Trophy, Users, Shield, Rocket, Target, Heart, Plane, Globe, GraduationCap } from "lucide-react"
+import Image from "next/image"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { Badge } from "@/components/ui/badge"
 
 const timeline = [
   { year: "2023", title: "Gurukul Olympiad Founded", desc: "Established with a vision to create a national-level excellence platform for school students." },
@@ -9,6 +12,8 @@ const timeline = [
 ]
 
 export default function AboutPage() {
+  const globalImage = PlaceHolderImages.find(img => img.id === 'global-exposure');
+
   return (
     <div className="flex flex-col w-full">
       {/* Intro */}
@@ -51,6 +56,58 @@ export default function AboutPage() {
                   <div className="flex-1 hidden md:block" />
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Global Exposure Section - NEW */}
+      <section className="py-32 bg-primary text-white overflow-hidden relative">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="flex-1 space-y-8 relative z-10">
+              <Badge className="bg-secondary text-primary font-black uppercase tracking-widest px-4 py-1">2026 Elite Opportunity</Badge>
+              <h2 className="font-headline text-4xl lg:text-6xl font-bold tracking-tight">Global Academic <span className="text-secondary italic">Exposure.</span></h2>
+              <p className="text-xl text-white/60 leading-relaxed font-light">
+                Starting 2026, Gurukul Olympiad launches the "Global Scholar Program." National Rank #1 holders from senior categories will be sponsored for academic visits to world-renowned universities in the UK, Singapore, and USA.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[
+                  { icon: Plane, t: "International Tours", d: "Visiting Ivy League campuses." },
+                  { icon: Globe, t: "Cross-Cultural Labs", d: "Interaction with global research teams." },
+                  { icon: GraduationCap, t: "Foreign Mentorship", d: "Seminars by international professors." },
+                  { icon: Shield, t: "Fully Sponsored", d: "Powered by the Rahul & Aurora Foundation." }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 items-start bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <item.icon className="h-6 w-6 text-secondary shrink-0" />
+                    <div>
+                      <h4 className="font-bold text-white text-sm">{item.t}</h4>
+                      <p className="text-white/40 text-xs mt-1">{item.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex-1 w-full relative">
+              <div className="aspect-[4/3] relative rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-white/5 group">
+                {globalImage && (
+                  <Image
+                    src={globalImage.imageUrl}
+                    alt={globalImage.description}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    data-ai-hint={globalImage.imageHint}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-60" />
+                <div className="absolute bottom-10 left-10 right-10">
+                  <p className="text-2xl font-headline font-bold italic">"Connecting Indian Talent to the World."</p>
+                </div>
+              </div>
+              {/* Decorative Floating Card */}
+              <div className="absolute -top-6 -left-6 bg-secondary p-6 rounded-2xl shadow-2xl hidden md:block animate-bounce">
+                <Globe className="h-8 w-8 text-primary" />
+              </div>
             </div>
           </div>
         </div>

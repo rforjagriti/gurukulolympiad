@@ -54,6 +54,12 @@
       "description": "A panel of high-level academic experts reviewing exam papers",
       "imageUrl": "https://picsum.photos/seed/jury1/800/1000",
       "imageHint": "professors meeting panel"
+    },
+    {
+      "id": "global-exposure",
+      "description": "Students on an international academic tour visiting a prestigious university abroad",
+      "imageUrl": "https://picsum.photos/seed/globalvisit/1200/800",
+      "imageHint": "students international travel"
     }
   ]
 }

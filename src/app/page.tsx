@@ -34,7 +34,9 @@ import {
   CircleCheck,
   Smartphone,
   BrainCircuit,
-  Sparkles
+  Sparkles,
+  Gift,
+  Building
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { JsonLd } from '@/components/SEO/JsonLd';
@@ -49,6 +51,13 @@ export default function Home() {
     toast({
       title: "Map Authenticating...",
       description: "Loading real-time scholastic data from 500+ cities for 2026 cycle.",
+    });
+  };
+
+  const handleMeritPreview = () => {
+    toast({
+      title: "Generating 2026 Preview...",
+      description: "Crafting your child's high-fidelity Merit Card specimen. Stand by...",
     });
   };
 
@@ -158,6 +167,153 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* DEHRADUN SOCIETIES EXCLUSIVE SECTION */}
+      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
+        <div className="container mx-auto px-4">
+           <div className="text-center mb-16 space-y-4">
+              <Badge className="bg-secondary text-primary font-black uppercase tracking-widest">Regional Hub: Uttarakhand</Badge>
+              <h2 className="text-5xl md:text-7xl font-headline font-bold text-primary tracking-tighter">Dehradun Societies <span className="text-secondary italic">Exclusive.</span></h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto font-light leading-relaxed">
+                Bring India's Leading Olympiad to your doorstep. We are inviting Dehradun societies to participate in a National-Level program where every child's merit is celebrated.
+              </p>
+           </div>
+
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+              {[
+                { icon: ShieldCheck, t: "Certificate", d: "Every participant receives a certificate.", color: "text-blue-500" },
+                { icon: Medal, t: "Medal", d: "Medal for every participating student.", color: "text-secondary" },
+                { icon: Trophy, t: "Society Topper", d: "Mementos and recognition for toppers.", color: "text-yellow-600" },
+                { icon: Gift, t: "Grand Finale", d: "Attractive prizes for final winners.", color: "text-emerald-500" }
+              ].map((item, i) => (
+                <Card key={i} className="border-none shadow-xl rounded-[2.5rem] bg-white p-8 group hover:-translate-y-2 transition-all">
+                  <div className={`w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${item.color}`}>
+                    <item.icon className="h-8 w-8" />
+                  </div>
+                  <h4 className="text-xl font-bold text-primary mb-2">{item.t}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.d}</p>
+                </Card>
+              ))}
+           </div>
+
+           <div className="bg-primary text-white rounded-[4rem] p-12 lg:p-24 relative overflow-hidden shadow-2xl">
+              <div className="absolute top-0 right-0 p-12 opacity-5">
+                 <Building className="h-[30rem] w-[30rem]" />
+              </div>
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                 <div className="space-y-10">
+                    <h3 className="text-4xl lg:text-5xl font-headline font-bold leading-tight">Competition <br /><span className="text-secondary italic">Journey.</span></h3>
+                    <div className="space-y-8">
+                       {[
+                         { step: "01", t: "Society Exam", d: "Conducted within your society premises for maximum convenience." },
+                         { step: "02", t: "Society Toppers", d: "Identification of local champions with mementos and medals." },
+                         { step: "03", t: "Championship Round", d: "Top performers advance to the regional hub." },
+                         { step: "04", t: "Grand Finale", d: "National stage competition for prestigious awards." }
+                       ].map((step, i) => (
+                         <div key={i} className="flex gap-6 items-start group">
+                            <div className="text-2xl font-black text-secondary/30 group-hover:text-secondary transition-colors tabular-nums">{step.step}</div>
+                            <div>
+                               <h5 className="text-xl font-bold mb-1">{step.t}</h5>
+                               <p className="text-white/50 text-sm">{step.d}</p>
+                            </div>
+                         </div>
+                       ))}
+                    </div>
+                 </div>
+                 <div className="space-y-8 text-center lg:text-left">
+                    <Card className="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] space-y-6">
+                       <h4 className="text-2xl font-bold">Register Your Society</h4>
+                       <p className="text-white/60 text-sm leading-relaxed italic">
+                         "Join 20+ Dehradun societies already part of the 2026-27 Ajinkya Excellence network."
+                       </p>
+                       <div className="flex flex-col gap-4">
+                          <Button size="lg" className="bg-secondary text-primary font-black h-16 rounded-2xl shadow-xl" asChild>
+                             <Link href="/contact">Book Olympiad for Society <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                          </Button>
+                          <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 h-16 rounded-2xl font-bold" asChild>
+                             <Link href="/drona-iq">Partner with DRONA IQ</Link>
+                          </Button>
+                       </div>
+                    </Card>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </section>
+
+      {/* VIRAL PARENTAL PRIDE SECTION */}
+      <section className="py-32 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4">
+           <div className="flex flex-col lg:flex-row items-center gap-20">
+              <div className="flex-1 w-full relative">
+                 <div className="aspect-[4/5] bg-primary/5 rounded-[4rem] border border-primary/10 p-4 relative overflow-hidden group">
+                    {/* Merit Card Specimen Mockup */}
+                    <div className="h-full w-full bg-[#FDFBF7] rounded-[3rem] p-10 flex flex-col items-center justify-between text-center relative overflow-hidden shadow-inner">
+                       <div className="absolute inset-0 border-[10px] border-secondary/10 m-4 pointer-events-none rounded-[2.5rem]" />
+                       <div className="space-y-4 pt-10">
+                          <Trophy className="h-16 w-16 text-secondary mx-auto" />
+                          <div>
+                             <h5 className="font-headline text-2xl font-black text-primary uppercase">Merit Card 2026</h5>
+                             <p className="text-[8px] font-black tracking-[0.3em] text-secondary">THE AJINKYA STANDARD</p>
+                          </div>
+                       </div>
+                       <div className="space-y-2">
+                          <p className="text-[10px] font-bold text-muted-foreground italic">Recognizing the DNA of</p>
+                          <h6 className="text-4xl font-headline font-black text-primary">Rahul Pratap</h6>
+                          <div className="h-1 w-12 bg-secondary mx-auto mt-4" />
+                       </div>
+                       <div className="w-full space-y-4 pb-10">
+                          <div className="bg-primary/5 p-4 rounded-2xl flex items-center justify-between">
+                             <span className="text-[10px] font-black text-primary/40 uppercase tracking-widest">National Rank</span>
+                             <span className="text-2xl font-black text-primary">#42</span>
+                          </div>
+                          <Badge className="bg-secondary text-primary font-black px-6">2026 ELITE SCHOLAR</Badge>
+                       </div>
+                    </div>
+                    {/* Floating Viral Badges */}
+                    <div className="absolute top-10 right-10 bg-emerald-500 text-white p-4 rounded-2xl shadow-2xl animate-bounce">
+                       <Share2 className="h-6 w-6" />
+                    </div>
+                    <div className="absolute bottom-10 left-10 bg-blue-500 text-white p-4 rounded-2xl shadow-2xl animate-pulse">
+                       <Smartphone className="h-6 w-6" />
+                    </div>
+                 </div>
+              </div>
+              <div className="flex-1 space-y-10 text-center lg:text-left">
+                 <div className="space-y-4">
+                    <Badge className="bg-primary/5 text-primary border-primary/10">Viral Parental Pride</Badge>
+                    <h2 className="text-5xl md:text-7xl font-headline font-bold text-primary tracking-tighter">The "Merit Card" <br /><span className="text-secondary italic">Social Asset.</span></h2>
+                    <p className="text-xl text-muted-foreground font-light leading-relaxed">
+                       Every Ajinkya Standard participant receives a high-fidelity Digital Merit Card. Designed for viral pride, these assets allow parents to showcase their child's unique DNA standing on global networks.
+                    </p>
+                 </div>
+
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {[
+                      { icon: Smartphone, t: "Instant Sharing", d: "One-tap sharing to WhatsApp, Facebook, and LinkedIn." },
+                      { icon: Sparkles, t: "Elite Design", d: "Premium aesthetics that stand out in crowded feeds." },
+                      { icon: Activity, t: "Legacy Tracker", d: "Watch your child's card evolve from Student to National Asset." },
+                      { icon: CircleCheck, t: "Verified Status", d: "Every card includes a secure link to the National Ledger." }
+                    ].map((item, i) => (
+                      <div key={i} className="flex gap-4">
+                         <div className="h-10 w-10 bg-primary/5 rounded-xl flex items-center justify-center text-secondary shrink-0">
+                            <item.icon className="h-5 w-5" />
+                         </div>
+                         <div>
+                            <h5 className="font-bold text-primary text-sm">{item.t}</h5>
+                            <p className="text-[10px] text-muted-foreground">{item.d}</p>
+                         </div>
+                      </div>
+                    ))}
+                 </div>
+
+                 <Button size="lg" onClick={handleMeritPreview} className="bg-primary text-white font-black h-16 px-12 rounded-2xl shadow-xl hover:scale-105 transition-all">
+                    Preview My Merit Card <ArrowRight className="ml-2 h-5 w-5 text-secondary" />
+                 </Button>
+              </div>
+           </div>
         </div>
       </section>
 

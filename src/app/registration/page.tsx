@@ -59,19 +59,19 @@ export default function RegistrationPage() {
       meritId: formData.meritId,
       domains: formData.domains,
       tier,
+      cycle: "2026-27",
       status: "pending",
       timestamp: serverTimestamp(),
-      platform: "Ajinkya_Standard_V1",
+      platform: "Ajinkya_Standard_V2026",
       notification_target: "info@olympiadexam.com"
     }
 
-    // Direct Firestore write without blocking await for faster UX
     addDoc(registrationRef, data)
       .then(() => {
-        trackEvent('registration_success', { tier })
+        trackEvent('registration_success_2026', { tier })
         toast({
-          title: "Application Authenticated",
-          description: "Your data has been securely logged in the National Merit Ledger. A verification email has been sent to info@olympiadexam.com.",
+          title: "2026 Application Authenticated",
+          description: "Your 2026-27 data has been securely logged in the National Merit Ledger. A verification email has been sent to info@olympiadexam.com.",
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
@@ -79,7 +79,7 @@ export default function RegistrationPage() {
         console.error("Firestore Error:", err);
         toast({
           title: "Ledger Submission Failed",
-          description: "Access Denied by National Security Rules. Please check your Firebase Console 'Rules' tab and ensure Firestore is in 'Test Mode' or 'Public Create' is allowed.",
+          description: "Access Denied by National Security Rules. Please check your Firebase Console 'Rules' tab.",
           variant: "destructive"
         })
       })
@@ -90,15 +90,15 @@ export default function RegistrationPage() {
     <div className="bg-[#F7F8FA] min-h-screen py-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-16 space-y-4">
-          <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">National Enrollment Cycle 2025-26</Badge>
-          <h1 className="font-headline text-5xl font-bold text-primary tracking-tight">Access the <span className="text-secondary italic">Elite Standard.</span></h1>
-          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury at info@olympiadexam.com.</p>
+          <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">National Enrollment Cycle 2026-27</Badge>
+          <h1 className="font-headline text-5xl font-bold text-primary tracking-tight">Access the <span className="text-secondary italic">2026 Elite Standard.</span></h1>
+          <p className="text-muted-foreground max-w-xl mx-auto">Join the 2026-27 national registry of academic honor. Every entry is manually vetted by our Expert Jury at info@olympiadexam.com.</p>
           <div className="flex items-center justify-center gap-4 pt-4">
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter">
               <Database className="h-3 w-3" /> National Ledger: {db ? 'Connected' : 'Offline'}
             </div>
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-secondary tracking-tighter">
-              <Activity className="h-3 w-3 animate-pulse" /> Ajinkya Pulse: Active
+              <Activity className="h-3 w-3 animate-pulse" /> Ajinkya Pulse 2026: Active
             </div>
           </div>
         </div>
@@ -106,10 +106,10 @@ export default function RegistrationPage() {
         <Tabs defaultValue="student" className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-12 h-16 p-1 bg-white shadow-sm border rounded-2xl">
             <TabsTrigger value="student" className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white flex gap-2 font-bold uppercase tracking-widest text-[10px]">
-              <User className="h-4 w-4" /> Student Enrollment
+              <User className="h-4 w-4" /> 2026 Student Enrollment
             </TabsTrigger>
             <TabsTrigger value="school" className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white flex gap-2 font-bold uppercase tracking-widest text-[10px]">
-              <School className="h-4 w-4" /> Institutional Partnership
+              <School className="h-4 w-4" /> 2026 Institutional Partnership
             </TabsTrigger>
           </TabsList>
 
@@ -118,9 +118,9 @@ export default function RegistrationPage() {
               <Card className="lg:col-span-7 border-none shadow-2xl rounded-[2.5rem] overflow-hidden">
                 <CardHeader className="bg-primary text-white p-10">
                   <CardTitle className="flex items-center gap-2 text-2xl font-headline">
-                    <ClipboardList className="h-6 w-6 text-secondary" /> National Application
+                    <ClipboardList className="h-6 w-6 text-secondary" /> National Application 2026
                   </CardTitle>
-                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Data routed via info@olympiadexam.com.</CardDescription>
+                  <CardDescription className="text-white/60">Secure your entry into the 2026-27 Ajinkya Merit Ledger. Data routed via info@olympiadexam.com.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-10 bg-white">
                   <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
@@ -161,7 +161,7 @@ export default function RegistrationPage() {
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50">National Merit ID (Optional)</Label>
                         <Input 
-                          placeholder="If previously registered" 
+                          placeholder="If previously registered in 2025" 
                           className="h-12 rounded-xl bg-muted/30 border-none font-bold" 
                           value={formData.meritId}
                           onChange={(e) => setFormData({...formData, meritId: e.target.value})}
@@ -169,7 +169,7 @@ export default function RegistrationPage() {
                       </div>
                     </div>
                     <div className="pt-6 border-t space-y-4">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-primary">Academic Domains:</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary">Academic Domains 2026:</p>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                         {['Math', 'Science', 'English', 'Reasoning', 'Creative Arts'].map((item) => (
                           <div 
@@ -192,11 +192,11 @@ export default function RegistrationPage() {
                   <div className="absolute top-0 right-0 p-4">
                     <Crown className="h-12 w-12 text-secondary/20" />
                   </div>
-                  <Badge className="bg-secondary text-secondary-foreground font-black mb-4">RECOMMENDED</Badge>
-                  <h3 className="text-3xl font-headline font-bold text-primary mb-2">Elite Scholar Tier</h3>
+                  <Badge className="bg-secondary text-secondary-foreground font-black mb-4">RECOMMENDED 2026</Badge>
+                  <h3 className="text-3xl font-headline font-bold text-primary mb-2">Elite Scholar Tier 2026</h3>
                   <div className="text-4xl font-black text-primary mb-6">₹1,499 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
                   <ul className="space-y-4 mb-8">
-                    {["Ajinkya Merit DNA Report", "Blockchain Certificate", "Physical Medal Shipment", "Expert Mentorship Access"].map((feature, i) => (
+                    {["Ajinkya Merit DNA Report 2026", "Blockchain 2026 Certificate", "Physical Medal Shipment", "Expert Mentorship Access"].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3 text-xs font-bold text-primary/80">
                         <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" /> {feature}
                       </li>
@@ -207,12 +207,12 @@ export default function RegistrationPage() {
                     onClick={() => handleSubmit("Elite")}
                     className="w-full h-16 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-[1.02] transition-all"
                   >
-                    {loading ? <Loader2 className="animate-spin h-6 w-6" /> : "Authenticate Elite Status"}
+                    {loading ? <Loader2 className="animate-spin h-6 w-6" /> : "Authenticate 2026 Elite Status"}
                   </Button>
                 </Card>
 
                 <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
-                  <h3 className="text-xl font-headline font-bold text-primary mb-2">Aspirant Tier</h3>
+                  <h3 className="text-xl font-headline font-bold text-primary mb-2">Aspirant Tier 2026</h3>
                   <div className="text-2xl font-black text-primary mb-4">₹299 <span className="text-xs text-muted-foreground font-normal">/ Cycle</span></div>
                   <Button 
                     variant="outline" 
@@ -220,7 +220,7 @@ export default function RegistrationPage() {
                     onClick={() => handleSubmit("Aspirant")}
                     className="w-full h-12 rounded-2xl font-bold border-primary/10 hover:bg-muted"
                   >
-                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose Standard Enrollment"}
+                    {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose 2026 Standard Enrollment"}
                   </Button>
                 </Card>
               </div>
@@ -233,20 +233,20 @@ export default function RegistrationPage() {
                 <div className="w-20 h-20 bg-secondary rounded-[2rem] flex items-center justify-center text-secondary-foreground mx-auto mb-6 shadow-2xl">
                   <School className="h-10 w-10" />
                 </div>
-                <CardTitle className="text-4xl font-headline font-bold mb-4">Institutional Merit Shield</CardTitle>
+                <CardTitle className="text-4xl font-headline font-bold mb-4">Institutional Merit Shield 2026</CardTitle>
                 <CardDescription className="text-white/60 max-w-2xl mx-auto text-base">
-                  Benchmark your institution against the national elite. Partner with the Ajinkya Standard to unlock institutional honor.
+                  Benchmark your institution against the 2026 national elite. Partner with the Ajinkya Standard to unlock institutional honor.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-12 bg-white">
                 <div className="text-center p-12 border-2 border-dashed rounded-[3rem] space-y-6">
-                   <p className="text-primary/70 text-lg font-medium italic">"Institutional Partnership applications are manually vetted via info@olympiadexam.com."</p>
+                   <p className="text-primary/70 text-lg font-medium italic">"2026 Institutional Partnership applications are manually vetted via info@olympiadexam.com."</p>
                    <div className="flex flex-col sm:flex-row justify-center gap-4">
                      <Button className="bg-primary text-white px-10 h-14 rounded-2xl font-black shadow-xl" asChild>
-                       <a href="mailto:info@olympiadexam.com?subject=Institutional Partnership Request">Request Partnership Kit</a>
+                       <a href="mailto:info@olympiadexam.com?subject=Institutional Partnership 2026 Request">Request Partnership Kit</a>
                      </Button>
                      <Button variant="outline" className="border-primary/20 text-primary h-14 px-10 rounded-2xl font-bold" asChild>
-                       <a href="tel:+916399000437">Consult National Office</a>
+                       <a href="tel:+916399000437">Consult 2026 National Office</a>
                      </Button>
                    </div>
                 </div>

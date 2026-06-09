@@ -5,7 +5,7 @@ const timeline = [
   { year: "2023", title: "Gurukul Olympiad Founded", desc: "Established with a vision to create a national-level excellence platform for school students." },
   { year: "2024", title: "Expanded School Participation", desc: "Partnered with over 200+ schools across Northern India, introducing regional talent hunts." },
   { year: "2025", title: "Academic & Creative Growth", desc: "Launched Painting and Essay Writing Olympiads to recognize creative intelligence alongside academic merit." },
-  { year: "2026", title: "National Expansion Initiative", desc: "Aimed at establishing test centers in every major city across India." },
+  { year: "2026", title: "National Expansion Initiative", desc: "Achieved the milestone of establishing test centers in every major city across India with 100,000+ active scholars." },
 ]
 
 export default function AboutPage() {
@@ -14,9 +14,9 @@ export default function AboutPage() {
       {/* Intro */}
       <section className="bg-[#1C315E] py-24 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="font-headline text-5xl font-bold mb-6">Our Journey Since 2023</h1>
+          <h1 className="font-headline text-5xl font-bold mb-6">Our Journey Towards 2026</h1>
           <p className="text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">
-            Building a legacy of academic excellence and merit-based recognition for the future leaders of India.
+            Building a legacy of academic excellence and merit-based recognition for the future leaders of India in the 2026 cycle.
           </p>
         </div>
       </section>
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
             <h2 className="font-headline text-4xl font-bold text-primary mb-4">Milestones & History</h2>
-            <p className="text-muted-foreground">The growth story of Gurukul Olympiad</p>
+            <p className="text-muted-foreground">The growth story of Gurukul Olympiad into 2026</p>
           </div>
 
           <div className="relative">
@@ -60,15 +60,15 @@ export default function AboutPage() {
       <section className="py-24 bg-[#F7F8FA]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-             <h2 className="font-headline text-4xl font-bold text-primary mb-4">Why Schools Trust Us</h2>
-             <p className="text-muted-foreground">Our commitment to transparency and excellence</p>
+             <h2 className="font-headline text-4xl font-bold text-primary mb-4">Why Schools Trust Us in 2026</h2>
+             <p className="text-muted-foreground">Our commitment to transparency and excellence for the new academic year</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { icon: Shield, title: "Credibility", desc: "Rigorous and transparent evaluation systems trusted by educators since 2023." },
               { icon: Target, title: "Precision", desc: "Scientific assessment methods that pinpoint a student's true potential and areas for growth." },
-              { icon: Heart, title: "Student-First", desc: "Our programs are designed to inspire confidence and a love for learning in every child." },
+              { icon: Heart, title: "Student-First", desc: "Our 2026 programs are designed to inspire confidence and a love for learning in every child." },
             ].map((value, i) => (
               <div key={i} className="bg-white p-10 rounded-3xl shadow-sm border border-border text-center group hover:-translate-y-2 transition-transform duration-300">
                 <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center text-primary mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-colors">

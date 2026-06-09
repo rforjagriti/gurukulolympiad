@@ -16,25 +16,25 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Gurukul Olympiad Hub | National Standard for Academic Excellence 2025-26',
-  description: 'India\'s premier National Olympiad platform. Register for Mathematics, Science, and Creative arts. Join 50,000+ scholars on the Ajinkya Merit Ledger. Verified by the National Expert Jury.',
+  title: 'Gurukul Olympiad Hub | National Standard for Academic Excellence 2026-27',
+  description: 'India\'s premier National Olympiad platform for 2026. Register for Mathematics, Science, and Creative arts. Join 100,000+ scholars on the Ajinkya Merit Ledger. Verified by the National Expert Jury.',
   keywords: [
-    'National Olympiad 2025', 
-    'Math Olympiad India', 
-    'Science Olympiad Registration', 
+    'National Olympiad 2026', 
+    'Math Olympiad India 2026', 
+    'Science Olympiad Registration 2026', 
     'Ajinkya Standard', 
     'Drona IQ Assessment', 
     'Student Merit Scholarships', 
     'Bareilly Educational Hub',
-    'Olympiad Results 2025'
+    'Olympiad Results 2026'
   ],
   metadataBase: new URL('https://gurukulolympiad.edu.in'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Gurukul Olympiad Hub | National Authority in Academic Merit',
-    description: 'Benchmark your potential with India\'s most rigorous evaluation framework. The Ajinkya Standard is here.',
+    title: 'Gurukul Olympiad Hub | National Authority in Academic Merit 2026',
+    description: 'Benchmark your potential with India\'s most rigorous evaluation framework for the 2026-27 cycle. The Ajinkya Standard is here.',
     url: 'https://gurukulolympiad.edu.in',
     siteName: 'Gurukul Olympiad Hub',
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: 'https://picsum.photos/seed/og1/1200/630',
         width: 1200,
         height: 630,
-        alt: 'Gurukul Olympiad Hub - National Excellence',
+        alt: 'Gurukul Olympiad Hub - National Excellence 2026',
       },
     ],
     locale: 'en_IN',
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@GurukulOlympiad',
     creator: '@RahulPratapSingh',
-    title: 'Gurukul Olympiad Hub | National Academic Authority',
-    description: 'Register for 2025-26 now. Experience the Ajinkya Standard of merit.',
+    title: 'Gurukul Olympiad Hub | National Academic Authority 2026',
+    description: 'Register for 2026-27 now. Experience the Ajinkya Standard of merit.',
     images: ['https://picsum.photos/seed/og1/1200/630'],
   },
   verification: {

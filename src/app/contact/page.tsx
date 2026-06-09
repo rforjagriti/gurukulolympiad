@@ -66,7 +66,7 @@ export default function ContactPage() {
     {
       icon: Phone,
       title: "Phone",
-      details: ["+91 6399000437", "+91 9720057787"],
+      details: ["+91 6399000437", "+91 9720577877"],
       color: "text-blue-600"
     },
     {

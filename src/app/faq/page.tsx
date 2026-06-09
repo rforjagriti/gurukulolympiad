@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -148,7 +147,7 @@ export default function FAQPage() {
                 <ShieldCheck className="h-6 w-6" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider opacity-60">Official Email</p>
-                  <p className="font-bold text-lg">rforjagriti@gmail.com</p>
+                  <p className="font-bold text-lg">info@olympiadexam.com</p>
                 </div>
               </div>
             </div>

@@ -1,4 +1,3 @@
-
 import Link from "next/link"
 import { Trophy, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react"
 
@@ -54,7 +53,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-secondary shrink-0" />
-                <span>rforjagriti@gmail.com</span>
+                <span>info@olympiadexam.com</span>
               </li>
             </ul>
           </div>

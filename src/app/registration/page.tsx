@@ -59,7 +59,8 @@ export default function RegistrationPage() {
       tier,
       status: "pending",
       timestamp: serverTimestamp(),
-      platform: "Ajinkya_V1"
+      platform: "Ajinkya_V1",
+      notification_target: "info@olympiadexam.com"
     }
 
     addDoc(registrationRef, data)
@@ -67,7 +68,7 @@ export default function RegistrationPage() {
         trackEvent('registration_success', { tier })
         toast({
           title: "Entry Authenticated",
-          description: `Your application for the ${tier} cycle has been recorded in the National Ledger. Our Expert Jury will verify it.`,
+          description: `Your application has been logged in the National Ledger and forwarded to info@olympiadexam.com. Our Expert Jury will verify it.`,
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
@@ -88,7 +89,7 @@ export default function RegistrationPage() {
         <div className="text-center mb-16 space-y-4">
           <Badge className="bg-secondary text-secondary-foreground font-black px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">National Enrollment Cycle 2025-26</Badge>
           <h1 className="font-headline text-5xl font-bold text-primary tracking-tight">Access the <span className="text-secondary italic">Elite Standard.</span></h1>
-          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury to ensure absolute integrity.</p>
+          <p className="text-muted-foreground max-w-xl mx-auto">Join the national registry of academic honor. Every entry is manually vetted by our Expert Jury at info@olympiadexam.com.</p>
           <div className="flex items-center justify-center gap-4 pt-4">
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-emerald-600 tracking-tighter">
               <Database className="h-3 w-3" /> National Ledger: Connected
@@ -116,7 +117,7 @@ export default function RegistrationPage() {
                   <CardTitle className="flex items-center gap-2 text-2xl font-headline">
                     <ClipboardList className="h-6 w-6 text-secondary" /> National Application
                   </CardTitle>
-                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Your data is encrypted and verified manually.</CardDescription>
+                  <CardDescription className="text-white/60">Secure your entry into the Ajinkya Merit Ledger. Notifications are routed through info@olympiadexam.com.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-10 bg-white">
                   <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
@@ -236,10 +237,10 @@ export default function RegistrationPage() {
               </CardHeader>
               <CardContent className="p-12 bg-white">
                 <div className="text-center p-12 border-2 border-dashed rounded-[3rem] space-y-6">
-                   <p className="text-primary/70 text-lg font-medium italic">"National Partnership requests are handled manually by the Expert Jury."</p>
+                   <p className="text-primary/70 text-lg font-medium italic">"National Partnership requests are handled manually via info@olympiadexam.com."</p>
                    <div className="flex flex-col sm:flex-row justify-center gap-4">
                      <Button className="bg-primary text-white px-10 h-14 rounded-2xl font-black shadow-xl" asChild>
-                       <a href="mailto:rforjagriti@gmail.com?subject=Institutional Partnership Request">Request Partner Kit</a>
+                       <a href="mailto:info@olympiadexam.com?subject=Institutional Partnership Request">Request Partner Kit</a>
                      </Button>
                      <Button variant="outline" className="border-primary/20 text-primary h-14 px-10 rounded-2xl font-bold" asChild>
                        <a href="tel:+916399000437">Consult National Office</a>

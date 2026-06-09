@@ -38,7 +38,8 @@ export default function ContactPage() {
     const data = {
       ...formData,
       timestamp: serverTimestamp(),
-      source: "Web_Portal_V1"
+      source: "Web_Portal_V1",
+      official_forward: "info@olympiadexam.com"
     }
 
     addDoc(messagesRef, data)
@@ -46,7 +47,7 @@ export default function ContactPage() {
         trackEvent('contact_form_submit', { subject: formData.subject })
         toast({
           title: "Inquiry Logged",
-          description: "Your message has been authenticated and logged in the National Merit Ledger. We will reply within 24 hours.",
+          description: "Your message has been authenticated and logged in the National Merit Ledger. A copy has been forwarded to info@olympiadexam.com.",
         })
         setFormData({ name: "", email: "", phone: "", subject: "", message: "" })
       })
@@ -71,7 +72,7 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: "Email",
-      details: ["rforjagriti@gmail.com"],
+      details: ["info@olympiadexam.com"],
       color: "text-red-500"
     },
     {
@@ -91,7 +92,7 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <h1 className="font-headline text-5xl font-bold mb-6">Get In <span className="text-secondary italic">Touch</span></h1>
           <p className="text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
-            Direct communication to the National Office at Bareilly. Every inquiry is manually vetted and recorded in the Merit Ledger.
+            Direct communication to the National Office. Every inquiry is manually vetted and recorded in the Merit Ledger.
           </p>
           <div className="flex items-center justify-center gap-6 pt-8">
             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-400">

@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   verification: {
     google: 'google-site-verification-id',
     yandex: 'yandex-verification-id',
-    me: ['rforjagriti@gmail.com'],
+    me: ['info@olympiadexam.com'],
   },
 };
 
@@ -101,7 +101,8 @@ export default function RootLayout({
             contactPoint: {
               "@type": "ContactPoint",
               "telephone": "+91-6399000437",
-              "contactType": "National Office"
+              "contactType": "National Office",
+              "email": "info@olympiadexam.com"
             }
           }} 
         />

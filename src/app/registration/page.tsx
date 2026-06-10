@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -14,6 +13,7 @@ import { useFirestore } from "@/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 import { useToast } from "@/hooks/use-toast"
 import { trackEvent } from '@/lib/analytics'
+import { PaymentGateway } from "@/components/registration/PaymentGateway"
 
 export default function RegistrationPage() {
   const db = useFirestore()
@@ -27,6 +27,10 @@ export default function RegistrationPage() {
     domains: [] as string[]
   })
 
+  // Payment State
+  const [paymentOpen, setPaymentOpen] = React.useState(false)
+  const [selectedTier, setSelectedTier] = React.useState<{ name: string, price: number } | null>(null)
+
   const toggleDomain = (domain: string) => {
     setFormData(prev => ({
       ...prev,
@@ -36,19 +40,22 @@ export default function RegistrationPage() {
     }))
   }
 
-  const handleSubmit = async (tier: string) => {
-    if (!db) {
+  const handleInitiatePayment = (tierName: string, price: number) => {
+    if (!formData.fullName || !formData.grade || !formData.schoolName) {
       toast({ 
-        title: "National Ledger Offline", 
-        description: "Checking connection to Ajinkya Engine. Please ensure Firestore is enabled in your console.", 
+        title: "Validation Error", 
+        description: "Please complete all profile fields before proceeding to payment.", 
         variant: "destructive" 
       })
       return
     }
-    if (!formData.fullName || !formData.grade || !formData.schoolName) {
-      toast({ title: "Validation Error", description: "All fields marked in the Ajinkya Standard must be completed.", variant: "destructive" })
-      return
-    }
+    setSelectedTier({ name: tierName, price })
+    setPaymentOpen(true)
+  }
+
+  const handlePaymentSuccess = async (transactionId: string) => {
+    setPaymentOpen(false)
+    if (!db || !selectedTier) return
 
     setLoading(true)
     const registrationRef = collection(db, "registrations")
@@ -58,9 +65,12 @@ export default function RegistrationPage() {
       schoolName: formData.schoolName,
       meritId: formData.meritId,
       domains: formData.domains,
-      tier,
+      tier: selectedTier.name,
+      amount: selectedTier.price,
       cycle: "2026-27",
-      status: "pending",
+      status: "confirmed",
+      paymentStatus: "paid",
+      transactionId,
       timestamp: serverTimestamp(),
       platform: "Ajinkya_Standard_V2026",
       notification_target: "info@olympiadexam.com"
@@ -68,10 +78,10 @@ export default function RegistrationPage() {
 
     addDoc(registrationRef, data)
       .then(() => {
-        trackEvent('registration_success_2026', { tier })
+        trackEvent('registration_success_2026', { tier: selectedTier.name, amount: selectedTier.price })
         toast({
           title: "2026 Application Authenticated",
-          description: "Your 2026-27 data has been securely logged in the National Merit Ledger. A verification email has been sent to info@olympiadexam.com.",
+          description: `Enrollment Successful! Transaction ID: ${transactionId}. Your data is now in the National Merit Ledger.`,
         })
         setFormData({ fullName: "", grade: "", schoolName: "", meritId: "", domains: [] })
       })
@@ -79,11 +89,14 @@ export default function RegistrationPage() {
         console.error("Firestore Error:", err);
         toast({
           title: "Ledger Submission Failed",
-          description: "Access Denied by National Security Rules. Please check your Firebase Console 'Rules' tab.",
+          description: "Payment was successful but Ledger sync failed. Please contact info@olympiadexam.com with your Transaction ID.",
           variant: "destructive"
         })
       })
-      .finally(() => setLoading(false))
+      .finally(() => {
+        setLoading(false)
+        setSelectedTier(null)
+      })
   }
 
   return (
@@ -204,7 +217,7 @@ export default function RegistrationPage() {
                   </ul>
                   <Button 
                     disabled={loading}
-                    onClick={() => handleSubmit("Elite")}
+                    onClick={() => handleInitiatePayment("Elite", 1499)}
                     className="w-full h-16 bg-secondary text-secondary-foreground font-black rounded-2xl shadow-xl hover:scale-[1.02] transition-all"
                   >
                     {loading ? <Loader2 className="animate-spin h-6 w-6" /> : "Authenticate 2026 Elite Status"}
@@ -217,7 +230,7 @@ export default function RegistrationPage() {
                   <Button 
                     variant="outline" 
                     disabled={loading}
-                    onClick={() => handleSubmit("Aspirant")}
+                    onClick={() => handleInitiatePayment("Aspirant", 299)}
                     className="w-full h-12 rounded-2xl font-bold border-primary/10 hover:bg-muted"
                   >
                     {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Choose 2026 Standard Enrollment"}
@@ -255,6 +268,14 @@ export default function RegistrationPage() {
           </TabsContent>
         </Tabs>
       </div>
+
+      <PaymentGateway 
+        isOpen={paymentOpen}
+        onClose={() => setPaymentOpen(false)}
+        onSuccess={handlePaymentSuccess}
+        amount={selectedTier?.price || 0}
+        tier={selectedTier?.name || ""}
+      />
     </div>
   )
 }

@@ -7,19 +7,22 @@ import { useAuth } from "@/firebase"
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Trophy, ShieldCheck, Star, Fingerprint, Lock, Chrome, Loader2 } from "lucide-react"
+import { Trophy, ShieldCheck, Lock, Chrome, Loader2, AlertCircle } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 export default function LoginPage() {
   const auth = useAuth()
   const router = useRouter()
   const { toast } = useToast()
   const [loading, setLoading] = React.useState(false)
+  const [errorInfo, setErrorInfo] = React.useState<string | null>(null)
 
   const handleGoogleLogin = async () => {
     if (!auth) return
     setLoading(true)
+    setErrorInfo(null)
     const provider = new GoogleAuthProvider()
     try {
       await signInWithPopup(auth, provider)
@@ -29,12 +32,23 @@ export default function LoginPage() {
       })
       router.push("/results")
     } catch (error: any) {
-      console.error(error)
-      toast({
-        title: "Authentication Failed",
-        description: "Secure handshake interrupted. Please check your network.",
-        variant: "destructive",
-      })
+      console.error("Auth Error:", error)
+      
+      if (error.code === 'auth/unauthorized-domain') {
+        const domain = typeof window !== 'undefined' ? window.location.hostname : 'this domain'
+        setErrorInfo(`Unauthorized Domain: Please add '${domain}' to your Firebase Console under Authentication > Settings > Authorized domains.`)
+        toast({
+          title: "Domain Security Block",
+          description: "This domain is not authorized in Firebase Console.",
+          variant: "destructive",
+        })
+      } else {
+        toast({
+          title: "Authentication Failed",
+          description: error.message || "Secure handshake interrupted. Please check your network.",
+          variant: "destructive",
+        })
+      }
     } finally {
       setLoading(false)
     }
@@ -53,6 +67,17 @@ export default function LoginPage() {
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
             Access the National Merit Ledger and unlock your child's 2026 DNA profile. We use high-fidelity encryption to protect your academic standing.
           </p>
+          
+          {errorInfo && (
+            <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-900 rounded-2xl">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle className="font-black uppercase tracking-widest text-[10px]">Security Action Required</AlertTitle>
+              <AlertDescription className="text-xs mt-2">
+                {errorInfo}
+              </AlertDescription>
+            </Alert>
+          )}
+
           <div className="grid grid-cols-2 gap-4">
             <div className="flex items-center gap-2 text-[9px] font-black uppercase text-primary/40 tracking-tighter">
                <Lock className="h-4 w-4 text-emerald-500" /> AES-256 SECURED

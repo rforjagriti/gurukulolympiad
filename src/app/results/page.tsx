@@ -28,7 +28,8 @@ import {
   UserPlus,
   Share2,
   CheckCircle2,
-  Smartphone
+  Smartphone,
+  LogOut
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -42,6 +43,8 @@ import {
 } from "@/components/ui/chart"
 import { ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts"
 import Link from "next/link"
+import { useUser, useAuth } from "@/firebase"
+import { signOut } from "firebase/auth"
 
 const comparisonData = [
   { subject: "Logic Synthesis", student: 88, national: 68 },
@@ -64,6 +67,8 @@ const chartConfig = {
 
 export default function ResultsPage() {
   const { toast } = useToast();
+  const { user, loading: userLoading } = useUser()
+  const auth = useAuth()
   const [showDashboard, setShowDashboard] = React.useState(false)
 
   const handleShipMedal = () => {
@@ -79,6 +84,20 @@ export default function ResultsPage() {
       description: "A 1-on-1 session request has been sent to our National Academic Strategists for the 2026 cycle.",
     });
   };
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth)
+      setShowDashboard(false)
+    }
+  }
+
+  // Auto-show dashboard if user is logged in
+  React.useEffect(() => {
+    if (user) {
+      setShowDashboard(true)
+    }
+  }, [user])
 
   return (
     <div className="bg-[#F7F8FA] min-h-screen pb-24">
@@ -110,11 +129,11 @@ export default function ResultsPage() {
                   <div className="p-12 lg:p-24 space-y-10">
                     <h2 className="text-4xl font-headline font-bold text-primary tracking-tight">Access Your <br /><span className="text-secondary italic">2026 Scholastic Pulse.</span></h2>
                     <p className="text-muted-foreground leading-relaxed text-lg font-light">
-                      Enter your unique Roll Number or Merit ID to authenticate your national standing for the 2026-27 cycle.
+                      Sign-in to authenticate your national identity or enter your unique Roll Number for a preview.
                     </p>
                     <div className="space-y-6">
                       <div className="relative">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2 block ml-2">National Roll Number 2026</Label>
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-2 block ml-2">National Roll Number 2026 (Preview Only)</Label>
                         <input 
                           type="text" 
                           placeholder="e.g. GOH-2026-XXXX" 
@@ -122,12 +141,21 @@ export default function ResultsPage() {
                         />
                         <Search className="absolute right-6 bottom-5 text-muted-foreground h-6 w-6" />
                       </div>
-                      <Button 
-                        onClick={() => setShowDashboard(true)}
-                        className="w-full bg-primary text-white h-16 rounded-2xl font-black text-lg hover:scale-[1.02] transition-transform shadow-2xl shadow-primary/20"
-                      >
-                        Authenticate 2026 DNA Report <ArrowRight className="ml-2 h-6 w-6" />
-                      </Button>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <Button 
+                          onClick={() => setShowDashboard(true)}
+                          className="h-16 rounded-2xl font-black text-lg hover:scale-[1.02] transition-transform shadow-2xl"
+                        >
+                          Manual Preview <ArrowRight className="ml-2 h-6 w-6" />
+                        </Button>
+                        <Button 
+                          asChild
+                          variant="outline"
+                          className="h-16 rounded-2xl font-black text-lg border-primary/20 hover:bg-primary/5"
+                        >
+                          <Link href="/login">Scholar Login</Link>
+                        </Button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-center gap-8 text-[9px] text-muted-foreground uppercase tracking-widest font-black pt-6">
                       <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-emerald-500" /> AES-256 SECURED</div>
@@ -158,15 +186,15 @@ export default function ResultsPage() {
           <div className="space-y-12 animate-in fade-in slide-in-from-bottom-10 duration-1000">
              <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
                <div className="space-y-2">
-                  <Badge className="bg-primary text-white font-black px-4 py-1">2026 Authenticated Scholastic View</Badge>
+                  <Badge className="bg-primary text-white font-black px-4 py-1">2026 Authenticated View: {user ? user.displayName : "Preview Mode"}</Badge>
                   <h2 className="text-5xl font-headline font-bold text-primary">National <span className="text-secondary italic">DNA Dashboard 2026.</span></h2>
                </div>
                <div className="flex gap-4">
                  <Button variant="outline" onClick={() => window.print()} className="rounded-full font-bold h-12 px-8 border-primary/20">
-                   <Download className="mr-2 h-4 w-4" /> Download 2026 DNA Manual
+                   <Download className="mr-2 h-4 w-4" /> Download DNA Manual
                  </Button>
-                 <Button variant="ghost" onClick={() => setShowDashboard(false)} className="rounded-full text-muted-foreground font-bold">
-                   Logout Securely
+                 <Button variant="ghost" onClick={handleLogout} className="rounded-full text-muted-foreground font-bold flex items-center gap-2">
+                   <LogOut className="h-4 w-4" /> Logout Securely
                  </Button>
                </div>
              </div>

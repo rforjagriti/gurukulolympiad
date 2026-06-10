@@ -1,11 +1,23 @@
+
 "use client"
 
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Menu, X, Trophy, BrainCircuit, Users } from "lucide-react"
+import { Menu, X, Trophy, User, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useUser, useAuth } from "@/firebase"
+import { signOut } from "firebase/auth"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -14,13 +26,21 @@ const navLinks = [
   { name: "Results", href: "/results" },
   { name: "Syllabus", href: "/syllabus" },
   { name: "Resources", href: "/resources" },
-  { name: "Schools", href: "/schools" },
   { name: "About", href: "/about" },
 ]
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
   const pathname = usePathname()
+  const { user, loading } = useUser()
+  const auth = useAuth()
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth)
+      window.location.href = "/"
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm no-print">
@@ -54,11 +74,47 @@ export function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
-            <Button variant="outline" size="sm" asChild className="rounded-full px-6 font-bold border-primary/20 hover:bg-primary/5">
-              <Link href="/registration">Enroll</Link>
-            </Button>
+            {!loading && (
+              <>
+                {user ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                        <Avatar className="h-10 w-10 border-2 border-secondary/20">
+                          <AvatarImage src={user.photoURL || ""} alt={user.displayName || ""} />
+                          <AvatarFallback className="bg-primary text-white font-bold">
+                            {user.displayName?.charAt(0) || "S"}
+                          </AvatarFallback>
+                        </Avatar>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56" align="end" forceMount>
+                      <DropdownMenuLabel className="font-normal">
+                        <div className="flex flex-col space-y-1">
+                          <p className="text-sm font-bold leading-none text-primary">{user.displayName}</p>
+                          <p className="text-xs leading-none text-muted-foreground">{user.email}</p>
+                        </div>
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                        <Link href="/results" className="cursor-pointer font-bold text-xs uppercase tracking-widest">
+                          <Trophy className="mr-2 h-4 w-4 text-secondary" /> My Merit DNA
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={handleLogout} className="cursor-pointer font-bold text-xs uppercase tracking-widest text-red-600">
+                        <LogOut className="mr-2 h-4 w-4" /> Logout Securely
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <Button variant="outline" size="sm" asChild className="rounded-full px-6 font-bold border-primary/20 hover:bg-primary/5">
+                    <Link href="/login">Scholar Login</Link>
+                  </Button>
+                )}
+              </>
+            )}
             <Button size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground rounded-full px-6 font-bold shadow-lg shadow-secondary/20" asChild>
-              <Link href="/results">Merit Lookup</Link>
+              <Link href="/registration">Enroll for 2026</Link>
             </Button>
           </div>
 
@@ -89,11 +145,17 @@ export function Navbar() {
             </Link>
           ))}
           <div className="grid grid-cols-2 gap-4 pt-4 border-t">
-            <Button variant="outline" size="lg" className="w-full rounded-xl" asChild>
-              <Link href="/registration" onClick={() => setIsOpen(false)}>Enroll</Link>
-            </Button>
+            {user ? (
+              <Button variant="outline" size="lg" className="w-full rounded-xl text-red-600" onClick={handleLogout}>
+                Logout
+              </Button>
+            ) : (
+              <Button variant="outline" size="lg" className="w-full rounded-xl" asChild>
+                <Link href="/login" onClick={() => setIsOpen(false)}>Login</Link>
+              </Button>
+            )}
             <Button size="lg" className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-xl" asChild>
-              <Link href="/results" onClick={() => setIsOpen(false)}>Results</Link>
+              <Link href="/registration" onClick={() => setIsOpen(false)}>Enroll</Link>
             </Button>
           </div>
         </div>

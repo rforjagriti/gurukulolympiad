@@ -7,7 +7,7 @@ import { useAuth } from "@/firebase"
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Trophy, ShieldCheck, Lock, Chrome, Loader2, AlertCircle } from "lucide-react"
+import { Trophy, ShieldCheck, Lock, Chrome, Loader2, AlertCircle, Globe } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -18,6 +18,13 @@ export default function LoginPage() {
   const { toast } = useToast()
   const [loading, setLoading] = React.useState(false)
   const [errorInfo, setErrorInfo] = React.useState<string | null>(null)
+  const [currentDomain, setCurrentDomain] = React.useState("")
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      setCurrentDomain(window.location.hostname)
+    }
+  }, [])
 
   const handleGoogleLogin = async () => {
     if (!auth) return
@@ -69,13 +76,31 @@ export default function LoginPage() {
           </p>
           
           {errorInfo && (
-            <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-900 rounded-2xl">
-              <AlertCircle className="h-4 w-4" />
-              <AlertTitle className="font-black uppercase tracking-widest text-[10px]">Security Action Required</AlertTitle>
-              <AlertDescription className="text-xs mt-2">
-                {errorInfo}
-              </AlertDescription>
-            </Alert>
+            <div className="animate-in fade-in slide-in-from-left-4 duration-500">
+              <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-900 rounded-2xl shadow-lg">
+                <AlertCircle className="h-5 w-5" />
+                <div className="ml-2">
+                  <AlertTitle className="font-black uppercase tracking-widest text-[10px]">Security Action Required</AlertTitle>
+                  <AlertDescription className="text-xs mt-2 font-medium">
+                    {errorInfo}
+                    <div className="mt-4 p-3 bg-white/50 rounded-xl border border-red-100 flex items-center justify-between">
+                      <code className="text-red-600 font-black">{currentDomain}</code>
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="h-7 text-[10px] uppercase font-bold"
+                        onClick={() => {
+                          navigator.clipboard.writeText(currentDomain)
+                          toast({ title: "Domain Copied", description: "Paste this into Firebase Authorized Domains." })
+                        }}
+                      >
+                        Copy Domain
+                      </Button>
+                    </div>
+                  </AlertDescription>
+                </div>
+              </Alert>
+            </div>
           )}
 
           <div className="grid grid-cols-2 gap-4">

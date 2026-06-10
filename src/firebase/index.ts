@@ -3,27 +3,37 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getFirestore, Firestore } from 'firebase/firestore';
 import { getAuth, Auth } from 'firebase/auth';
-import { getAnalytics, isSupported } from 'firebase/analytics';
+import { getAnalytics, isSupported, Analytics } from 'firebase/analytics';
 import { firebaseConfig } from './config';
 
 /**
  * Enterprise Firebase Initializer
  * Benchmarked by the Ajinkya Standard
  */
+let firebaseApp: FirebaseApp;
+let firestore: Firestore;
+let auth: Auth;
+let analytics: Analytics | undefined;
+
 export function initializeFirebase(): {
   firebaseApp: FirebaseApp;
   firestore: Firestore;
   auth: Auth;
 } {
-  const firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-  const firestore = getFirestore(firebaseApp);
-  const auth = getAuth(firebaseApp);
+  if (getApps().length > 0) {
+    firebaseApp = getApp();
+  } else {
+    firebaseApp = initializeApp(firebaseConfig);
+  }
+
+  firestore = getFirestore(firebaseApp);
+  auth = getAuth(firebaseApp);
 
   // Initialize Analytics only in supported environments (browser)
   if (typeof window !== 'undefined') {
     isSupported().then((supported) => {
       if (supported) {
-        getAnalytics(firebaseApp);
+        analytics = getAnalytics(firebaseApp);
       }
     });
   }

@@ -9,7 +9,7 @@ export const trackEvent = (eventName: string, params: Record<string, any> = {}) 
     (window as any).gtag('event', eventName, {
       ...params,
       timestamp: new Date().toISOString(),
-      platform: 'Ajinkya_Standard_V1',
+      platform: 'Ajinkya_Standard_V2026',
     });
   }
 };

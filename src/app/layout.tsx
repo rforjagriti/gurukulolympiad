@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import Script from 'next/script';
 import { JsonLd } from '@/components/SEO/JsonLd';
+import { ANALYTICS_IDS } from '@/lib/analytics';
 
 export const viewport: Viewport = {
   themeColor: '#1C315E',
@@ -56,11 +57,6 @@ export const metadata: Metadata = {
     description: 'Register for 2026-27 now. Experience the Ajinkya Standard of merit.',
     images: ['https://picsum.photos/seed/og1/1200/630'],
   },
-  verification: {
-    google: 'google-site-verification-id',
-    yandex: 'yandex-verification-id',
-    me: ['info@olympiadexam.com'],
-  },
 };
 
 export default function RootLayout({
@@ -75,13 +71,13 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         
-        {/* Microsoft Clarity */}
+        {/* Microsoft Clarity (Simulation Mode Aware) */}
         <Script id="clarity-script" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "XXXXXXXXXX");`}
+          })(window, document, "clarity", "script", "${ANALYTICS_IDS.CLARITY_ID}");`}
         </Script>
 
         {/* Global Schema */}
@@ -118,9 +114,9 @@ export default function RootLayout({
           <Toaster />
         </FirebaseClientProvider>
         
-        {/* Google Analytics */}
+        {/* Google Analytics (Simulation Mode Aware) */}
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=G-76X6KCTN9Q`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_IDS.GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -128,8 +124,9 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){window.dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-76X6KCTN9Q', {
+            gtag('config', '${ANALYTICS_IDS.GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
+              simulation_mode: ${process.env.NEXT_PUBLIC_SIMULATION_MODE === 'true'}
             });
           `}
         </Script>
